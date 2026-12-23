@@ -6,7 +6,7 @@
   "source_url": "https://www.youtube.com/watch?v=yQIAOcBRVAk",
   "approved_day": "2027-02-03",
   "created": "2026-12-22 15:44:50",
-  "status": "draft",
+  "status": "posted",
   "duration": 22.0,
   "compliance": {
     "status": "review",
@@ -30,7 +30,7 @@
       "short_form": true,
       "commentary_limit_s": 40.0
     },
-    "checked_at": "2026-12-23 00:01:07"
+    "checked_at": "2026-12-23 15:17:07"
   },
   "variants": {
     "youtube": {
@@ -74,5 +74,8 @@
         "#critandquip"
       ]
     }
-  }
+  },
+  "posted_at": "2026-12-23 15:13:15",
+  "youtube_id": "IWDYpJrRkb8",
+  "youtube_url": "https://www.youtube.com/shorts/IWDYpJrRkb8"
 }

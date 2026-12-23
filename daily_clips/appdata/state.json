@@ -1,14 +1,16 @@
 {
  "mix_seed": 2058772,
  "mix_day": "2026-12-23",
- "heartbeat": 1798057172.0142198,
+ "heartbeat": 1798057188.0229971,
  "daemon_pid": 14216,
  "started": 1798002047.4364083,
  "current": {
   "name": "daily-20261223-151755",
   "job_id": "daily-20261223-151755",
-  "status": "fetching",
-  "started": 1798057075.1568651
+  "status": "rendering",
+  "source": "wYP22zhUGp0.mp4",
+  "progress": 0.15,
+  "phase": "captioning"
  },
  "history": [
   {
@@ -214,12 +216,14 @@
    "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261223-151755_20261223-151755",
    "name": "daily-20261223-151755",
    "queued": 1798057075.1581557,
-   "status": "fetching",
-   "updated": 1798057139.3747272,
+   "status": "rendering",
+   "updated": 1798057174.5323613,
    "sources": [
-    "wYP22zhUGp0.mp4"
+    "wYP22zhUGp0.mp4",
+    "PGaLbQDYZY0.mp4"
    ],
-   "last_title": "This Was The Wildest Video I've Seen.."
+   "last_title": "Chuck E Cheese's 7 Minutes of Pain",
+   "source": "wYP22zhUGp0.mp4"
   }
  ],
  "paused": false

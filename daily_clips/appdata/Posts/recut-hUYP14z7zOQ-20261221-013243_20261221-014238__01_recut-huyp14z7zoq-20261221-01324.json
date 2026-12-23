@@ -30,7 +30,7 @@
       "short_form": true,
       "commentary_limit_s": 40.0
     },
-    "checked_at": "2026-12-23 00:01:07"
+    "checked_at": "2026-12-23 15:17:07"
   },
   "variants": {
     "youtube": {
@@ -82,5 +82,6 @@
   },
   "posted_at": "2026-12-22 20:35:12",
   "youtube_id": "et0LzaSpliA",
-  "youtube_url": "https://www.youtube.com/shorts/et0LzaSpliA"
+  "youtube_url": "https://www.youtube.com/shorts/et0LzaSpliA",
+  "privacy": "public"
 }

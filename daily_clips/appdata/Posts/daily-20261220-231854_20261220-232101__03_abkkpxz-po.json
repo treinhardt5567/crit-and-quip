@@ -6,7 +6,7 @@
   "source_url": "https://www.youtube.com/watch?v=_ABkKPXz-Po",
   "approved_day": "2026-12-29",
   "created": "2026-12-22 15:44:50",
-  "status": "posted",
+  "status": "approved",
   "duration": 24.0,
   "compliance": {
     "status": "review",
@@ -30,7 +30,7 @@
       "short_form": true,
       "commentary_limit_s": 40.0
     },
-    "checked_at": "2026-12-23 00:01:07"
+    "checked_at": "2026-12-23 15:17:06"
   },
   "variants": {
     "youtube": {
@@ -76,6 +76,6 @@
     }
   },
   "posted_at": "2026-12-22 17:23:50",
-  "youtube_id": "NK7OarqqJKk",
-  "youtube_url": "https://youtube.com/shorts/NK7OarqqJKk"
+  "youtube_id": "",
+  "youtube_url": ""
 }
