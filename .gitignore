@@ -1,0 +1,27 @@
+# Big/local-only artifacts
+videos/
+output/
+daily_clips/appdata/Output/
+daily_clips/appdata/videos/
+daily_clips/appdata/working/
+daily_clips/appdata/logs/
+daily_clips/appdata/queue/
+daily_clips/appdata/Pending approval/
+_blender/out/
+*.mp4
+*.mov
+*.mkv
+*.avi
+*.webm
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+.env
+
+# OS
+Thumbs.db
+.DS_Store

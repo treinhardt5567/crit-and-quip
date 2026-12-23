@@ -1,0 +1,29 @@
+{
+  "url": "https://www.youtube.com/playlist?list=PLXI6_gT-83t0",
+  "enabled": true,
+  "channels_enabled": true,
+  "min_views": 15000,
+  "max_per_day": 3,
+  "summary_mode": true,
+  "playlist_max_new": 3,
+  "playlists": [
+    {
+      "url": "https://www.youtube.com/playlist?list=PLXI6_gT-83t0",
+      "enabled": true,
+      "options": {}
+    },
+    {
+      "url": "https://www.youtube.com/playlist?list=PLPSahqud2xC0",
+      "enabled": false,
+      "options": {},
+      "note": "private playlist — needs signed-in cookies.txt to scan (re-enable once exported)"
+    }
+  ],
+  "options": {
+    "game": "gaming",
+    "clips": 4,
+    "clip_length": 26,
+    "layout": "blur",
+    "quality": "high"
+  }
+}

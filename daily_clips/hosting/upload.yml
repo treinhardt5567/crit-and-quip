@@ -1,0 +1,77 @@
+# Crit & Quip — scheduled headless YouTube Shorts upload (YouTube Data API v3).
+# FREE to run on a private GitHub repo (2,000 Actions minutes/month free; each run ~1-2 min).
+#
+# One-time setup:
+#   1. Push this folder (crit-and-quip) to a PRIVATE GitHub repo.
+#   2. Repo Settings -> Secrets and variables -> Actions -> New repository secret:
+#        YT_CLIENT_SECRET  = contents of daily_clips/appdata/yt_client_secret.json  (OAuth Desktop client JSON)
+#        YT_TOKEN          = contents of daily_clips/appdata/yt_token.json         (from: python yt_api_upload.py --auth)
+#   3. Add the clips you want uploaded (mp4) to daily_clips/hosting/queue/ and commit,
+#      OR let a workflow step pull the manifest + clips from a private R2/Drive share.
+#   4. Actions tab -> "Upload queued clips" -> Run workflow (or let the cron run every 3 hours).
+#
+# How it works: build_uploads.py --all writes pending_uploads.json from daily_clips/appdata/Posts,
+# then yt_api_upload.py --from-manifest uploads each item, records results in uploads.json,
+# and commits the updated state back so the PC sees what was posted.
+name: Upload queued clips
+
+on:
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: "Max clips this run (blank = all due)"
+        required: false
+        default: ""
+  schedule:
+    - cron: "17 */3 * * *"   # every 3 hours (UTC)
+
+permissions:
+  contents: write
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install google-api-python-client google-auth-oauthlib google-auth-httplib2
+
+      - name: Restore secrets
+        env:
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_TOKEN: ${{ secrets.YT_TOKEN }}
+        run: |
+          mkdir -p daily_clips/appdata
+          printf '%s' "$YT_CLIENT_SECRET" > daily_clips/appdata/yt_client_secret.json
+          printf '%s' "$YT_TOKEN" > daily_clips/appdata/yt_token.json
+          chmod 600 daily_clips/appdata/yt_token.json
+
+      - name: Build ready-to-upload manifest
+        run: python daily_clips/build_uploads.py --all
+
+      - name: Upload via YouTube Data API
+        env:
+          CQ_YT_CLIENT: daily_clips/appdata/yt_client_secret.json
+          CQ_YT_TOKEN: daily_clips/appdata/yt_token.json
+        run: |
+          if [ -n "${{ inputs.limit }}" ]; then
+            python daily_clips/yt_api_upload.py --from-manifest daily_clips/appdata/pending_uploads.json --manifest-limit "${{ inputs.limit }}"
+          else
+            python daily_clips/yt_api_upload.py --from-manifest daily_clips/appdata/pending_uploads.json
+          fi
+
+      - name: Commit upload records (so the PC sees what posted)
+        if: always()
+        run: |
+          git config user.name "crit-quip-bot"
+          git config user.email "crit-quip-bot@users.noreply.github.com"
+          rm -f daily_clips/appdata/yt_client_secret.json daily_clips/appdata/yt_token.json
+          git add daily_clips/appdata/uploads.json daily_clips/appdata/upload_state.json daily_clips/appdata/Posts daily_clips/appdata/pending_uploads.json || true
+          git diff --cached --quiet || git commit -m "auto-upload: $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push || true

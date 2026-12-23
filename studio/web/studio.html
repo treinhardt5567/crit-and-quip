@@ -1,0 +1,1040 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crit &amp; Quip — Studio</title>
+<style>
+  :root{ --bg:#0a0d14; --panel:#131826; --panel2:#0f1420; --edge:rgba(124,148,192,.18); --text:#e8edf8; --dim:#8a96ad;
+         --gold:#e3b64b; --gold2:#ffd76a; --pink:#ff5fa2; --teal:#3fe0a0; --red:#ef6b6b; --blue:#59aef0; }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{ min-height:100vh; color:var(--text); padding:18px 22px 40px; font-family:"Segoe UI",system-ui,sans-serif;
+        background: radial-gradient(1100px 520px at 8% -8%, rgba(227,182,75,.10), transparent 60%),
+                    radial-gradient(900px 500px at 96% 4%, rgba(255,95,162,.09), transparent 60%), var(--bg); background-attachment:fixed; }
+  .top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;max-width:1480px;margin:0 auto 14px}
+  .logo{width:50px;height:50px;border-radius:14px;display:grid;place-items:center;font-size:24px;
+        background:linear-gradient(145deg,#3a2c12,#1b1408 60%,#131826); border:1px solid rgba(227,182,75,.55);
+        box-shadow:0 6px 22px rgba(227,182,75,.18), inset 0 1px 0 rgba(255,255,255,.14)}
+  h1{margin:0;font-size:23px;letter-spacing:.03em;font-weight:800}
+  h1 span{color:var(--gold)}
+  .sub{margin:3px 0 0;font-size:12px;color:var(--dim);letter-spacing:.14em;text-transform:uppercase}
+  .pills{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto;align-items:center}
+  .pill{padding:5px 11px;border-radius:999px;font:600 12px/1 "Cascadia Code",Consolas,monospace;background:var(--panel);border:1px solid var(--edge);color:var(--dim)}
+  .pill.ok{color:#0e0e14;background:var(--teal);border-color:transparent}
+  .pill.warn{color:#0e0e14;background:var(--gold);border-color:transparent}
+  .pill.off{color:#fff;background:var(--red);border-color:transparent}
+  button{background:var(--gold);color:#141018;border:0;border-radius:9px;padding:8px 14px;font-weight:700;font-size:13px;cursor:pointer}
+  button.ghost{background:var(--panel);color:var(--text);border:1px solid var(--edge)}
+  button.small{padding:5px 10px;font-size:12px}
+  button:hover{filter:brightness(1.08)}
+  .wrap{max-width:1480px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(340px,1fr);gap:16px;align-items:start}
+  @media (max-width:1050px){ .wrap{grid-template-columns:1fr} }
+  .panel{background:var(--panel);border:1px solid var(--edge);border-radius:14px;padding:14px 16px;margin-bottom:16px}
+  .panel h2{margin:0 0 8px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+  .panel h2 small{color:var(--dim);letter-spacing:.04em;text-transform:none;font-weight:400;margin-left:6px}
+  #floor{width:100%;height:auto;display:block;border-radius:12px;border:1px solid var(--edge);background:#0b0f18;cursor:default}
+  #tip{position:fixed;display:none;background:#1a2133;border:1px solid rgba(227,182,75,.45);border-radius:9px;padding:7px 10px;font-size:12px;z-index:20;pointer-events:none;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+  #tip b{display:block;font-size:13px;margin-bottom:2px}
+  #tip span{color:var(--dim)}
+  .meta{font-size:12px;color:var(--dim)}
+  .meta b{color:var(--text)}
+  .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  textarea{width:100%;min-height:70px;resize:vertical;background:#0d111c;border:1px solid #2c3550;color:var(--text);border-radius:10px;padding:9px;font:13px/1.4 Consolas,monospace}
+  input[type=text],select{background:#0d111c;border:1px solid #2c3550;color:var(--text);border-radius:8px;padding:6px 8px;font-size:13px}
+  label{font-size:11.5px;color:var(--dim);display:block;margin:8px 0 3px;letter-spacing:.03em}
+  .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  .grid4 select{width:100%}
+  .item{display:flex;gap:10px;align-items:center;background:var(--panel2);border:1px solid var(--edge);border-radius:11px;padding:9px 10px;margin-bottom:8px}
+  .item img{width:46px;aspect-ratio:9/16;object-fit:cover;border-radius:6px;background:#000;flex:none}
+  .item .grow{flex:1;min-width:0}
+  .item .t{font-weight:700;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .item .s{font-size:11.5px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .badge{display:inline-block;font:700 10px/1 "Cascadia Code",Consolas,monospace;letter-spacing:.08em;text-transform:uppercase;padding:3px 7px;border-radius:999px;background:rgba(63,224,160,.15);color:var(--teal);border:1px solid rgba(63,224,160,.35)}
+  .job{display:flex;gap:8px;align-items:center;padding:7px 10px;background:var(--panel2);border-radius:9px;margin-bottom:6px;font-size:13px}
+  .job .n{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .job .st{font-size:10.5px;color:var(--dim);text-transform:uppercase;letter-spacing:.06em}
+  .today{background:linear-gradient(90deg,#231c48,#33265f);border:1px solid #5a48ad;border-radius:12px;padding:12px 14px}
+  .today .k{font:700 10.5px/1 "Cascadia Code",Consolas,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+  .today .t{font-size:16px;font-weight:750;margin-top:5px}
+  .empty{padding:18px;text-align:center;color:var(--dim);border:1px dashed #2c3550;border-radius:11px;font-size:13px}
+  .toast{position:fixed;right:18px;bottom:18px;background:#20263c;border:1px solid rgba(227,182,75,.4);padding:9px 14px;border-radius:10px;font-size:13px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:30}
+  .toast.show{opacity:1}
+  a{color:var(--teal)}
+  .bay-note{font-size:11.5px;color:var(--dim);margin-top:8px}
+  .rate{display:inline-flex;align-items:baseline;gap:4px;font:700 11px/1 "Cascadia Code",Consolas,monospace;padding:2px 7px;border-radius:999px;border:1px solid var(--rc,var(--gold));color:var(--rc,var(--gold));white-space:nowrap}
+  .rate b{font-size:12.5px}
+  .stat-row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 4px}
+  .stat{flex:1;min-width:88px;background:var(--panel2);border:1px solid var(--edge);border-radius:10px;padding:7px 9px}
+  .stat .v{font:800 18px/1.1 "Segoe UI",system-ui,sans-serif;color:var(--text)}
+  .stat .l{font-size:10px;color:var(--dim);text-transform:uppercase;letter-spacing:.09em;margin-top:2px}
+  .stat.teal .v{color:var(--teal)} .stat.gold .v{color:var(--gold)} .stat.red .v{color:var(--red)}
+  .reason-bar{display:flex;align-items:center;gap:6px;margin:4px 0}
+  .reason-bar .lab{width:120px;font-size:11.5px;color:var(--dim)}
+  .reason-bar .track{flex:1;height:7px;border-radius:999px;background:#0d111c;overflow:hidden}
+  .reason-bar .track i{display:block;height:100%;background:linear-gradient(90deg,var(--pink),var(--gold))}
+  .reason-bar .n{width:22px;text-align:right;font:700 11px/1 Consolas,monospace;color:var(--text)}
+  .actions-sm{display:flex;gap:6px;flex-wrap:wrap}
+  .live-dot{width:7px;height:7px;border-radius:50%;background:var(--teal);display:inline-block;margin-right:5px;box-shadow:0 0 0 0 rgba(63,224,160,.6);animation:pulse 2.4s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(63,224,160,.55)}70%{box-shadow:0 0 0 6px rgba(63,224,160,0)}100%{box-shadow:0 0 0 0 rgba(63,224,160,0)}}
+  .kbd{font:11px Consolas,monospace;border:1px solid var(--edge);border-bottom-width:2px;border-radius:5px;padding:0 5px;color:var(--dim);background:#0d111c}
+  /* ---- working status bar ---- */
+  .statusbar{position:sticky;top:0;z-index:15;max-width:1480px;margin:0 auto 12px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+             background:rgba(13,17,28,.92);backdrop-filter:blur(6px);border:1px solid var(--edge);border-radius:12px;padding:7px 12px;font-size:12px}
+  .sb-item{display:inline-flex;align-items:center;gap:6px;padding:3px 9px;border-radius:999px;background:var(--panel2);border:1px solid var(--edge);white-space:nowrap}
+  .sb-item b{font:700 12px/1 "Cascadia Code",Consolas,monospace}
+  .sb-item.ok{border-color:rgba(63,224,160,.45);color:var(--teal)}
+  .sb-item.warn{border-color:rgba(227,182,75,.5);color:var(--gold)}
+  .sb-item.off{border-color:rgba(239,107,107,.5);color:var(--red)}
+  .sb-dot{width:7px;height:7px;border-radius:50%;background:var(--dim);display:inline-block}
+  .sb-item.ok .sb-dot{background:var(--teal);animation:pulse 2.2s infinite}
+  .sb-item.warn .sb-dot{background:var(--gold)}
+  .sb-item.off .sb-dot{background:var(--red)}
+  .sb-grow{flex:1}
+  .sb-bar{width:84px;height:6px;border-radius:999px;background:#0d111c;overflow:hidden;display:inline-block}
+  .sb-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--gold))}
+  .sb-current{max-width:min(42vw,420px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .sb-mono{font:11px "Cascadia Code",Consolas,monospace;color:var(--dim)}
+  /* ---- tabs ---- */
+  .tabs{display:flex;gap:6px;margin:0 0 10px}
+  .tab{background:var(--panel2);color:var(--dim);border:1px solid var(--edge);border-radius:9px 9px 0 0;padding:7px 14px;font-weight:700;font-size:13px;cursor:pointer}
+  .tab.active{background:var(--panel);color:var(--gold);border-color:rgba(227,182,75,.45);border-bottom-color:var(--panel)}
+  .tab .cnt{font:600 11px "Cascadia Code",Consolas,monospace;opacity:.8;margin-left:4px}
+  .tabpane{display:none}
+  .tabpane.active{display:block}
+  /* ---- uploads table ---- */
+  .up-table{width:100%;border-collapse:collapse;font-size:12.5px}
+  .up-table th{text-align:left;font:600 10.5px "Cascadia Code",Consolas,monospace;letter-spacing:.09em;text-transform:uppercase;color:var(--dim);padding:4px 8px;border-bottom:1px solid var(--edge)}
+  .up-table td{padding:7px 8px;border-bottom:1px solid rgba(124,148,192,.09);vertical-align:middle}
+  .up-table tr:hover td{background:rgba(124,148,192,.05)}
+  .up-title{font-weight:650;max-width:460px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .up-sub{font-size:11px;color:var(--dim);margin-top:2px}
+  .up-pill{display:inline-block;font:700 10px/1 "Cascadia Code",Consolas,monospace;letter-spacing:.06em;text-transform:uppercase;padding:3px 7px;border-radius:999px;border:1px solid var(--edge);color:var(--dim)}
+  .up-pill.public{background:rgba(63,224,160,.14);color:var(--teal);border-color:rgba(63,224,160,.4)}
+  .up-pill.unlisted{background:rgba(227,182,75,.14);color:var(--gold);border-color:rgba(227,182,75,.45)}
+  .up-pill.private{background:rgba(124,148,192,.12);color:var(--dim)}
+  .up-pill.failed{background:rgba(239,107,107,.14);color:var(--red);border-color:rgba(239,107,107,.45)}
+  .up-pill.review{background:rgba(89,174,240,.14);color:var(--blue);border-color:rgba(89,174,240,.4)}
+  .up-pill.via{background:transparent;color:var(--dim)}
+  .up-bar{height:6px;border-radius:999px;background:#0d111c;overflow:hidden;margin-top:4px}
+  .up-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--gold))}
+  .logbox{background:#0b0f18;border:1px solid var(--edge);border-radius:10px;padding:8px 10px;font:11px/1.5 "Cascadia Code",Consolas,monospace;color:#9fb0c8;max-height:230px;overflow:auto;white-space:pre-wrap}
+  .logbox .t{color:#5b6a85}
+  .logbox .w{color:var(--gold)}
+  .logbox .e{color:var(--red)}
+  .logbox .g{color:var(--teal)}
+  .up-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:0 0 10px}
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="logo">🎬</div>
+  <div>
+    <h1>CRIT <span>&amp;</span> QUIP <span style="color:var(--pink)">STUDIO</span></h1>
+    <p class="sub">Find · Refine · Publish — YouTube Shorts &amp; Playables</p>
+  </div>
+  <div class="pills">
+    <span class="pill" id="pillBoard">board…</span>
+    <span class="pill" id="pillPending">0 pending</span>
+    <span class="pill" id="pillToday">today —</span>
+    <span class="pill" id="pillQueue">queue 0</span>
+    <button class="small" id="btnBoard">Open approval board ↗</button>
+  </div>
+</div>
+
+<div class="statusbar" id="statusbar" aria-live="polite">
+  <span class="sb-item" id="sbDaemon"><span class="sb-dot"></span><b>daemon…</b></span>
+  <span class="sb-item" id="sbWork"><span class="sb-dot"></span><span class="sb-current" id="sbWorkText">checking…</span></span>
+  <span class="sb-item" id="sbQueue">queue <b>0</b></span>
+  <span class="sb-item" id="sbUpload">upload <b>0</b>/20 today</span>
+  <span class="sb-item" id="sbDue">due <b>0</b></span>
+  <span class="sb-item" id="sbUnlisted">unlisted <b>0</b></span>
+  <span class="sb-grow"></span>
+  <span class="sb-mono" id="sbClock"></span>
+  <button class="ghost small" id="btnSbRefresh" title="Refresh now">↻</button>
+</div>
+
+<div class="wrap">
+  <div>
+    <div class="panel" style="padding:10px">
+      <canvas id="floor" width="960" height="430" aria-label="Crit &amp; Quip studio floor plan"></canvas>
+      <div class="bay-note">Click a bay on the floor: <b>Find</b> (link console) · <b>Clip desk</b> (opens the approval board) · <b>Publish</b> (today's post &amp; schedule).</div>
+    </div>
+
+    <div class="panel" id="pFind">
+      <h2>Find <small>queue a video to mine for clippable moments</small></h2>
+      <textarea id="urls" placeholder="Paste YouTube links — one per line&#10;https://youtu.be/…"></textarea>
+      <div class="grid4">
+        <div><label>Game</label><select id="game"><option value="gaming">Gaming / other</option><option value="overwatch">Overwatch</option><option value="runescape">RuneScape</option><option value="gtav">GTA V</option><option value="minecraft">Minecraft</option></select></div>
+        <div><label>Clips</label><select id="clips"><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option></select></div>
+        <div><label>Length</label><select id="clip_length"><option value="16">16 s</option><option value="20" selected>20 s</option><option value="26">26 s</option><option value="32">32 s</option></select></div>
+        <div><label>Layout</label><select id="layout"><option value="blur" selected>Blur fill</option><option value="crop">Center crop</option></select></div>
+      </div>
+      <div class="row" style="margin-top:10px">
+        <button id="btnQueue">Queue links</button>
+        <button class="ghost" id="btnLocal">Queue a local recording…</button>
+        <span class="meta" id="queueHint"></span>
+      </div>
+      <div id="jobs" style="margin-top:10px"></div>
+      <div style="border-top:1px solid var(--edge);margin-top:14px;padding-top:12px">
+        <h2>Daily playlist <small>add videos to this playlist — the studio scans it once a day and queues anything new</small></h2>
+        <div class="row">
+          <input type="text" id="plUrl" placeholder="https://www.youtube.com/playlist?list=PL…" style="flex:1;min-width:240px" spellcheck="false">
+          <button class="small" id="btnPlSave">Save playlist</button>
+          <button class="ghost small" id="btnPlScan">Scan now</button>
+        </div>
+        <div class="meta" id="plInfo" style="margin-top:7px"></div>
+      </div>
+      <div style="border-top:1px solid var(--edge);margin-top:14px;padding-top:12px">
+        <h2>Creator roster <small>gaming niche — new uploads are discovered from each channel's public feed</small></h2>
+        <div class="row" style="margin-bottom:8px">
+          <label style="margin:0">Min views</label><input type="text" id="plMinViews" style="width:92px">
+          <label style="margin:0">Max / day</label><input type="text" id="plMaxDay" style="width:72px">
+          <button class="ghost small" id="btnChSave">Save limits</button>
+        </div>
+        <div id="chList"></div>
+      </div>
+      <div style="border-top:1px solid var(--edge);margin-top:14px;padding-top:12px">
+        <h2>From your history <small>your approvals, denials &amp; reasons pick the next source videos</small></h2>
+        <div class="row">
+          <button class="small" id="btnHistory">Find more from my history</button>
+          <span class="meta" id="histInfo"></span>
+        </div>
+        <div class="meta" id="histProfile" style="margin-top:7px;white-space:pre-wrap"></div>
+        <div id="histPicks" style="margin-top:6px"></div>
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <div class="tabs" role="tablist">
+      <button class="tab active" id="tabRefine" role="tab" aria-selected="true" onclick="showTab('refine')">Refine</button>
+      <button class="tab" id="tabUploads" role="tab" aria-selected="false" onclick="showTab('uploads')">Uploads <span class="cnt" id="tabUploadsCnt"></span></button>
+    </div>
+
+    <div id="tabRefinePane" class="tabpane active">
+    <div class="panel" id="pRefine">
+      <h2>Refine <small>next up — mixed queue, weighted by rating (idea · hook · history · deny reasons)</small></h2>
+      <div id="ratingSummary"></div>
+      <div id="suggested"></div>
+      <div id="denyReasons"></div>
+      <div class="row" style="margin-top:4px">
+        <button id="btnBoard2">Open approval board ↗</button>
+        <button class="ghost" id="btnMix">🔀 Mix the queue</button>
+        <button class="ghost" id="btnApproveFolder">Open pending folder</button>
+      </div>
+      <div class="meta" style="margin-top:6px">Board shortcuts: <span class="kbd">←</span> <span class="kbd">→</span> skip · <span class="kbd">A</span> approve · <span class="kbd">D</span> deny</div>
+    </div>
+
+    <div class="panel" id="pPublish">
+      <h2>Publish <small>today's clip &amp; the daily schedule</small></h2>
+      <div id="today"></div>
+      <div class="row" style="margin-top:10px" id="publishActions"></div>
+      <div id="uploadBox" style="margin-top:10px"></div>
+      <div id="schedule" style="margin-top:10px"></div>
+      <h2 style="margin-top:14px;font-size:11.5px">Recent renders</h2>
+      <div id="recent"></div>
+    </div>
+
+    <div class="panel" id="pPosts">
+      <h2>Social media <small>post drafts for approved clips — YouTube, TikTok, X, Instagram, Facebook</small></h2>
+      <div class="row" style="margin-bottom:8px">
+        <button class="small" id="btnPostsGen">Refresh drafts</button>
+        <span class="meta" id="postsSummary"></span>
+      </div>
+      <div id="posts"></div>
+    </div>
+    </div><!-- /tabRefinePane -->
+
+    <div class="panel" id="pEditor">
+  <h2>Editor's Office <small>hired reviewer — quality · duplicates · subtitle accuracy</small></h2>
+  <div class="row" style="gap:8px;align-items:center;margin-bottom:8px">
+    <span class="meta" id="editorStatus">Loading…</span>
+    <button class="ghost small" id="btnEditorRefresh">↻ Rescan queue</button>
+  </div>
+  <div class="stat-row" id="editorStats"></div>
+  <div id="editorRecs" style="margin:10px 0"></div>
+  <div id="editorIssues"></div>
+</div>
+
+<div id="tabUploadsPane" class="tabpane">
+      <div class="panel" id="pUploads">
+        <h2>Uploads <small>what's going to YouTube, what's waiting, and what got rejected</small></h2>
+        <div id="uploadsOverview"></div>
+        <div class="row" style="margin:8px 0 10px;flex-wrap:wrap">
+          <button class="small" id="btnUpNext">Upload next due clip</button>
+          <button class="ghost small" id="btnUpRefresh">↻ Refresh</button>
+          <span class="meta" id="uploadsHint"></span>
+        </div>
+        <div id="uploadsList"></div>
+        <h2 style="margin-top:14px;font-size:11.5px">Upload queue (due &amp; upcoming)</h2>
+        <div id="uploadsQueue"></div>
+        <h2 style="margin-top:14px;font-size:11.5px">Daemon log</h2>
+        <div class="logbox" id="uploadsLog">…</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="tip"></div>
+<div id="toast" class="toast"></div>
+<script>
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let STUDIO = null, BOARD_URL = 'http://127.0.0.1:8765/';
+function toast(m){ const t=$('#toast'); t.textContent=m; t.classList.add('show'); clearTimeout(toast._t); toast._t=setTimeout(()=>t.classList.remove('show'),2200); }
+async function api(path, body) {
+  const r = await fetch(path, body === undefined ? {} : {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(body)});
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(j.error || r.statusText);
+  return j;
+}
+function openBoard(){ window.open(BOARD_URL, '_blank', 'noopener'); }
+$('#btnBoard').onclick = openBoard; $('#btnBoard2').onclick = openBoard;
+
+/* ---------------- floor plan (baseline: Space RS office-1 / v1 look) ---------------- */
+const cv = $('#floor'), g = cv.getContext('2d');
+const W = cv.width, H = cv.height, WALL = 128, FLOOR = H - WALL;
+const BAYS = {
+  find:    { x: 14,  y: WALL + 34, w: 170, h: 200, label: 'FIND',    sub: 'link console + queue' },
+  refine:  { x: 198, y: WALL + 26, w: 200, h: 216, label: 'REFINE',  sub: 'clip desk · approval board' },
+  publish: { x: 412, y: WALL + 34, w: 180, h: 200, label: 'PUBLISH', sub: 'today & schedule' },
+  social:  { x: 606, y: WALL + 34, w: 170, h: 200, label: 'SOCIAL',  sub: 'post drafts · all platforms' },
+  editor:  { x: 790, y: WALL + 34, w: 156, h: 200, label: "EDITOR'S OFFICE", sub: 'quality · duplicates · subs' },
+};
+const HOTS = Object.entries(BAYS).map(([key, b]) => ({ key, ...b }));
+let hoverKey = null;
+function rr(x, y, w, h, r){ g.beginPath(); g.moveTo(x+r,y); g.arcTo(x+w,y,x+w,y+h,r); g.arcTo(x+w,y+h,x,y+h,r); g.arcTo(x,y+h,x,y,r); g.arcTo(x,y,x+w,y,r); g.closePath(); }
+function onAirInfo() {
+  // What the program is doing right now, as text + a 0..1 progress fraction.
+  const d = (STUDIO && STUDIO.daemon) || {};
+  const cur = (ACT && ACT.daemon && ACT.daemon.current) || (STUDIO && STUDIO.current) || null;
+  const up = (STUDIO && STUDIO.upload) || {};
+  const today = STUDIO && STUDIO.today;
+  // progress for the current job (0..1), else a gentle indeterminate feel from the daemon's phase
+  let frac = null, text = '', sub = '';
+  if (cur && cur.name) {
+    const st = String(cur.status || '').toLowerCase();
+    if (typeof cur.progress === 'number') frac = cur.progress;
+    else if (st === 'fetching') frac = 0.05;
+    else if (st === 'rendering') frac = 0.2;
+    else frac = 0.1;
+    const phase = cur.phase || st || 'working';
+    text = phase;
+    sub = (cur.name || '') + (cur.source ? ' · ' + cur.source : '');
+  } else if (!d.alive) {
+    text = 'daemon offline'; sub = 'start the queue daemon'; frac = 0;
+  } else if (d.paused) {
+    text = 'paused'; sub = 'queue paused'; frac = 0;
+  } else if (+(up.unlisted || 0) > 0) {
+    text = 'waiting: ' + up.unlisted + ' unlisted clip(s) need review'; sub = 'make public in Studio → Uploads'; frac = 0.5;
+  } else {
+    text = 'idle — waiting for new links'; sub = today ? "today's clip ready" : 'queue something in Find'; frac = 0;
+  }
+  return { frac: Math.max(0, Math.min(1, frac == null ? 0 : frac)), text, sub };
+}
+
+function drawOnAirStatus(now) {
+  const info = onAirInfo();
+  const cx = W / 2;
+  const bw = 190, bh = 8, bx = cx - bw / 2, by = 58;
+  // label above the bar
+  g.textAlign = 'left'; g.textBaseline = 'alphabetic';
+  g.font = "700 8.5px 'Cascadia Code',Consolas,monospace"; g.fillStyle = '#9fb0c8';
+  g.fillText(String(info.text || '').toUpperCase().slice(0, 34), bx, by - 4);
+  // track
+  g.fillStyle = '#0a0e18'; rr(bx, by, bw, bh, 4); g.fill();
+  g.strokeStyle = 'rgba(120,146,190,.45)'; g.lineWidth = 1; rr(bx + .5, by + .5, bw - 1, bh - 1, 4); g.stroke();
+  // fill (indeterminate sheen while rendering without a known fraction)
+  let fw = bw * info.frac;
+  if (!info.frac && /working|rendering|fetching/i.test(info.text || '')) fw = bw * (0.15 + 0.1 * Math.sin(now / 300));
+  if (fw > 0) {
+    const grad = g.createLinearGradient(bx, 0, bx + bw, 0);
+    grad.addColorStop(0, '#3fe0a0'); grad.addColorStop(1, '#ffd76a');
+    g.fillStyle = grad; rr(bx, by, Math.max(4, fw), bh, 4); g.fill();
+  }
+  // percentage at the right end
+  g.font = "700 8.5px 'Cascadia Code',Consolas,monospace"; g.fillStyle = '#ffd76a'; g.textAlign = 'right';
+  g.fillText(Math.round(info.frac * 100) + '%', bx + bw, by + bh + 11);
+  // sub line under the bar (job name / hint)
+  g.textAlign = 'center'; g.font = "600 8px 'Cascadia Code',Consolas,monospace"; g.fillStyle = '#7d8aa3';
+  g.fillText(String(info.sub || '').slice(0, 56), cx, by + bh + 11);
+  g.textAlign = 'left';
+}
+
+function drawFloor(now) {
+  // wall
+  const wg = g.createLinearGradient(0, 0, 0, WALL); wg.addColorStop(0, '#1a1426'); wg.addColorStop(1, '#120e1c');
+  g.fillStyle = wg; g.fillRect(0, 0, W, WALL);
+  // floor tiles
+  const T = 28; g.fillStyle = '#10141f'; g.fillRect(0, WALL, W, FLOOR);
+  g.fillStyle = '#131826';
+  for (let ty = WALL, row = 0; ty < H; ty += T, row++) for (let cx = row % 2; cx * T < W; cx += 2) g.fillRect(cx * T, ty, T, T);
+  g.strokeStyle = 'rgba(0,0,0,.25)'; g.lineWidth = 1; g.beginPath();
+  for (let ty = WALL; ty <= H; ty += T){ g.moveTo(0, ty + .5); g.lineTo(W, ty + .5); }
+  for (let tx = 0; tx <= W; tx += T){ g.moveTo(tx + .5, WALL); g.lineTo(tx + .5, H); }
+  g.stroke();
+  g.fillStyle = '#232c3e'; g.fillRect(0, WALL - 4, W, 4);
+  // header sign
+  g.font = "800 15px 'Segoe UI',system-ui,sans-serif"; g.textAlign = 'left'; g.textBaseline = 'alphabetic';
+  g.shadowColor = 'rgba(255,95,162,.85)'; g.shadowBlur = 14; g.fillStyle = '#ff9bd0';
+  g.fillText('CRIT & QUIP  ·  STUDIO', 26, 34); g.shadowBlur = 0;
+  g.font = "600 8.5px 'Cascadia Code',Consolas,monospace"; g.fillStyle = '#6f7c96';
+  g.fillText('FIND  ·  REFINE  ·  PUBLISH   —   SHORTS & PLAYABLES', 27, 52);
+  // neon
+  g.font = "800 13px 'Cascadia Code',Consolas,monospace"; g.textAlign = 'center';
+  g.shadowColor = 'rgba(255,95,162,.9)'; g.shadowBlur = 12; g.fillStyle = '#ff8fc4'; g.fillText('ON AIR', W / 2, 44); g.shadowBlur = 0;
+  g.fillStyle = '#e04545'; g.beginPath(); g.arc(W / 2 - 46, 40, 4 + Math.sin(now / 400) * .8, 0, 7); g.fill();
+  // progress bar + what-the-program-is-doing line, directly under the ON AIR light
+  drawOnAirStatus(now);
+  // each bay
+  for (const [key, b] of Object.entries(BAYS)) {
+    const hot = hoverKey === key;
+    g.fillStyle = key === 'refine' ? '#151d33' : '#141a2b';
+    rr(b.x, b.y, b.w, b.h, 12); g.fill();
+    g.strokeStyle = key === 'refine' ? (hot ? '#ffd76a' : 'rgba(227,182,75,.75)') : (hot ? '#7fd8ff' : 'rgba(90,150,220,.45)');
+    g.lineWidth = hot ? 2 : 1.2; rr(b.x + .6, b.y + .6, b.w - 1.2, b.h - 1.2, 12); g.stroke();
+    // rug
+    g.fillStyle = 'rgba(0,0,0,.25)'; rr(b.x + 14, b.y + b.h - 54, b.w - 28, 40, 8); g.fill();
+    // bay label plate
+    g.font = "800 11px 'Cascadia Code',Consolas,monospace"; g.textAlign = 'left'; g.fillStyle = key === 'refine' ? '#ffd76a' : '#8fc7ff';
+    g.fillText('◈ ' + b.label, b.x + 12, b.y + 20);
+    g.font = "600 8px 'Cascadia Code',Consolas,monospace"; g.fillStyle = '#7d8aa3';
+    g.fillText(b.sub.toUpperCase(), b.x + 12, b.y + 32);
+    if (key === 'find') {
+      // link console: desk + terminal screen with a glowing prompt
+      g.fillStyle = '#0c1424'; rr(b.x + 18, b.y + 58, 140, 70, 6); g.fill();
+      g.strokeStyle = 'rgba(90,170,240,.6)'; g.lineWidth = 1; rr(b.x + 18.5, b.y + 58.5, 139, 69, 6); g.stroke();
+      g.font = "700 9px 'Cascadia Code',Consolas,monospace"; g.fillStyle = '#3fe0a0'; g.textAlign = 'left';
+      g.fillText('> paste link', b.x + 28, b.y + 82);
+      g.fillStyle = '#7d8aa3'; g.fillText('  find moments…', b.x + 28, b.y + 97);
+      g.fillStyle = 'rgba(63,224,160,' + (0.45 + 0.45 * Math.sin(now / 260)) + ')'; g.fillRect(b.x + 28, b.y + 106, 7, 11);
+      // keyboard + mug
+      g.fillStyle = '#1d2740'; rr(b.x + 166, b.y + 96, 32, 12, 3); g.fill();
+      g.fillStyle = '#b97a3a'; g.beginPath(); g.arc(b.x + 176, b.y + 72, 8, 0, 7); g.fill();
+      g.fillStyle = '#5a3a1c'; g.beginPath(); g.arc(b.x + 176, b.y + 72, 5, 0, 7); g.fill();
+    } else if (key === 'refine') {
+      // clip desk: two studio monitors flanking a vertical Short preview + chair
+      g.fillStyle = '#0c1424'; rr(b.x + 12, b.y + 58, 64, 50, 5); g.fill();
+      g.fillStyle = '#0c1424'; rr(b.x + 152, b.y + 58, 64, 50, 5); g.fill();
+      g.strokeStyle = 'rgba(120,146,190,.55)'; g.lineWidth = 1; rr(b.x + 12.5, b.y + 58.5, 63, 49, 5); g.stroke(); rr(b.x + 152.5, b.y + 58.5, 63, 49, 5); g.stroke();
+      // middle: vertical short preview (yellow caption bars)
+      g.fillStyle = '#070b14'; rr(b.x + 88, b.y + 50, 46, 74, 5); g.fill();
+      g.strokeStyle = 'rgba(227,182,75,.8)'; rr(b.x + 88.5, b.y + 50.5, 45, 73, 5); g.stroke();
+      g.fillStyle = '#ffd23f'; g.fillRect(b.x + 96, b.y + 66, 30, 4); g.fillRect(b.x + 99, b.y + 75, 24, 4);
+      g.fillStyle = '#ff5fa2'; g.fillRect(b.x + 96, b.y + 106, 30, 5); g.fillRect(b.x + 96, b.y + 113, 18, 5);
+      // approval stamp button on the desk, pulsing when pending > 0
+      const pend = STUDIO ? (STUDIO.pending || []).length : 0;
+      const pulse = pend ? 0.55 + 0.45 * Math.sin(now / 300) : 0.25;
+      g.fillStyle = 'rgba(63,224,160,' + pulse.toFixed(2) + ')'; rr(b.x + 146, b.y + 120, 60, 20, 6); g.fill();
+      g.font = "800 8px 'Cascadia Code',Consolas,monospace"; g.fillStyle = '#06251a'; g.textAlign = 'center';
+      g.fillText(pend ? 'APPROVE ' + pend : 'APPROVALS', b.x + 176, b.y + 134);
+      // desk slab + chair
+      g.fillStyle = '#2a3347'; rr(b.x + 10, b.y + 150, 206, 14, 5); g.fill();
+      g.fillStyle = '#3a2c12'; rr(b.x + 92, b.y + 178, 42, 18, 8); g.fill();
+      g.fillStyle = '#b97a3a'; rr(b.x + 96, b.y + 172, 34, 10, 5); g.fill();
+      g.textAlign = 'left';
+    } else if (key === 'publish') {
+      // publish bay: wall screen with today's clip card + calendar + upload arrow
+      g.fillStyle = '#0c1424'; rr(b.x + 12, b.y + 52, 118, 82, 6); g.fill();
+      g.strokeStyle = 'rgba(255,95,162,.6)'; g.lineWidth = 1; rr(b.x + 12.5, b.y + 52.5, 117, 81, 6); g.stroke();
+      g.font = "800 9px 'Cascadia Code',Consolas,monospace"; g.fillStyle = '#ff8fc4'; g.textAlign = 'left';
+      g.fillText('TODAY', b.x + 22, b.y + 70);
+      g.fillStyle = '#e8edf8'; g.fillRect(b.x + 22, b.y + 80, 92, 5); g.fillRect(b.x + 22, b.y + 90, 64, 5);
+      g.fillStyle = '#3fe0a0'; g.fillRect(b.x + 22, b.y + 106, 50, 12);
+      g.font = "800 7px 'Cascadia Code',Consolas,monospace"; g.fillStyle = '#06251a'; g.fillText('READY', b.x + 32, b.y + 115);
+      // calendar + upload arrow
+      g.fillStyle = '#1d2740'; rr(b.x + 142, b.y + 56, 56, 62, 6); g.fill();
+      for (let r = 0; r < 3; r++) for (let c = 0; c < 4; c++) { g.fillStyle = (r === 0 && c === 1) ? '#ffd23f' : '#2c3550'; g.fillRect(b.x + 150 + c * 11, b.y + 70 + r * 12, 7, 7); }
+      g.fillStyle = '#59aef0'; g.font = "800 12px 'Segoe UI',system-ui"; g.fillText('↥', b.x + 160, b.y + 142);
+      g.fillStyle = '#2a3347'; rr(b.x + 12, b.y + 150, 190, 14, 5); g.fill();
+    } else if (key === 'editor') {
+      // editor's office: desk + red-pen QA checklist + scan monitor
+      g.fillStyle = '#0c1424'; rr(b.x + 12, b.y + 54, 88, 74, 6); g.fill();
+      g.strokeStyle = 'rgba(227,182,75,.6)'; g.lineWidth = 1; rr(b.x + 12.5, b.y + 54.5, 87, 73, 6); g.stroke();
+      g.font = "800 8px 'Cascadia Code',Consolas,monospace"; g.fillStyle = '#ffd76a'; g.textAlign = 'left';
+      g.fillText('QA SCAN', b.x + 20, b.y + 70);
+      g.fillStyle = '#e8edf8'; g.fillRect(b.x + 20, b.y + 78, 70, 4); g.fillStyle = '#7d8aa3'; g.fillRect(b.x + 20, b.y + 86, 52, 3); g.fillRect(b.x + 20, b.y + 93, 60, 3);
+      g.fillStyle = '#3fe0a0'; g.fillRect(b.x + 20, b.y + 104, 44, 3); g.fillStyle = '#ff5fa2'; g.fillRect(b.x + 20, b.y + 111, 30, 3);
+      // magnifying glass
+      g.strokeStyle = '#ffd76a'; g.lineWidth = 2; g.beginPath(); g.arc(b.x + 124, b.y + 78, 14, 0, 7); g.stroke();
+      g.beginPath(); g.moveTo(b.x + 134, b.y + 88); g.lineTo(b.x + 146, b.y + 100); g.stroke();
+      // red-pen checklist
+      g.font = "700 8px 'Cascadia Code',Consolas,monospace"; g.fillStyle = '#e8edf8'; g.textAlign = 'left';
+      const items = ['quality ✓', 'dups ✓', 'subs ✓'];
+      items.forEach((it, i) => { g.fillStyle = i === 1 ? '#ef6b6b' : '#3fe0a0'; g.fillText(it, b.x + 14, b.y + 132 + i * 11); });
+      // desk
+      g.fillStyle = '#2a3347'; rr(b.x + 10, b.y + 150, 136, 14, 5); g.fill();
+    } else {
+      // social bay: phone feed card + megaphone + engagement bars
+      g.fillStyle = '#0c1424'; rr(b.x + 14, b.y + 54, 76, 94, 6); g.fill();
+      g.strokeStyle = 'rgba(120,146,190,.55)'; g.lineWidth = 1; rr(b.x + 14.5, b.y + 54.5, 75, 93, 6); g.stroke();
+      // avatar + post text lines
+      g.fillStyle = '#e3b64b'; g.beginPath(); g.arc(b.x + 27, b.y + 68, 6, 0, 7); g.fill();
+      g.fillStyle = '#e8edf8'; g.fillRect(b.x + 38, b.y + 64, 40, 4); g.fillStyle = '#7d8aa3'; g.fillRect(b.x + 38, b.y + 71, 26, 3);
+      g.fillStyle = '#59aef0'; g.fillRect(b.x + 22, b.y + 82, 60, 34);   // video thumb
+      g.fillStyle = '#ffffff'; g.beginPath(); g.moveTo(b.x + 49, b.y + 93); g.lineTo(b.x + 49, b.y + 105); g.lineTo(b.x + 59, b.y + 99); g.closePath(); g.fill();
+      g.fillStyle = '#ff5fa2'; g.fillRect(b.x + 22, b.y + 122, 34, 4); g.fillStyle = '#3fe0a0'; g.fillRect(b.x + 22, b.y + 130, 22, 4);
+      // megaphone
+      g.fillStyle = '#ffd76a'; g.beginPath(); g.moveTo(b.x + 106, b.y + 88); g.lineTo(b.x + 134, b.y + 74); g.lineTo(b.x + 134, b.y + 112); g.lineTo(b.x + 106, b.y + 100); g.closePath(); g.fill();
+      g.fillStyle = '#b98b2d'; rr(b.x + 100, b.y + 88, 8, 12, 3); g.fill();
+      // broadcast arcs
+      g.strokeStyle = 'rgba(255,215,106,' + (0.5 + 0.4 * Math.sin(now / 320)).toFixed(2) + ')'; g.lineWidth = 2;
+      for (const r of [10, 18]) { g.beginPath(); g.arc(b.x + 136, b.y + 93, r, -0.7, 0.7); g.stroke(); }
+      // platform chips (YT / TT / X / IG / FB) + growth bars
+      g.font = "800 7px 'Cascadia Code',Consolas,monospace"; g.textAlign = 'left';
+      const plats = [['YT', '#ef6b6b'], ['TT', '#3fe0a0'], ['X', '#e8edf8'], ['IG', '#ff9bd0'], ['FB', '#59aef0']];
+      plats.forEach(([name, col], i) => {
+        const cxp = b.x + 146 + (i % 3) * 27, cyp = b.y + 60 + Math.floor(i / 3) * 17;
+        g.fillStyle = '#1d2740'; rr(cxp, cyp, 23, 13, 4); g.fill();
+        g.fillStyle = col; g.fillText(name, cxp + 6, cyp + 9);
+      });
+      // growth bars
+      for (let i = 0; i < 5; i++) { g.fillStyle = 'rgba(63,224,160,' + (0.35 + i * 0.13) + ')'; const bh = 8 + i * 6 + (i === 4 ? 2 * Math.sin(now / 500) : 0); g.fillRect(b.x + 150 + i * 14, b.y + 124 - bh + 14, 9, bh); }
+      g.fillStyle = '#2a3347'; rr(b.x + 10, b.y + 150, 214, 14, 5); g.fill();
+    }
+  }
+  // plant in corner
+  g.fillStyle = '#5a3a1c'; rr(W - 44, FLOOR + 24, 22, 26, 4); g.fill();
+  g.fillStyle = '#2f8f6a'; g.beginPath(); g.ellipse(W - 44, FLOOR + 12, 20, 16, 0, 0, 7); g.fill();
+  g.fillStyle = '#3fe0a0'; g.beginPath(); g.ellipse(W - 50, FLOOR + 6, 10, 12, .5, 0, 7); g.fill();
+}
+function draw(now){ drawFloor(now || 0); requestAnimationFrame(draw); }
+function toCv(e){ const r = cv.getBoundingClientRect(); return { x: (e.clientX - r.left) * W / r.width, y: (e.clientY - r.top) * H / r.height }; }
+function hit(p){ for (const h of HOTS) if (p.x >= h.x && p.x <= h.x + h.w && p.y >= h.y && p.y <= h.y + h.h) return h; return null; }
+const TIPS = {
+  find: ['Find', 'Link console — queue a YouTube video to mine for moments'],
+  refine: ['Refine · clip desk', 'Opens the approval board — approve/deny one clip at a time'],
+  publish: ['Publish', "Today's clip, the daily schedule and copy-ready upload text"],
+  social: ['Social media dept', 'Post drafts for approved clips — YouTube Shorts, TikTok, X, Instagram, Facebook'],
+  editor: ["Editor's Office", 'Hired reviewer — video quality, duplicate detection, subtitle accuracy'],
+};
+cv.addEventListener('mousemove', (e) => {
+  const h = hit(toCv(e)); hoverKey = h ? h.key : null; cv.style.cursor = h ? 'pointer' : 'default';
+  const tip = $('#tip');
+  if (h) { tip.innerHTML = `<b>${TIPS[h.key][0]}</b><span>${TIPS[h.key][1]}</span>`; tip.style.display = 'block';
+    tip.style.left = Math.min(window.innerWidth - 280, e.clientX + 14) + 'px'; tip.style.top = (e.clientY + 14) + 'px'; }
+  else tip.style.display = 'none';
+});
+cv.addEventListener('mouseleave', () => { hoverKey = null; $('#tip').style.display = 'none'; });
+cv.addEventListener('click', (e) => {
+  const h = hit(toCv(e)); if (!h) return;
+  if (h.key === 'refine') openBoard();
+  else if (h.key === 'find') { $('#pFind').scrollIntoView({behavior:'smooth', block:'center'}); setTimeout(() => $('#urls').focus(), 350); }
+  else if (h.key === 'publish') { $('#pPublish').scrollIntoView({behavior:'smooth', block:'center'}); }
+  else if (h.key === 'social') { $('#pPosts').scrollIntoView({behavior:'smooth', block:'center'}); }
+  else if (h.key === 'editor') { $('#pEditor').scrollIntoView({behavior:'smooth', block:'center'}); loadEditor(); }
+});
+requestAnimationFrame(draw);
+
+/* ---------------- live state ---------------- */
+function copyText(text){ navigator.clipboard.writeText(text || '').then(() => toast('Copied'), () => toast('Copy failed')); }
+window.copyText = copyText;
+
+function thumbUrl(p) {
+  // Studio proxies the (token-locked) approval board's thumbnails on same origin.
+  return '/thumb/' + encodeURIComponent(p.stem) + '/' + encodeURIComponent(p.clip_name);
+}
+function rateColor(r) { return r >= 7.8 ? 'var(--teal)' : (r >= 6.2 ? 'var(--gold2)' : (r >= 4.5 ? 'var(--gold)' : 'var(--red)')); }
+function rateChip(p) {
+  const r = Number(p.rating || 0); if (!r) return '';
+  const parts = p.rating_parts || {};
+  const tip = `${p.rating_label || ''} — idea ${parts.idea ?? '-'} / hook ${parts.hook ?? '-'} / history ${parts.history ?? '-'} / length ${parts.length ?? '-'} / clearance ${parts.clearance ?? '-'} / clip ${parts.score ?? '-'}`;
+  return `<span class="rate" style="--rc:${rateColor(r)}" title="${esc(tip)}"><b>★ ${r.toFixed(1)}</b> ${esc(p.rating_label || '')}</span>`;
+}
+function renderRatingSummary(st) {
+  const el = $('#ratingSummary'); if (!el) return;
+  const rs = st.rating_summary || {};
+  if (!rs.avg) { el.innerHTML = ''; return; }
+  el.innerHTML = `<div class="stat-row">
+    <div class="stat"><div class="v">${rs.avg.toFixed(1)}</div><div class="l">avg rating</div></div>
+    <div class="stat teal"><div class="v">${rs.strong || 0}</div><div class="l">strong</div></div>
+    <div class="stat gold"><div class="v">${rs.good || 0}</div><div class="l">good</div></div>
+    <div class="stat"><div class="v">${rs.okay || 0}</div><div class="l">okay</div></div>
+    <div class="stat red"><div class="v">${rs.weak || 0}</div><div class="l">weak</div></div>
+  </div>`;
+}
+function renderDenyReasons(st) {
+  const el = $('#denyReasons'); if (!el) return;
+  const ds = (st.deny_stats || []).slice(0, 6);
+  if (!ds.length) { el.innerHTML = ''; return; }
+  const names = {payoff:'no payoff', idea:'no ideas', short:'too short', hold:"doesn't hold one idea", cut:'cuts off / cuts', babbl:'babbles', rambl:'rambles', long:'too long', dragged:'dragged', filler:'filler', context:'needs context', slow:'slow start', offtopic:'off-topic', boring:'boring', bland:'bland'};
+  const max = Math.max(...ds.map(d => d.n));
+  el.innerHTML = `<div class="meta" style="margin:10px 0 2px;text-transform:uppercase;letter-spacing:.1em;font-size:10.5px">Why you deny — what the picker avoids</div>` +
+    ds.map(d => `<div class="reason-bar"><span class="lab">${esc(names[d.hint] || d.hint)}</span><span class="track"><i style="width:${Math.round(100 * d.n / max)}%"></i></span><span class="n">${d.n}</span></div>`).join('');
+}
+function renderSuggested(st) {
+  const el = $('#suggested');
+  const pend = (st.pending || []).filter(p => (p.status || 'pending') === 'pending');
+  if (!pend.length) { el.innerHTML = '<div class="empty">Nothing waiting. Queue a video in <b>Find</b> and its clips will land here.</div>'; return; }
+  el.innerHTML = pend.slice(0, 4).map((p, i) => `<div class="item">
+    <img src="${esc(thumbUrl(p))}" alt="" loading="lazy">
+    <div class="grow">
+      <div class="t">${esc(p.title || '(untitled)')}</div>
+      <div class="s">${p.suggested ? '<span class="badge">✦ top rated</span> ' : '<span class="meta">#' + (p.suggest_rank || (i + 1)) + ' rated</span> · '}${rateChip(p)} · ${esc(p.source_title || p.source)} · ${Number(p.duration).toFixed(1)}s</div>
+    </div>
+    <button class="ghost small" onclick="copyText(${JSON.stringify(p.title || '')})">Copy title</button>
+  </div>`).join('') + `<div class="meta" style="margin-top:2px">${pend.length} pending · shown in mixed order (top-rated clips come up sooner, order rotates daily or with Mix) · approve or deny on the board and the next one plays.</div>`;
+}
+
+function renderPublish(st) {
+  const t = st.today;
+  if (t) {
+    const kind = t.kind === 'evergreen' ? 'Evergreen pick · no new approval today' : "Today's clip";
+    $('#today').innerHTML = `<div class="today"><div class="k">${esc(kind)} · ${esc(t.day)}</div>
+      <div class="t">${esc(t.title || '(untitled)')}</div><div class="meta">${esc(t.source_title || '')}</div></div>`;
+    window._today = t;
+    $('#publishActions').innerHTML = `<button class="small" onclick="copyText($('#today').querySelector('.t').textContent)">Copy title</button>
+      <button class="ghost small" onclick="openFolder('output')">Open upload folder</button>`;
+  } else {
+    $('#today').innerHTML = '<div class="empty">No clip approved for today yet — approve the top suggestion on the board and it becomes today\'s post.</div>';
+    $('#publishActions').innerHTML = '';
+  }
+  renderUpload(st);
+  const days = (st.days || []).slice(-7);
+  $('#schedule').innerHTML = days.length ? '<div class="meta" style="margin-bottom:6px">Daily schedule</div>' + days.map(d => `<div class="job"><span class="st">${esc(d.day)}</span><span class="n">${esc(d.primary.title || '')} <span class="meta">· ${esc(d.primary.source_title || '')}${d.backups.length ? ' · ' + d.backups.length + ' backup(s)' : ''}</span></span></div>`).join('') : '';
+  const rec = st.recent_output || [];
+  $('#recent').innerHTML = rec.length ? rec.slice(0, 5).map(r => `<div class="job"><span class="st">${esc(r.when)}</span><span class="n">${esc(r.name)}</span></div>`).join('') : '<div class="meta">No renders yet.</div>';
+}
+
+function renderUpload(st) {
+  const box = $('#uploadBox'); if (!box) return;
+  const u = st.upload || {}; const auth = u.auth || {};
+  const recs = u.records || {};
+  const last = u.last_result || {};
+  const uploaded = Object.values(recs).filter(r => r && r.video_id);
+  const status = auth.configured
+    ? `<span style="color:var(--ok)">YouTube upload configured</span>${auth.hint ? ' · ' + esc(auth.hint) : ''}`
+    : `<span style="color:var(--gold)">YouTube upload not connected yet</span>`;
+  const unlisted = uploaded.filter(r => String(r.privacy || 'public') !== 'public' && !r.made_public_at);
+  const pubAt = u.made_public && u.made_public.at ? `Last made public: ${esc(u.made_public.at)} · ${esc((u.made_public.done || []).length)} video(s) → Public` : '';
+  box.innerHTML = `<div class="meta" style="margin-bottom:6px">${status}</div>
+    <div class="row">
+      <button class="small" id="btnUpload" onclick="runUpload()">Upload today's clip to YouTube</button>
+      <button class="small" id="btnMakePublic" onclick="runMakePublic()" ${unlisted.length ? '' : 'disabled'}>Make ${unlisted.length || 0} unlisted upload${unlisted.length === 1 ? '' : 's'} Public</button>
+      <span class="meta" id="uploadInfo">${uploaded.length ? uploaded.length + ' uploaded' + (uploaded[uploaded.length - 1].url ? ' · last: ' + esc(uploaded[uploaded.length - 1].url) : '') : 'none uploaded yet'}</span>
+    </div>
+    ${pubAt ? `<div class="meta" style="color:var(--ok);margin-top:5px">${pubAt}</div>` : ''}
+    ${last.error ? `<div class="meta" style="color:var(--bad);margin-top:5px">Last try: ${esc(String(last.error).slice(0, 200))}</div>` : (last.url ? `<div class="meta" style="color:var(--ok);margin-top:5px">Last upload: <a href="${esc(last.url)}" target="_blank" rel="noopener">${esc(last.url)}</a></div>` : '')}
+    ${auth.hint && !auth.configured ? `<div class="meta" style="margin-top:5px">${esc(auth.hint)}</div>` : ''}`;
+}
+window.runMakePublic = async () => {
+  const btn = $('#btnMakePublic'); if (!btn) return;
+  if (!confirm('Make all unlisted uploads Public on YouTube? Everyone will be able to watch them.')) return;
+  btn.disabled = true; const old = btn.textContent; btn.textContent = 'Making public…';
+  try {
+    const r = await api('/api/upload/make_public', {});
+    toast(r && r.ok ? `Made ${((r.done || []).length)} video(s) Public` : `Made ${((r.done || []).length)} Public · ${((r.failed || []).length)} failed: ${((r.failed || [])[0] || {}).error || 'error'}`);
+    refresh();
+  } catch (e) { toast(String(e)); }
+  const b = $('#btnMakePublic'); if (b) { b.disabled = false; b.textContent = old; }
+};
+window.runUpload = async () => {
+  const btn = $('#btnUpload'); if (!btn) return;
+  btn.disabled = true; const old = btn.textContent; btn.textContent = 'Uploading…';
+  try {
+    const r = await api('/api/upload', {});
+    if (r.ok) toast(r.video_id ? 'Uploaded: ' + r.url : (r.skipped ? 'Already uploaded' : 'Upload done'));
+    else toast(String(r.error || 'upload failed'));
+    refresh();
+  } catch (e) { toast(String(e)); }
+  const b = $('#btnUpload'); if (b) { b.disabled = false; b.textContent = old; }
+};
+
+function renderJobs(st) {
+  const jobs = st.jobs || [];
+  $('#jobs').innerHTML = jobs.length ? jobs.map(j => `<div class="job"><span class="st">${esc(j.status || 'queued')}</span><span class="n">${esc(j.label || j.name)}</span></div>`).join('') : '<div class="meta">Queue is empty.</div>';
+}
+
+window.openFolder = async (target) => { try { const r = await api('/api/open', {target}); toast(r.message || 'Opened'); } catch (e) { toast(String(e)); } };
+
+function render(st) {
+  STUDIO = st;
+  if (st.board && st.board.url) BOARD_URL = st.board.url;
+  const b = $('#pillBoard'); const up = !!(st.board && st.board.up);
+  b.className = 'pill ' + (up ? 'ok' : 'off'); b.textContent = up ? 'board online' : 'board offline';
+  const pend = (st.pending || []).filter(p => (p.status || 'pending') === 'pending');
+  $('#pillPending').textContent = `${pend.length} pending`;
+  const tp = $('#pillToday'); tp.className = 'pill ' + (st.today ? 'ok' : 'warn'); tp.textContent = st.today ? 'today ✓' : 'today —';
+  $('#pillQueue').textContent = `queue ${(st.jobs || []).length}`;
+  renderRatingSummary(st); renderSuggested(st); renderDenyReasons(st); renderPublish(st); renderJobs(st); renderPlaylist(st.playlist); renderPosts(st.posts); renderHistory(st.history_discovery);
+  if (ACT) { renderStatusBar(ACT, st); renderUploads(st, ACT); } else loadActivity();
+}
+const PLATFORMS = [['youtube', 'YouTube'], ['tiktok', 'TikTok'], ['x', 'X'], ['instagram', 'Instagram'], ['facebook', 'Facebook']];
+window._posts = [];
+function renderPosts(p) {
+  const el = $('#posts'); if (!el) return;
+  const list = (p && p.posts) || [];
+  window._posts = list;
+  $('#postsSummary').textContent = list.length ? `${p.drafts} draft(s) · ${p.posted} posted` : '';
+  if (!list.length) {
+    el.innerHTML = '<div class="empty">No approved clips yet. Approve a clip on the board and its post drafts appear here for every platform.</div>';
+    return;
+  }
+  el.innerHTML = list.map((post, i) => {
+    const posted = post.status === 'posted';
+    const caps = PLATFORMS.map(([key, label]) => {
+      const v = (post.variants || {})[key];
+      if (!v) return '';
+      const text = key === 'youtube' ? (v.title || '') + '\n\n' + (v.caption || '') : (v.caption || '');
+      return `<button class="ghost small" onclick="copyPost(${i}, '${key}')" title="${esc(label)}">Copy ${label}</button>`;
+    }).join(' ');
+    return `<div class="item" style="align-items:flex-start;flex-direction:column;gap:7px">
+      <div class="row" style="width:100%">
+        <div class="grow">
+          <div class="t">${esc(post.title || '(untitled)')}</div>
+          <div class="s">${posted ? '<span class="badge" style="background:rgba(227,182,75,.15);color:var(--gold);border-color:rgba(227,182,75,.4)">✓ posted</span> ' : '<span class="badge">draft</span> '}
+            ${esc(post.approved_day || '')} · ${esc(post.source_title || '')}${posted && post.posted_at ? ' · posted ' + esc(post.posted_at) : ''}</div>
+        </div>
+        <button class="ghost small" onclick="markPost(${i}, '${posted ? 'draft' : 'posted'}')">${posted ? 'Unmark' : 'Mark posted'}</button>
+      </div>
+      <div class="row">${caps}</div>
+    </div>`;
+  }).join('');
+}
+window.copyPost = (i, platform) => {
+  const post = (window._posts || [])[i]; if (!post) return;
+  const v = (post.variants || {})[platform] || {};
+  const text = platform === 'youtube' ? (v.title || '') + '\n\n' + (v.caption || '') : (v.caption || '');
+  copyText(text);
+};
+window.markPost = async (i, status) => {
+  const post = (window._posts || [])[i]; if (!post) return;
+  try { await api('/api/posts/status', {key: post.key, status}); toast(status === 'posted' ? 'Marked posted' : 'Back to draft'); refresh(); } catch (e) { toast(String(e)); }
+};
+$('#btnPostsGen').onclick = async () => {
+  try { const r = await api('/api/posts/generate', {}); toast(`Posts refreshed (${r.drafts} drafts)`); refresh(); } catch (e) { toast(String(e)); }
+};
+function renderHistory(h) {
+  const info = $('#histInfo'), prof = $('#histProfile'), picks = $('#histPicks');
+  if (!info) return;
+  if (!h) { info.textContent = ''; prof.textContent = ''; picks.innerHTML = ''; return; }
+  const p = h.profile || {};
+  info.textContent = `${p.approved || 0} approved · ${p.denied || 0} denied · from ${p.n_sources || 0} sources`;
+  const liked = (h.top_liked || []).slice(0, 8).map(([w, s]) => w + ' ' + (+s).toFixed(0)).join(' · ');
+  const bad = (h.top_denied || []).filter(([w]) => w !== 'payoff' && w !== 'cuts' && w !== 'off').slice(0, 6).map(([w]) => w).join(' · ');
+  prof.textContent = (liked ? 'Words you approve: ' + liked + '\n' : '') +
+    (bad ? 'Words in clips you deny: ' + bad + '\n' : '') +
+    (h.queries && h.queries.length ? 'Queries: ' + h.queries.slice(0, 6).join(' · ') : '') +
+    (h.last_picked && h.last_picked.length ? '\nLast run ' + (h.last_run || '') + ' → ' + h.last_picked.length + ' queued' : '');
+  const rows = (h.last_picked || []).slice(0, 6).map(c =>
+    `<div class="item"><div class="grow"><div class="t" style="font-size:12.5px">${esc((c.title || c).toString())}</div>
+      <div class="s">${esc(c.via || '')}</div></div></div>`).join('');
+  picks.innerHTML = rows || (h.last_run ? '<div class="meta">Last run queued nothing new — like or deny a few more clips to refine it.</div>' : '');
+}
+window.runHistory = async () => {
+  const btn = $('#btnHistory'); btn.disabled = true; const old = btn.textContent; btn.textContent = 'Looking…';
+  try {
+    const r = await api('/api/history_discover', {limit: 3});
+    if (r.error) toast(String(r.error)); else toast(r.picked && r.picked.length ? `Queued ${r.picked.length} video(s)` : 'No new matches this time');
+    refresh();
+  } catch (e) { toast(String(e)); }
+  btn.disabled = false; btn.textContent = old;
+};
+$('#btnHistory').onclick = () => runHistory();
+function renderPlaylist(pl) {
+  const info = $('#plInfo'); if (!info || !pl) return;
+  const urlIn = $('#plUrl');
+  if (document.activeElement !== urlIn && pl.url && urlIn.value !== pl.url) urlIn.value = pl.url;
+  const bits = [];
+  if (!pl.url) bits.push('<span style="color:var(--gold)">No playlist set yet — paste the playlist link (it contains <b>list=PL…</b>) and Save.</span>');
+  else bits.push(`Playlist <b>${esc(pl.playlist_id || pl.url)}</b> · scans daily` + (pl.last_scan ? ` · last scan <b>${esc(pl.last_scan)}</b>` + (pl.last_count != null ? ` (${pl.last_count} videos, ${pl.last_new ?? 0} new)` : '') : ' · not scanned yet'));
+  if (pl.last_error) bits.push(`<span style="color:var(--red)">last error: ${esc(pl.last_error)}</span>`);
+  if (pl.new_titles && pl.new_titles.length) bits.push('queued: ' + pl.new_titles.map(esc).join(', '));
+  info.innerHTML = bits.join('<br>');
+  if (document.activeElement !== $('#plMinViews')) $('#plMinViews').value = pl.min_views ?? '';
+  if (document.activeElement !== $('#plMaxDay')) $('#plMaxDay').value = pl.max_per_day ?? '';
+  const chs = pl.channels || [];
+  $('#chList').innerHTML = chs.length ? chs.map(c => `<div class="item" style="padding:6px 8px">
+      <div class="grow"><div class="t" style="font-size:12.5px">${c.enabled === false ? '⏸ ' : ''}${esc(c.name)} <span class="meta">${esc(c.handle || '')}</span></div>
+      <div class="s">${c.channel_id ? 'feed linked · ' + esc(c.channel_id) : '<span style="color:var(--gold)">no channel id yet</span>'}</div></div>
+      <button class="ghost small" onclick="resolveChannel(${JSON.stringify(c.name)}, ${JSON.stringify(c.handle || '')})">${c.channel_id ? 'Re-link' : 'Link'}</button>
+    </div>`).join('') : '<div class="meta">No creators configured.</div>';
+}
+window.resolveChannel = async (name, handle) => {
+  toast('Looking up ' + (handle || name) + '…');
+  try { await api('/api/channels', {name, handle, resolve: true}); toast('Linked ' + name); refresh(); } catch (e) { toast(String(e)); }
+};
+$('#btnChSave').onclick = async () => {
+  try { await api('/api/channels', {min_views: +$('#plMinViews').value || 0, max_per_day: +$('#plMaxDay').value || 1}); toast('Saved limits'); refresh(); } catch (e) { toast(String(e)); }
+};
+$('#btnPlSave').onclick = async () => {
+  const url = $('#plUrl').value.trim();
+  try { const r = await api('/api/playlist', {url}); toast(r.url ? 'Playlist saved — scanning daily' : 'Playlist cleared'); $('#plUrl').blur(); refresh(); } catch (e) { toast(String(e)); }
+};
+$('#btnPlScan').onclick = async () => {
+  toast('Scanning playlist…');
+  try { const r = await api('/api/playlist_scan', {}); if (r.error) toast('Scan failed: ' + r.error); else if (r.skipped) toast(r.reason || 'Nothing new'); else toast(r.new ? `Queued ${r.new} new video(s)` : 'No new videos'); refresh(); }
+  catch (e) { toast(String(e)); }
+};
+async function loadEditor() {
+  try {
+    const r = await api('/api/editor_office');
+    const rep = r.report;
+    const st = $('#editorStatus');
+    if (r.scanning && !rep) { st.textContent = 'Scanning queue… (first scan can take ~20s)'; return; }
+    if (!rep) { st.textContent = 'No report yet'; return; }
+    st.textContent = 'Last scan: ' + (rep.generated || '-') + (r.scanning ? ' · refreshing…' : '');
+    const s = rep.subtitles || {}, d = rep.duplicates || {}, vq = rep.video_quality || {};
+    const stats = [
+      ['Pending', rep.pending_clips], ['Total cues', s.total_cues], ['Missing SRT', s.missing_or_empty_srt],
+      ['Out-of-order', s.out_of_order_clips], ['Overlapping', s.overlapping_clips], ['Weak titles', s.weak_title_clips],
+      ['Near-dup pairs', d.near_duplicate_pairs], ['Repeated titles', d.repeated_title_groups],
+      ['Exact dup files', d.exact_duplicate_files], ['Video probes', vq.probed],
+    ];
+    $('#editorStats').innerHTML = stats.map(([l,n]) => `<div class="stat"><div class="v">${n ?? 0}</div><div class="l">${esc(l)}</div></div>`).join('');
+    const recs = (rep.recommendations || []).map(x => `<div class="job"><span>• ${esc(x)}</span></div>`).join('');
+    $('#editorRecs').innerHTML = recs ? `<div class="meta" style="margin:6px 0 2px;text-transform:uppercase;letter-spacing:.1em;font-size:10.5px">Recommended actions</div>` + recs : '';
+    let html = '';
+    const mk = (title, arr, fmt) => arr && arr.length ? `<h3 style="font-size:12px;margin:10px 0 4px;color:var(--gold)">${esc(title)} (${arr.length})</h3>` + arr.slice(0,12).map(fmt).join('') : '';
+    html += mk('Missing/empty SRT', s.missing_examples, x => `<div class="job"><span>${esc(x)}</span></div>`);
+    html += mk('Out-of-order subtitle cues', s.out_of_order_examples, x => `<div class="job"><span>${esc(x.clip)} — ${x.count} of ${x.cues} cues</span></div>`);
+    html += mk('Overlapping subtitle cues', s.overlap_examples, x => `<div class="job"><span>${esc(x.clip)} — ${x.count} of ${x.cues} cues</span></div>`);
+    html += mk('Late first subtitle', s.late_first_examples, x => `<div class="job"><span>${esc(x.clip)} — first cue at ${x.first_sub_s}s</span></div>`);
+    html += mk('Sparse subtitles', s.sparse_examples, x => `<div class="job"><span>${esc(x.clip)} — ${x.wps} w/s</span></div>`);
+    html += mk('Repeated-word stutter', s.repeated_word_examples, x => `<div class="job"><span>${esc(x.clip)} — ${esc(x.cue)}</span></div>`);
+    html += mk('Weak/caption-fragment titles', s.weak_title_examples, x => `<div class="job"><span>${esc(x.clip)} — ${esc(x.title)}</span></div>`);
+    html += mk('Near-duplicate subtitle pairs', d.near_duplicate_examples, x => `<div class="job"><span>${x.similarity} · ${esc(x.a.source)} ${x.a.start}-${x.a.end} (${x.a.status}) vs ${esc(x.b.source)} ${x.b.start}-${x.b.end} (${x.b.status})</span></div>`);
+    html += mk('Repeated-title groups', d.repeated_title_examples, x => `<div class="job"><span>${esc(x.title)} ×${x.count}</span></div>`);
+    const vissues = (vq.issue_examples) || {};
+    const vkeys = Object.keys(vissues);
+    if (vkeys.length) {
+      html += `<h3 style="font-size:12px;margin:10px 0 4px;color:var(--gold)">Video quality issues</h3>`;
+      for (const k of vkeys) {
+        html += `<div class="job"><span>${esc(k)}: ${vissues[k].length}</span></div>`;
+        for (const ex of vissues[k].slice(0,5)) html += `<div class="job" style="margin-left:12px"><span>${esc(Array.isArray(ex)?ex.join(' · '):ex)}</span></div>`;
+      }
+    }
+    $('#editorIssues').innerHTML = html || '<div class="empty">No issues found in the latest scan.</div>';
+    if (r.scanning) setTimeout(loadEditor, 3000);
+  } catch (e) { $('#editorStatus').textContent = 'Editor scan failed: ' + e; }
+}
+async function refresh() {
+  try { render(await api('/api/studio')); await loadEditor(); } catch (e) { $('#pillBoard').className = 'pill off'; $('#pillBoard').textContent = 'studio server offline'; }
+}
+
+/* ---------------- actions ---------------- */
+function opts() { return { game: $('#game').value, clips: +$('#clips').value, clip_length: +$('#clip_length').value, layout: $('#layout').value }; }
+$('#btnQueue').onclick = async () => {
+  const urls = $('#urls').value.split(/\s+/).map(s => s.trim()).filter(Boolean);
+  if (!urls.length) { toast('Paste at least one link'); return; }
+  try { const r = await api('/api/enqueue', {type: 'urls', urls, options: opts()}); toast(r.message || 'Queued'); $('#urls').value = ''; refresh(); }
+  catch (e) { toast(String(e)); }
+};
+$('#btnLocal').onclick = async () => {
+  try { const r = await api('/api/pick_local'); if (r.path) { const q = await api('/api/enqueue', {type: 'local', path: r.path, options: opts()}); toast(q.message || 'Queued'); refresh(); } }
+  catch (e) { toast(String(e)); }
+};
+$('#btnApproveFolder').onclick = () => openFolder('pending');
+window.runMix = async () => {
+  const btn = $('#btnMix'); btn.disabled = true;
+  try { await api('/api/reshuffle', {}); toast('Queue mixed — new order'); refresh(); } catch (e) { toast(String(e)); }
+  btn.disabled = false;
+};
+$('#btnMix').onclick = () => runMix();
+const _btnEditorRefresh = $('#btnEditorRefresh');
+if (_btnEditorRefresh) _btnEditorRefresh.onclick = async () => { $('#editorStatus').textContent = 'Rescanning…'; await api('/api/editor_office?refresh=1'); await loadEditor(); };
+
+
+/* ---------------- working status bar + uploads tab ---------------- */
+let ACT = null, UPLOADS = [], ACTIVITY_TIMER = null, LAST_ACT_TS = 0;
+function fmtAgo(ts) {
+  if (ts == null) return '';
+  const s = Math.max(0, Math.round(Date.now() / 1000 - ts));
+  if (s < 5) return 'just now';
+  if (s < 60) return s + 's ago';
+  if (s < 3600) return Math.round(s / 60) + 'm ago';
+  return Math.round(s / 3600) + 'h ago';
+}
+function showTab(which) {
+  const up = which === 'uploads';
+  $('#tabRefine').classList.toggle('active', !up);
+  $('#tabUploads').classList.toggle('active', up);
+  $('#tabRefine').setAttribute('aria-selected', String(!up));
+  $('#tabUploads').setAttribute('aria-selected', String(up));
+  $('#tabRefinePane').classList.toggle('active', !up);
+  $('#tabUploadsPane').classList.toggle('active', up);
+  if (up) loadActivity();
+}
+window.showTab = showTab;
+
+function renderStatusBar(act, st) {
+  const d = (act && act.daemon) || {};
+  const elD = $('#sbDaemon');
+  if (d.alive) {
+    elD.className = 'sb-item ' + (d.paused ? 'warn' : 'ok');
+    elD.innerHTML = `<span class="sb-dot"></span><b>${d.paused ? 'daemon paused' : 'daemon live'}</b><span class="sb-mono">${esc(fmtAgo(Date.now() / 1000 - (d.heartbeat_ago || 0)))} · pid ${esc(d.pid || '?')}</span>`;
+  } else {
+    elD.className = 'sb-item off';
+    elD.innerHTML = `<span class="sb-dot"></span><b>daemon offline</b>`;
+  }
+  // what's working right now
+  const cur = d.current;
+  const workEl = $('#sbWork'), workTxt = $('#sbWorkText');
+  if (cur && cur.name) {
+    workEl.className = 'sb-item ok';
+    const label = cur.status ? cur.status : 'working';
+    workTxt.textContent = `${label} · ${cur.name}`;
+  } else {
+    workEl.className = 'sb-item';
+    workTxt.textContent = st && st.today ? `idle — today's clip ready` : 'idle';
+  }
+  const jobs = (act && act.jobs) || (st && st.jobs) || [];
+  const active = jobs.filter(j => (j.status || '').toLowerCase() !== 'done');
+  const qEl = $('#sbQueue');
+  qEl.className = 'sb-item' + (active.length ? ' warn' : '');
+  qEl.innerHTML = `queue <b>${active.length}</b>`;
+  const up = (st && st.upload) || (act && act.upload) || {};
+  const cnt = +(up.count || 0), per = +(up.per_day || 20);
+  const uEl = $('#sbUpload');
+  const pct = per ? Math.min(100, Math.round(cnt / per * 100)) : 0;
+  uEl.className = 'sb-item' + (cnt >= per ? ' warn' : '');
+  uEl.innerHTML = `upload <b>${cnt}</b>/${per} <span class="sb-bar"><i style="width:${pct}%"></i></span>`;
+  const due = (st && st.upload && st.upload.api && st.upload.api.due) || 0;
+  const dEl = $('#sbDue');
+  dEl.className = 'sb-item' + (due ? ' ok' : '');
+  dEl.innerHTML = `due <b>${due}</b>`;
+  const unl = (st && st.upload && st.upload.unlisted) || (act && act.uploads_unlisted) || 0;
+  const ulEl = $('#sbUnlisted');
+  ulEl.className = 'sb-item' + (unl ? ' warn' : '');
+  ulEl.innerHTML = `unlisted <b>${unl}</b>`;
+  $('#sbClock').textContent = (act && act.now ? act.now.slice(11) : '') + ' · ' + (st && st.upload && st.upload.last_try ? 'upload try ' + st.upload.last_try.slice(11) : '');
+  $('#tabUploadsCnt').textContent = (act && act.uploads_total) ? String(act.uploads_total) : '';
+}
+
+function upPillClass(r) {
+  if (!r.ok && r.error) return 'failed';
+  if (r.made_public_at || r.privacy === 'public') return 'public';
+  if (r.privacy === 'unlisted') return 'unlisted';
+  return 'private';
+}
+function renderUploads(st, act) {
+  renderUploadsOverview(st, act);
+  UPLOADS = (act && act.uploads) || [];
+  const list = $('#uploadsList');
+  if (!list) return;
+  if (!UPLOADS.length) {
+    list.innerHTML = '<div class="empty">Nothing uploaded yet — approve a clip on the board, then it shows up here.</div>';
+  } else {
+    list.innerHTML = `<table class="up-table"><thead><tr><th>Clip</th><th>Visibility</th><th>Posted</th><th>Link</th></tr></thead><tbody>` + UPLOADS.map((r, i) => {
+      const pill = upPillClass(r);
+      let vis = pill === 'failed' ? '<span class="up-pill failed">failed</span>'
+        : pill === 'public' ? `<span class="up-pill public">public</span>${r.made_public_at ? `<div class="up-sub">made public ${esc(r.made_public_at)}</div>` : ''}`
+        : pill === 'unlisted' ? `<span class="up-pill unlisted">unlisted</span>${r.needs_review ? '<div class="up-sub">needs review → make public</div>' : ''}`
+        : '<span class="up-pill private">private</span>';
+      const sub = [r.error ? `<span style="color:var(--red)">${esc(String(r.error).slice(0, 120))}</span>` : '', r.via ? `via ${esc(r.via)}` : ''].filter(Boolean).join(' · ');
+      return `<tr>
+        <td><div class="up-title" title="${esc(r.title || '')}">${esc(r.title || r.key)}</div><div class="up-sub">${sub}</div></td>
+        <td>${vis}${(r.video_id && !r.error) ? '' : ''}</td>
+        <td><span class="sb-mono">${esc((r.at || '').slice(5))}</span></td>
+        <td>${r.url ? `<a href="${esc(r.url)}" target="_blank" rel="noopener">watch ↗</a>` : '—'}</td>
+      </tr>`;
+    }).join('') + '</tbody></table>';
+  }
+  // due / upcoming queue from posts
+  const q = $('#uploadsQueue');
+  if (q) {
+    const posts = ((st && st.posts) || {}).posts || [];
+    const drafted = posts.filter(p => p.status !== 'posted').slice().sort((a, b) => String(a.approved_day || '9999').localeCompare(String(b.approved_day || '9999')));
+    const today = new Date().toISOString().slice(0, 10);
+    const duePosts = drafted.filter(p => !p.approved_day || String(p.approved_day).slice(0, 10) <= today);
+    const rows = (duePosts.length ? duePosts : drafted.slice(0, 8)).slice(0, 8);
+    q.innerHTML = rows.length ? rows.map(p => {
+      const day = String(p.approved_day || '').slice(0, 10);
+      const isDue = !day || day <= today;
+      return `<div class="item" style="padding:7px 9px"><div class="grow">
+        <div class="t" style="font-size:12.5px">${esc(p.title || '(untitled)')}</div>
+        <div class="s">${isDue ? '<span class="up-pill review">due now</span>' : `<span class="up-pill private">${esc(day)}</span>`} ${esc(p.source_title || '')}</div></div>
+        <button class="ghost small" onclick="uploadKey(${JSON.stringify(p.key || '')})">Upload</button></div>`;
+    }).join('') : '<div class="meta">No approved drafts waiting.</div>';
+  }
+  // daemon log tail
+  const logEl = $('#uploadsLog');
+  if (logEl && act && act.log) {
+    logEl.innerHTML = act.log.map(ln => {
+      const cls = /error|fail|exception|traceback/i.test(ln) ? 'e' : /upload|done|rendering|queued/i.test(ln) ? 'g' : '';
+      const m = ln.match(/^\[(\d{4}-\d\d-\d\d \d\d:\d\d:\d\d)\]\s*(.*)$/);
+      return m ? `<span class="t">${esc(m[1].slice(11))}</span> <span class="${cls}">${esc(m[2])}</span>` : `<span class="${cls}">${esc(ln)}</span>`;
+    }).join('\n');
+    logEl.scrollTop = logEl.scrollHeight;
+  }
+}
+function renderUploadsOverview(st, act) {
+  const el = $('#uploadsOverview'); if (!el) return;
+  const up = (st && st.upload) || {};
+  const cnt = +(up.count || 0), per = +(up.per_day || 20);
+  const total = (act && act.uploads_total) || 0, pub = (act && act.uploads_public) || 0,
+        unl = (act && act.uploads_unlisted) || 0, fail = (act && act.uploads_failed) || 0;
+  const auth = up.auth || {};
+  const api = up.api || {};
+  const mode = api.configured ? 'YouTube Data API (headless)' : (auth.configured ? 'browser (Edge signed in)' : 'not configured');
+  el.innerHTML = `<div class="up-cards">
+    <div class="stat teal"><div class="v">${total}</div><div class="l">clips uploaded</div></div>
+    <div class="stat"><div class="v">${pub}</div><div class="l">public</div></div>
+    <div class="stat gold"><div class="v">${unl}</div><div class="l">unlisted (needs review)</div></div>
+    <div class="stat ${fail ? 'red' : ''}"><div class="v">${fail}</div><div class="l">failed</div></div>
+    <div class="stat"><div class="v">${cnt}/${per}</div><div class="l">today's quota</div></div>
+  </div>
+  <div class="meta">Uploader: <b>${esc(mode)}</b> · schedule <b>${esc(up.per_day || 20)}/day</b>
+    · last try <b>${esc(up.last_try || '—')}</b>
+    ${up.last_result && up.last_result.ok ? `→ <a href="${esc(up.last_result.url || '#')}" target="_blank" rel="noopener">${esc(up.last_result.video_id || '')}</a>` : ''}
+    ${up.last_error ? `<span style="color:var(--red)"> · error: ${esc(String(up.last_error).slice(0, 140))}</span>` : ''}
+    ${api.due != null ? ` · due now <b>${api.due}</b>` : ''}
+  </div>
+  <div class="up-bar"><i style="width:${per ? Math.min(100, Math.round(cnt / per * 100)) : 0}%"></i></div>
+  ${api.hint && !api.configured ? `<div class="meta" style="margin-top:6px">Headless API not set up yet — ${esc(api.hint)}</div>` : ''}
+  ${renderFbMirror(act && act.facebook)}`;
+}
+function renderFbMirror(fb) {
+  if (!fb) return '';
+  const due = fb.due || 0, n = fb.uploads || 0;
+  const mode = fb.api ? 'Graph API (headless)' : 'not connected';
+  return `<div class="panel" style="margin-top:10px;padding:10px 12px">
+    <div class="meta" style="margin-bottom:4px"><b>Facebook Reels mirror</b> — the same reels that go to YouTube are posted to the Facebook Page.</div>
+    <div class="up-cards">
+      <div class="stat" style="--c:var(--blue,#4a9eff)"><div class="v">${n}</div><div class="l">on Facebook</div></div>
+      <div class="stat"><div class="v">${due}</div><div class="l">waiting to post</div></div>
+      <div class="stat"><div class="v">${esc((fb.count_today ?? 0) + '/' + (fb.per_day ?? 25))}</div><div class="l">today's quota</div></div>
+    </div>
+    <div class="meta">Facebook uploader: <b>${esc(mode)}</b>${fb.last_error ? ` · <span style="color:var(--red)">${esc(String(fb.last_error).slice(0,120))}</span>` : ''}</div>
+    ${!fb.configured ? `<div class="meta" style="margin-top:4px">To turn it on: create a Facebook app → Graph API Explorer → select your Page → get a Page access token with <code>pages_manage_posts</code>, then in Studio (or CLI) set page id + token: <code>python daily_clips\fb_upload.py --set-token &lt;page_id&gt; &lt;token&gt;</code>.</div>` : ''}
+  </div>`;
+}
+window.uploadKey = async (key) => {
+  if (!key) return;
+  toast('Uploading…');
+  try {
+    const r = await api('/api/upload', {key, privacy: 'public'});
+    toast(r.ok ? ('Uploaded ' + (r.video_id || '')) : ('Upload failed: ' + (r.error || 'unknown')));
+    loadActivity(); refresh();
+  } catch (e) { toast(String(e)); }
+};
+$('#btnUpNext').onclick = async () => {
+  toast('Uploading next due clip…');
+  try {
+    const r = await api('/api/upload', {});
+    toast(r.skipped ? 'Nothing due right now' : (r.ok ? ('Uploaded ' + (r.video_id || '')) : ('Upload failed: ' + (r.error || 'unknown'))));
+    loadActivity(); refresh();
+  } catch (e) { toast(String(e)); }
+};
+$('#btnUpRefresh').onclick = () => { loadActivity(); refresh(); };
+$('#btnSbRefresh').onclick = () => { loadActivity(); refresh(); };
+async function loadActivity() {
+  try {
+    ACT = await api('/api/activity');
+    LAST_ACT_TS = Date.now();
+    renderStatusBar(ACT, STUDIO || {});
+    renderUploads(STUDIO || {}, ACT);
+  } catch (e) {
+    // studio server unreachable
+    const el = $('#sbDaemon'); if (el) { el.className = 'sb-item off'; el.innerHTML = '<span class="sb-dot"></span><b>studio offline</b>'; }
+  }
+}
+
+refresh();
+loadActivity();
+setInterval(refresh, 3000);
+setInterval(loadActivity, 4000);
+</script>
+</body>
+</html>

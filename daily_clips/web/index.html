@@ -1,0 +1,573 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crit &amp; Quip — Daily Clips</title>
+<style>
+  :root { --bg:#12101c; --panel:#1c1930; --panel2:#262242; --ink:#f4f1ff; --muted:#a49fc4; --accent:#ffd23f; --pink:#ff5fa2; --teal:#6ff0d2; --bad:#ff6b6b; --ok:#5fe08a; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: "Segoe UI", system-ui, sans-serif; background:var(--bg); color:var(--ink); }
+  header { display:flex; align-items:center; gap:12px; padding:14px 22px; background:linear-gradient(90deg,#1a1430,#2a1b3d); border-bottom:1px solid #322b55; position:sticky; top:0; z-index:5; }
+  header h1 { font-size:19px; margin:0; letter-spacing:.5px; }
+  header h1 span { color:var(--accent); }
+  .pill { padding:4px 10px; border-radius:999px; font-size:12px; font-weight:600; background:var(--panel2); color:var(--muted); }
+  .pill.live { color:#0e0e14; background:var(--ok); }
+  .pill.paused { color:#0e0e14; background:var(--accent); }
+  .pill.off { color:#fff; background:var(--bad); }
+  .statusbar { display:flex; align-items:center; gap:8px; flex-wrap:wrap; padding:6px 22px; background:#17132a; border-bottom:1px solid #2a2448; font-size:12px; }
+  .sb { display:inline-flex; align-items:center; gap:6px; padding:3px 9px; border-radius:999px; background:var(--panel2); color:var(--muted); white-space:nowrap; }
+  .sb b { color:var(--ink); font-family:"Cascadia Code",Consolas,monospace; font-size:11.5px; }
+  .sb.ok { color:var(--ok); }
+  .sb.warn { color:var(--accent); }
+  .sb.off { color:var(--bad); }
+  .sb-dot { width:7px; height:7px; border-radius:50%; background:var(--muted); display:inline-block; }
+  .sb.ok .sb-dot { background:var(--ok); }
+  .sb.warn .sb-dot { background:var(--accent); }
+  .sb.off .sb-dot { background:var(--bad); }
+  .sb-bar { display:inline-block; width:70px; height:5px; border-radius:999px; background:#0f0d1a; overflow:hidden; }
+  .sb-bar i { display:block; height:100%; background:linear-gradient(90deg,var(--ok),var(--accent)); }
+  main { display:grid; grid-template-columns: minmax(320px, 420px) 1fr; gap:18px; padding:18px 22px; align-items:start; }
+  @media (max-width: 900px) { main { grid-template-columns: 1fr; } }
+  section { background:var(--panel); border:1px solid #322b55; border-radius:14px; padding:14px 16px; }
+  section h2 { font-size:14px; text-transform:uppercase; letter-spacing:1.2px; color:var(--muted); margin:0 0 10px; }
+  textarea { width:100%; min-height:92px; resize:vertical; background:#0f0d1a; border:1px solid #3a3363; color:var(--ink); border-radius:10px; padding:10px; font:13px/1.4 Consolas, monospace; }
+  input[type=text], select { background:#0f0d1a; border:1px solid #3a3363; color:var(--ink); border-radius:8px; padding:6px 8px; font-size:13px; }
+  label { font-size:12px; color:var(--muted); display:block; margin:8px 0 3px; }
+  .row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-top:10px; }
+  button { background:var(--accent); color:#141018; border:0; border-radius:9px; padding:8px 14px; font-weight:700; font-size:13px; cursor:pointer; }
+  button.ghost { background:var(--panel2); color:var(--ink); }
+  button.ok { background:var(--ok); }
+  button.bad { background:var(--bad); color:#fff; color:#1b0a0a; }
+  button:disabled { opacity:.45; cursor:default; }
+  button:hover:not(:disabled) { filter:brightness(1.08); }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .grid2 select { width:100%; }
+  .job { display:flex; align-items:center; gap:10px; padding:8px 10px; background:var(--panel2); border-radius:10px; margin-bottom:6px; font-size:13px; }
+  .job .name { flex:1; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .job .status { font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:.6px; }
+  .job button { padding:4px 9px; font-size:12px; }
+  .current { padding:10px 12px; background:#2b2050; border:1px solid #4a3b8a; border-radius:10px; font-size:13px; margin-bottom:10px; display:none; }
+  .current b { color:var(--accent); }
+  .card { display:grid; grid-template-columns: 150px 1fr; gap:14px; background:var(--panel); border:1px solid #322b55; border-radius:14px; padding:14px; margin-bottom:14px; }
+  .card.approved { border-color: #3c7a55; }
+  .card.denied { opacity:.5; }
+  /* why-denied box (training signal) */
+  .modal { position:fixed; inset:0; background:rgba(8,6,16,.72); backdrop-filter:blur(3px); display:none; align-items:center; justify-content:center; z-index:50; padding:18px; }
+  .modal.open { display:flex; }
+  .modal .box { width:min(520px, 100%); background:var(--panel); border:1px solid #5c4a9a; border-radius:16px; padding:18px 20px; box-shadow:0 18px 60px rgba(0,0,0,.6); }
+  .modal h3 { margin:0 0 4px; font-size:17px; }
+  .modal .sub { color:var(--accent); font-weight:700; font-size:13px; margin:4px 0 10px; }
+  .modal .hint { color:var(--muted); font-size:12px; margin-bottom:8px; }
+  .modal textarea { width:100%; min-height:88px; resize:vertical; background:#0f0d1a; border:1px solid #3a3363; color:var(--ink); border-radius:10px; padding:10px; font:13px/1.45 inherit; }
+  .modal .actions { display:flex; gap:8px; margin-top:12px; flex-wrap:wrap; }
+  .modal .actions .spacer { flex:1; }
+  .modal .chips { display:flex; gap:6px; flex-wrap:wrap; margin:8px 0 0; }
+  .modal .chip { background:#1b1730; border:1px solid #3a3363; color:var(--muted); border-radius:999px; padding:4px 10px; font-size:12px; cursor:pointer; }
+  .modal .chip:hover { color:var(--ink); border-color:var(--accent); }
+  .thumb { width:150px; aspect-ratio: 9/16; object-fit:cover; border-radius:10px; background:#000; cursor:pointer; }
+  video { width:150px; aspect-ratio: 9/16; border-radius:10px; background:#000; display:none; }
+  .meta { font-size:12px; color:var(--muted); }
+  .meta b { color:var(--ink); }
+  .kw { display:inline-block; background:#2b2550; color:var(--teal); padding:1px 7px; border-radius:999px; font-size:11px; margin:2px 4px 0 0; }
+  .field { margin-top:8px; }
+  .field input[type=text] { width:100%; font-size:14px; font-weight:600; }
+  .actions { display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; }
+  .empty { padding:30px; text-align:center; color:var(--muted); background:var(--panel); border-radius:14px; border:1px dashed #3a3363; }
+  .toast { position:fixed; right:18px; bottom:18px; background:#2d2556; border:1px solid #5446a0; padding:10px 16px; border-radius:10px; font-size:13px; opacity:0; transition:opacity .25s; pointer-events:none; }
+  .toast.show { opacity:1; }
+  details summary { cursor:pointer; color:var(--muted); font-size:12px; margin-top:8px; }
+  .log { font:11px/1.35 Consolas, monospace; color:#b9b4d8; max-height:220px; overflow:auto; white-space:pre-wrap; background:#0f0d1a; border-radius:8px; padding:8px; margin-top:4px; }
+  .drop { border:1px dashed #4a3f85; border-radius:10px; padding:8px; text-align:center; font-size:12px; color:var(--muted); margin-top:8px; }
+  a { color:var(--teal); }
+  .suggest { display:inline-block; font-size:11px; font-weight:700; letter-spacing:.8px; text-transform:uppercase; color:#141018; background:var(--teal); padding:2px 8px; border-radius:999px; margin-right:6px; }
+  .rank { display:inline-block; font-size:11px; color:var(--muted); border:1px solid #3a3363; padding:1px 7px; border-radius:999px; margin-right:6px; }
+  .card.suggested { border-color:#3c7a8a; box-shadow:0 0 0 1px rgba(111,240,210,.18) inset; }
+  .rating { display:inline-flex; align-items:baseline; gap:5px; font-size:12px; font-weight:700; color:var(--c,var(--accent)); background:#15122600; border:1px solid var(--c,var(--accent)); padding:1px 9px; border-radius:999px; margin-right:6px; white-space:nowrap; }
+  .rating b { font-size:14px; letter-spacing:.3px; }
+  .rating small { font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:.7px; opacity:.9; }
+  .rparts { display:flex; gap:5px; flex-wrap:wrap; margin-top:5px; }
+  .rpart { font-size:10.5px; color:var(--muted); background:#17142a; border:1px solid #322b55; border-radius:6px; padding:1px 6px; cursor:default; }
+  .rpart b { color:var(--ink); font-weight:600; }
+  .rbar { height:4px; border-radius:999px; background:#2a2550; overflow:hidden; margin-top:6px; max-width:260px; }
+  .rbar i { display:block; height:100%; background:var(--c,var(--accent)); }
+  .decided .card { grid-template-columns: 90px 1fr; opacity:.85; }
+  .decided .thumb, .decided video { width:90px; }
+  .big { font-size:15px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>CRIT <span>&amp;</span> QUIP — Daily Clips</h1>
+  <span id="daemonPill" class="pill">…</span>
+  <span id="pendingPill" class="pill">0 pending</span>
+  <span style="flex:1"></span>
+  <button id="pauseBtn" class="ghost">Pause queue</button>
+</header>
+<div class="statusbar" id="statusbarLayer" aria-live="polite">
+  <span class="sb" id="sbWork"><span class="sb-dot"></span><b>idle</b></span>
+  <span class="sb" id="sbQueue">queue <b>0</b></span>
+  <span class="sb" id="sbUpload">upload <b>0</b>/20</span>
+  <span class="sb" id="sbDue">pending <b>0</b></span>
+  <span class="sb" id="sbUnlisted">unlisted <b>0</b></span>
+  <span class="sb" id="sbLastTry"></span>
+  <span style="flex:1"></span>
+  <span class="meta" id="sbClock"></span>
+</div>
+<main>
+  <div>
+    <section>
+      <h2>Add to queue</h2>
+      <textarea id="urls" placeholder="Paste YouTube links — one per line&#10;https://youtu.be/…"></textarea>
+      <div class="grid2">
+        <div><label>Game</label>
+          <select id="game">
+            <option value="gaming">Gaming / other</option>
+            <option value="overwatch">Overwatch</option>
+            <option value="runescape">RuneScape</option>
+            <option value="gtav">GTA V</option>
+            <option value="minecraft">Minecraft</option>
+          </select></div>
+        <div><label>Clips per video</label>
+          <select id="clips"><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option></select></div>
+        <div><label>Clip length</label>
+          <select id="clip_length"><option value="18">18 s</option><option value="22">22 s</option><option value="28" selected>28 s</option><option value="35">35 s</option></select></div>
+        <div><label>Layout</label>
+          <select id="layout"><option value="blur" selected>Blur fill</option><option value="crop">Center crop</option></select></div>
+      </div>
+      <label>Hook override (optional — blank = auto-pick from captions)</label>
+      <input type="text" id="hook" style="width:100%" placeholder="e.g. WAIT FOR IT...">
+      <div class="row">
+        <button id="addUrls">Queue links</button>
+        <button id="addLocal" class="ghost">Queue a local recording…</button>
+      </div>
+      <div class="drop" id="drop">…or drop video files / .url files anywhere on this window</div>
+    </section>
+    <section style="margin-top:16px">
+      <h2>Queue</h2>
+      <div id="current" class="current"></div>
+      <div id="jobs"></div>
+      <div id="history" style="margin-top:10px"></div>
+    </section>
+  </div>
+  <div>
+    <div id="today"></div>
+    <div class="row" style="margin:14px 0 10px;justify-content:space-between">
+      <h2 style="font-size:14px;text-transform:uppercase;letter-spacing:1.2px;color:var(--muted);margin:0">Pending approval</h2>
+      <span>
+        <button class="ghost" id="mixBtn" title="Mix the pending queue again — a weighted shuffle where higher-rated clips come up sooner">🔀 Mix order</button>
+        <button class="ghost" id="browseBtn" title="Show every pending clip instead of one at a time">Browse all</button>
+      </span>
+    </div>
+    <div id="pending"></div>
+    <div id="schedule"></div>
+    <div class="decided">
+      <h2 style="font-size:14px;text-transform:uppercase;letter-spacing:1.2px;color:var(--muted);margin:18px 0 10px">Decided</h2>
+      <div id="decided"></div>
+    </div>
+  </div>
+</main>
+<div id="whyModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="whyTitle">
+  <div class="box">
+    <h3 id="whyTitle">Why deny this clip?</h3>
+    <div class="sub" id="whySub"></div>
+    <div class="hint">This trains the picker — your reason is saved with the clip and future suggestions avoid what you called out. <b>Ctrl+Enter</b> submits.</div>
+    <textarea id="whyText" placeholder="e.g. he babbles at the end · no payoff · slow start · too long · too short · no ideas · off-topic · wrong voice"></textarea>
+    <div class="chips">
+      <span class="chip" onclick="whyChip(this)">babbles at the end</span>
+      <span class="chip" onclick="whyChip(this)">no payoff</span>
+      <span class="chip" onclick="whyChip(this)">no ideas</span>
+      <span class="chip" onclick="whyChip(this)">doesn't hold one idea</span>
+      <span class="chip" onclick="whyChip(this)">slow start</span>
+      <span class="chip" onclick="whyChip(this)">too long</span>
+      <span class="chip" onclick="whyChip(this)">too short</span>
+      <span class="chip" onclick="whyChip(this)">off-topic</span>
+    </div>
+    <div class="actions">
+      <button class="bad" id="whySubmit">Submit &amp; deny</button>
+      <button class="ghost" id="whySkip">Deny without a reason</button>
+      <span class="spacer"></span>
+      <button class="ghost" id="whyCancel">Cancel</button>
+    </div>
+  </div>
+</div>
+<div id="toast" class="toast"></div>
+<script>
+// Phone access: if the link carries ?token=…, remember it so /api calls stay authorized.
+(() => { const t = new URLSearchParams(location.search).get('token');
+  if (t) document.cookie = 'cq_token=' + encodeURIComponent(t) + '; path=/; max-age=2592000; SameSite=Lax'; })();
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let state = null, pendingSig = "", browseAll = false, focusId = null, focusTimer = null;
+
+function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('show'), 2400); }
+
+async function api(path, body) {
+  const r = await fetch(path, body === undefined ? {} : { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body) });
+  if (!r.ok) throw new Error((await r.text()) || r.statusText);
+  return r.json();
+}
+
+window.removeJob = async (name) => { try { await api('/api/remove_job', {name}); toast('Removed from queue'); refresh(); } catch (e) { toast(String(e)); } };
+window.playThis = (img) => { const v = img.nextElementSibling; img.style.display = 'none'; v.style.display = 'block'; v.play(); };
+window.copyThis = async (btn) => { try { await navigator.clipboard.writeText(btn.dataset.ct || ''); toast('Copied to clipboard'); } catch (e) { toast('Copy failed'); } };
+window.decide = (id, decision, btn) => {
+  if (decision === 'denied') { askWhy(id, btn); return; }
+  applyDecide(id, decision, btn, null);
+};
+
+let whyPending = null;
+function askWhy(id, btn) {
+  const card = btn.closest('.card');
+  whyPending = {id, btn};
+  const modal = $('#whyModal');
+  $('#whyTitle').textContent = 'Why deny this clip?';
+  $('#whySub').textContent = card.querySelector('.title') ? card.querySelector('.title').value : '';
+  $('#whyText').value = '';
+  modal.classList.add('open');
+  setTimeout(() => $('#whyText').focus(), 30);
+}
+function closeWhy() { $('#whyModal').classList.remove('open'); whyPending = null; }
+window.closeWhy = closeWhy;
+window.whyChip = (chip) => { const t = $('#whyText'); t.value = t.value.trim() ? t.value.trim() + '; ' + chip.textContent : chip.textContent; t.focus(); };
+window.submitWhy = (skip) => {
+  if (!whyPending) return;
+  const reason = skip ? '' : $('#whyText').value.trim();
+  const {id, btn} = whyPending;
+  closeWhy();
+  applyDecide(id, 'denied', btn, reason);
+};
+$('#whySubmit').onclick = () => submitWhy(false);
+$('#whySkip').onclick = () => submitWhy(true);
+$('#whyCancel').onclick = () => closeWhy();
+$('#whyText').addEventListener('keydown', (e) => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) submitWhy(false); if (e.key === 'Escape') closeWhy(); });
+$('#whyModal').addEventListener('click', (e) => { if (e.target.id === 'whyModal') closeWhy(); });
+// Keyboard shortcuts on the board: ←/→ skip, A approve, D deny (ignored while typing).
+document.addEventListener('keydown', (e) => {
+  const t = e.target;
+  if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable)) return;
+  if ($('#whyModal').classList.contains('open')) return;
+  const k = e.key.toLowerCase();
+  const card = document.querySelector('.card.pending');
+  if (!card) return;
+  const id = card.dataset.id;
+  if (k === 'arrowright') { e.preventDefault(); browseNext(); }
+  else if (k === 'arrowleft') { e.preventDefault(); const list = currentPending(); const i = list.findIndex(p => p.id === focusId); focusId = list[(i - 1 + list.length) % list.length].id; renderPending(list, true); autoplayFocus(); }
+  else if (k === 'a') { e.preventDefault(); applyDecide(id, 'approved', card.querySelector('.ok'), null); }
+  else if (k === 'd') { e.preventDefault(); const btn = card.querySelector('.bad'); if (btn) askWhy(id, btn); }
+});
+
+window.applyDecide = async (id, decision, btn, reason) => {
+  const card = btn.closest('.card');
+  const title = card.querySelector('.title') ? card.querySelector('.title').value : '';
+  // Dismiss immediately: the card leaves the queue and the next suggestion plays.
+  const nextId = nextPendingId(id);
+  card.style.transition = 'opacity .15s, transform .15s';
+  card.style.opacity = '0'; card.style.transform = 'translateX(24px)';
+  try {
+    await api('/api/decide', {id, decision, title, reason});
+    toast(decision === 'approved' ? 'Approved ✓ — next up' : (reason ? 'Denied · reason saved for training — next up' : 'Denied — next up'));
+    focusId = nextId;
+    await refresh(true);
+    autoplayFocus();
+  } catch (e) { card.style.opacity = ''; card.style.transform = ''; toast(String(e)); }
+};
+
+function currentPending() { return (state && state.pending || []).filter(p => (p.status || 'pending') === 'pending'); }
+function nextPendingId(afterId) {
+  const list = currentPending();
+  const i = list.findIndex(p => p.id === afterId);
+  const rest = list.filter(p => p.id !== afterId);
+  if (!rest.length) return null;
+  return list[i + 1] ? list[i + 1].id : rest[0].id;   // the one after it, else wrap to the top
+}
+
+function autoplayFocus() {
+  clearTimeout(focusTimer);
+  const list = currentPending();
+  if (!list.length) return;
+  if (!focusId || !list.some(p => p.id === focusId)) focusId = list[0].id;
+  const card = document.querySelector(`.card[data-id="${CSS.escape(focusId)}"]`);
+  if (!card) return;
+  // Let the layout settle, then start the clip.
+  focusTimer = setTimeout(() => {
+    const v = card.querySelector('video');
+    const img = card.querySelector('.thumb');
+    if (v && img) { img.style.display = 'none'; v.style.display = 'block'; try { v.muted = false; v.play().catch(() => {}); } catch (e) {} }
+  }, 120);
+}
+
+function browseNext() {
+  const list = currentPending();
+  if (!list.length) return;
+  const i = list.findIndex(p => p.id === focusId);
+  focusId = list[(i + 1) % list.length].id;
+  renderPending(list, true);
+  autoplayFocus();
+}
+window.browseNext = browseNext;
+$('#browseBtn').onclick = () => { browseAll = !browseAll; $('#browseBtn').textContent = browseAll ? 'One at a time (mixed)' : 'Browse all'; renderPending(currentPending(), true); if (!browseAll) autoplayFocus(); };
+$('#mixBtn').onclick = async () => {
+  const btn = $('#mixBtn'); btn.disabled = true;
+  try {
+    await api('/api/reshuffle', {});
+    focusId = null; pendingSig = '';
+    await refresh(true);
+    toast('Queue mixed — new order');
+    autoplayFocus();
+  } catch (e) { toast(String(e)); }
+  btn.disabled = false;
+};
+window.openFolder = async (id) => { try { await api('/api/open_folder', {id}); } catch (e) { toast(String(e)); } };
+window.openJob = async (dir) => { try { await api('/api/open_path', {path: dir}); } catch (e) { toast(String(e)); } };
+window.pickIdea = (sel) => { if (sel.value) sel.closest('.card').querySelector('.title').value = sel.value; };
+
+function ideaOptions(p) {
+  return (p.title_ideas || []).filter(x => x && x !== p.title).slice(0, 5)
+    .map(x => `<option value="${esc(x)}">${esc(x)}</option>`).join('');
+}
+
+function ratingColor(r) { return r >= 7.8 ? 'var(--teal)' : (r >= 6.2 ? 'var(--ok)' : (r >= 4.5 ? 'var(--accent)' : 'var(--bad)')); }
+function ratingBadge(p) {
+  const r = Number(p.rating || 0);
+  if (!r) return '';
+  const c = ratingColor(r);
+  const parts = p.rating_parts || {}, n = p.rating_note || {};
+  const tip = `${p.rating_label || ''} — history ${parts.history ?? '-'} / hook ${parts.hook ?? '-'} / length ${parts.length ?? '-'} / idea ${parts.idea ?? '-'} / clearance ${parts.clearance ?? '-'}` +
+    (n.channel ? ` · channel ${n.channel}` : '') +
+    (n.target_length ? ` · target length ${n.target_length}s` : '') +
+    (n.ends_sentence ? ' · ends on a full sentence' : ' · does NOT end on a full sentence') +
+    (n.starts_clean ? ' · opens cleanly' : ' · opens mid-sentence') +
+    (n.history_bias != null ? ` · history bias ${n.history_bias}` : '') +
+    (n.reason_penalty ? ` · deny-reason penalty ${n.reason_penalty}` : '');
+  return `<span class="rating" style="--c:${c}" title="${esc(tip)}"><b>★ ${r.toFixed(1)}</b><small>${esc(p.rating_label || '')}</small></span>`;
+}
+function ratingParts(p) {
+  const parts = p.rating_parts || {};
+  const labels = {idea:'idea', hook:'hook', history:'history', length:'length', clearance:'clear', score:'clip'};
+  const keys = Object.keys(labels).filter(k => parts[k] != null);
+  const noteTip = {
+    idea: 'Whole-idea score: clean start/end, enough spoken substance, few fillers, one thought',
+    hook: 'Hook + title punch',
+    history: 'How your picked history rates this — channel approval rate + topic words + source, minus deny-reason penalties',
+    length: 'Distance from your preferred clip length (history: 21-27 s approves best)',
+    clearance: 'Copyright clearance gate',
+    score: 'Raw clipper moment score',
+  };
+  const bits = keys.map(k => `<span class="rpart" title="${esc(noteTip[k] || k)}">${labels[k]} <b>${Number(parts[k]).toFixed(1)}</b></span>`).join('');
+  return bits ? `<div class="rparts">${bits}</div><div class="rbar" style="--c:${ratingColor(Number(p.rating || 0))}"><i style="width:${Math.max(2, Math.min(100, Number(p.rating || 0) * 10))}%"></i></div>` : '';
+}
+
+function pendingCard(p, i, total) {
+  const rank = p.suggest_rank || (i + 1);
+  const rv = Number(p.rating || 0);
+  const badge = p.suggested
+    ? `<span class="suggest" title="${esc(p.suggest_reason || '')}">✦ Top rated</span>`
+    : `<span class="rank" title="Rank by rating (not the order you see — the queue is mixed)">#${rank} rated of ${total}</span>`;
+  return `<div class="card pending${p.suggested ? ' suggested' : ''}" data-id="${esc(p.id)}">
+    <div>
+      <img class="thumb" src="/thumb/${esc(p.stem)}/${esc(p.clip_name)}" onclick="playThis(this)" alt="clip preview">
+      <video src="/clip/${esc(p.stem)}/${esc(p.clip_name)}" controls preload="metadata" playsinline poster="/thumb/${esc(p.stem)}/${esc(p.clip_name)}"></video>
+    </div>
+    <div>
+      <div class="meta">${ratingBadge(p)}${badge}${esc(p.job)} · <b>${esc(p.source_title || p.source)}</b> · ${Number(p.start).toFixed(1)}–${Number(p.end).toFixed(1)}s (${Number(p.duration).toFixed(1)}s)${p.source_url ? ` · <a href="${esc(p.source_url)}" target="_blank" rel="noopener">source</a>` : ''}</div>
+      ${ratingParts(p)}
+      <div style="margin-top:6px">${(p.keywords || []).map(k => `<span class="kw">${esc(k)}</span>`).join('')}</div>
+      ${p.hook ? `<div class="meta" style="margin-top:6px">Hook on screen: <b>${esc(p.hook)}</b></div>` : ''}
+      ${p.narration ? `<div class="meta" style="margin-top:6px">🎙 Narration: <b>${esc(p.narration)}</b></div>` : (p.narrated === false ? `<div class="meta" style="margin-top:6px;color:var(--bad)">⚠ No narration (original audio only)</div>` : '')}
+      ${p.compliance ? `<div class="meta" style="margin-top:6px">${p.compliance.status === 'cleared' ? `<span style="color:var(--ok)">✓ Cleared (${esc(p.compliance.basis)})</span>` : (p.compliance.status === 'blocked' ? `<span style="color:var(--bad)">⛔ Blocked: ${esc((p.compliance.reasons || [])[0] || '')}</span>` : `<span style="color:#e8b34a">⚖ ${esc(p.compliance.license)} — commentary/fair-use only · uploads Unlisted until cleared</span>`)}</div>` : ''}
+      <div class="field"><label>Title (auto-picked — edit if you want)</label>
+        <input type="text" class="title" value="${esc(p.title || '')}"></div>
+      ${ideaOptions(p) ? `<label>Original title ideas</label><select class="ideas" onchange="pickIdea(this)"><option value="">— pick one —</option>${ideaOptions(p)}</select>` : ''}
+      <div class="field"><details><summary>Description / hashtags</summary><div class="log" style="white-space:pre-wrap">${esc(p.description || '')}</div></details></div>
+      <div class="actions">
+        <button class="ok" onclick="decide('${esc(p.id)}','approved',this)">✓ Approve</button>
+        <button class="bad" onclick="decide('${esc(p.id)}','denied',this)">✕ Deny</button>
+        <button class="ghost" onclick="openFolder('${esc(p.id)}')">Open folder</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+function decidedCard(p) {
+  const ok = p.status === 'approved';
+  return `<div class="card ${esc(p.status)}" data-id="${esc(p.id)}">
+    <div><img class="thumb" src="/thumb/${esc(p.stem)}/${esc(p.clip_name)}" alt=""></div>
+    <div>
+      <div class="meta">${ok ? '✓ Approved' : '✕ Denied'} · ${esc(p.job)} · <b>${esc(p.source_title || p.source)}</b> · ${Number(p.duration).toFixed(1)}s</div>
+      <div style="font-weight:700;margin-top:3px">${esc(p.title || '')}</div>
+      <div class="meta" style="margin-top:4px;color:${ok ? 'var(--ok)' : 'var(--bad)'}">${ok ? `For ${esc(p.approved_day || '')}${p.evergreen ? ' · evergreen' : ''} · ready to upload` : `Denied${p.deny_reason ? ' · why: ' + esc(p.deny_reason) : ''}${p.recut_at ? ' · recut & re-queued with more context' : ''}`}</div>
+      <div class="actions">
+        ${ok ? `<button class="ghost" data-ct="${esc(p.description || '')}" onclick="copyThis(this)">Copy description</button>
+        <button class="ghost" data-ct="${esc((p.title || '') + '\n\n' + (p.description || ''))}" onclick="copyThis(this)">Copy title + description</button>` : ''}
+        <button class="ghost" onclick="openFolder('${esc(p.id)}')">Open folder</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderPending(pending, force) {
+  const el = $('#pending');
+  pending = (pending || []).filter(p => (p.status || 'pending') === 'pending');
+  const sig = pending.map(p => `${p.id}:${p.title}:${p.suggest_rank}:${p.rating}`).join('|') + '|' + browseAll + '|' + focusId;
+  if (!force && sig === pendingSig) return false;   // keep whatever the user is typing
+  pendingSig = sig;
+  if (!pending.length) {
+    focusId = null;
+    el.innerHTML = '<div class="empty">Inbox zero — nothing waiting for approval. Queue a video on the left and its clips will show up here.</div>';
+    return true;
+  }
+  if (!focusId || !pending.some(p => p.id === focusId)) focusId = pending[0].id;
+  const total = pending.length;
+  const i = Math.max(0, pending.findIndex(p => p.id === focusId));
+  if (browseAll) {
+    el.innerHTML = pending.map((p, k) => pendingCard(p, k, total)).join('');
+    return true;
+  }
+  const p = pending[i];
+  const bar = total > 1
+    ? `<div class="row" style="justify-content:space-between;margin-bottom:10px"><span class="meta">${i + 1} of ${total} pending · one at a time · <b>mixed order</b> (weighted by ★ rating: idea, hook, history &amp; your deny reasons)</span>
+       <span><button class="ghost" onclick="browseNext()">Skip to next →</button></span></div>`
+    : '';
+  el.innerHTML = bar + pendingCard(p, i, total);
+  return true;
+}
+
+function renderDecided(decided) {
+  const el = $('#decided');
+  const sig = (decided || []).map(p => `${p.id}:${p.status}:${p.title}`).join('|');
+  if (sig === renderDecided._sig) return;
+  renderDecided._sig = sig;
+  if (!decided || !decided.length) { el.innerHTML = '<div class="meta">Nothing decided yet.</div>'; return; }
+  el.innerHTML = decided.slice(0, 12).map(decidedCard).join('');
+}
+
+function renderTodayAndSchedule(st) {
+  const t = st.today, el = $('#today');
+  if (t) {
+    const kind = t.kind === 'evergreen' ? 'Evergreen pick (no new approval today)' : "Today's clip";
+    el.innerHTML = `<div style="background:linear-gradient(90deg,#2c2258,#3a2a6e);border:1px solid #5a48ad;border-radius:14px;padding:12px 16px">
+      <div class="meta" style="text-transform:uppercase;letter-spacing:1px;font-size:11px;color:var(--accent)">${esc(kind)} · ${esc(t.day)}</div>
+      <div style="font-size:17px;font-weight:700;margin-top:4px">${esc(t.title || '(untitled)')}</div>
+      <div class="meta">${esc(t.source_title || '')}</div></div>`;
+  } else {
+    el.innerHTML = `<div style="background:var(--panel2);border:1px dashed #4a3f85;border-radius:14px;padding:12px 16px" class="meta">No clip approved for today yet — approve one below and it becomes today's post.</div>`;
+  }
+  const days = (st.days || []).slice(-7);
+  let sched = '';
+  if (days.length) {
+    sched = '<h2 style="margin-top:16px">Daily schedule</h2>' + days.map(d => `<div class="job"><span class="status">${esc(d.day)}</span><span class="name">${esc(d.primary.title || '')} <span class="meta">· ${esc(d.primary.source_title || '')}${d.backups.length ? ' · ' + d.backups.length + ' backup(s)' : ''}</span></span></div>`).join('');
+  }
+  $('#schedule').innerHTML = sched;
+}
+
+function jobRow(j) {
+  return `<div class="job"><span class="status">${esc(j.status || 'queued')}</span><span class="name" title="${esc(j.label || j.name)}">${esc(j.label || j.name)}</span>
+    ${j.removable ? `<button class="bad" onclick="removeJob('${esc(j.name)}')" title="Remove">✕</button>` : ''}</div>`;
+}
+
+function renderStatus(s) {
+  const d = s.daemon || {};
+  const cur = s.current || {};
+  const w = $('#sbWork');
+  if (!d.alive) { w.className = 'sb off'; w.innerHTML = '<span class="sb-dot"></span><b>daemon offline</b>'; }
+  else if (cur && cur.name) { w.className = 'sb ok'; w.innerHTML = `<span class="sb-dot"></span><b>${esc(cur.status || 'working')}</b> ${esc(cur.name)}${cur.source ? ' · ' + esc(cur.source) : ''}`; }
+  else if (d.paused) { w.className = 'sb warn'; w.innerHTML = '<span class="sb-dot"></span><b>paused</b>'; }
+  else { w.className = 'sb ok'; w.innerHTML = '<span class="sb-dot"></span><b>idle</b> — waiting for new links'; }
+  const jobs = (s.jobs || []).filter(j => (j.status || '').toLowerCase() !== 'done');
+  $('#sbQueue').innerHTML = `queue <b>${jobs.length}</b>`;
+  const u = s.upload || {};
+  const cnt = +(u.count || 0), per = +(u.per_day || 20);
+  const pct = per ? Math.min(100, Math.round(cnt / per * 100)) : 0;
+  const ue = $('#sbUpload');
+  ue.className = 'sb' + (cnt >= per ? ' warn' : (cnt ? ' ok' : ''));
+  ue.innerHTML = `upload <b>${cnt}</b>/${per} <span class="sb-bar"><i style="width:${pct}%"></i></span>`;
+  const pend = (s.pending || []).filter(p => (p.status || 'pending') === 'pending');
+  $('#sbDue').innerHTML = `pending <b>${pend.length}</b>`;
+  const unl = +(u.unlisted || 0);
+  const ul = $('#sbUnlisted');
+  ul.className = 'sb' + (unl ? ' warn' : '');
+  ul.innerHTML = `unlisted <b>${unl}</b>`;
+  const lt = $('#sbLastTry');
+  if (u.last_try) {
+    lt.className = 'sb' + (u.last_error ? ' off' : '');
+    lt.innerHTML = u.last_error ? `last upload <b>failed</b>` : `last upload try <b>${esc((u.last_try || '').slice(11, 16))}</b>`;
+    lt.title = u.last_error || '';
+  } else { lt.textContent = ''; }
+  $('#sbClock').textContent = new Date().toLocaleTimeString([], {hour12:false});
+}
+function render(forcePending) {
+  if (!state) return;
+  const d = state.daemon || {};
+  const pill = $('#daemonPill');
+  if (!d.alive) { pill.className = 'pill off'; pill.textContent = 'daemon offline'; }
+  else if (d.paused) { pill.className = 'pill paused'; pill.textContent = 'paused'; }
+  else { pill.className = 'pill live'; pill.textContent = 'daemon running'; }
+  $('#pauseBtn').textContent = d.paused ? 'Resume queue' : 'Pause queue';
+  const pend = state.pending || [];
+  const decided = state.decided || [];
+  $('#pendingPill').textContent = `${pend.length} pending · ${decided.filter(p => p.status === 'approved').length} approved`;
+  renderStatus(state);
+  const cur = state.current;
+  const curEl = $('#current');
+  if (cur && cur.status) { curEl.style.display = 'block'; curEl.innerHTML = `<b>Now:</b> ${esc(cur.name)} — ${esc(cur.status)}${cur.source ? ' · ' + esc(cur.source) : ''}`; }
+  else curEl.style.display = 'none';
+  const jobs = state.jobs || [];
+  const jobsJson = JSON.stringify(jobs);
+  if (jobsJson !== render._jobs) { render._jobs = jobsJson; $('#jobs').innerHTML = jobs.length ? jobs.map(jobRow).join('') : '<div class="meta">Queue is empty. Add a YouTube link above.</div>'; }
+  renderTodayAndSchedule(state);
+  const hist = (state.history || []).filter(h => h.status === 'done' || h.status === 'failed').slice(-6).reverse();
+  render._hist = hist; 
+  $('#history').innerHTML = hist.length ? '<h2>Recent jobs</h2>' + hist.map((h, i) => `<div class="job"><span class="status" style="color:${h.status === 'done' ? 'var(--ok)' : 'var(--bad)'}">${esc(h.status)}</span><span class="name">${esc(h.name)} ${h.source ? '· ' + esc(h.source) : ''}${h.errors && h.errors.length ? ' · ' + esc(h.errors.join('; ')) : ''}</span><button class="ghost" onclick="openJobAt(${i})">Open</button></div>`).join('') : '';
+  renderDecided(decided);
+  return renderPending(pend, forcePending);
+}
+window.openJobAt = (i) => { const h = render._hist[i]; if (h) openJob(h.job_dir); };
+
+async function refresh(force) {
+  try { state = await api('/api/state'); const changed = render(force); if (changed) autoplayFocus(); }
+  catch (e) { const pill = $('#daemonPill'); pill.className = 'pill off'; pill.textContent = 'server offline'; }
+}
+
+function optionsFromForm() {
+  return { game: $('#game').value, clips: +$('#clips').value, clip_length: +$('#clip_length').value, layout: $('#layout').value, hook: $('#hook').value.trim() || null };
+}
+async function enqueue(body) {
+  try { const r = await api('/api/enqueue', body); toast(r.message || 'Queued'); await refresh(); }
+  catch (e) { toast(String(e)); }
+}
+$('#addUrls').onclick = () => {
+  const urls = $('#urls').value.split(/\s+/).map(s => s.trim()).filter(Boolean);
+  if (!urls.length) { toast('Paste at least one link'); return; }
+  enqueue({ type: 'urls', urls, options: optionsFromForm() });
+  $('#urls').value = '';
+};
+$('#addLocal').onclick = async () => {
+  try { const r = await api('/api/pick_local'); if (r.path) await enqueue({ type: 'local', path: r.path, options: optionsFromForm() }); }
+  catch (e) { toast(String(e)); }
+};
+$('#pauseBtn').onclick = async () => { const d = state.daemon || {}; try { await api('/api/pause', {paused: !d.paused}); await refresh(); } catch (e) { toast(String(e)); } };
+
+// Drag & drop: text files (.url/.txt) are read in-page; video files are sent to the server
+// which tries to resolve the real path (Electron/WebView) or asks for the picker.
+document.addEventListener('dragover', e => e.preventDefault());
+document.addEventListener('drop', async e => {
+  e.preventDefault();
+  const files = [...(e.dataTransfer.files || [])];
+  for (const f of files.filter(f => /\.(url|txt)$/i.test(f.name))) {
+    const text = await f.text();
+    const urls = text.split(/\s+/).map(s => s.trim()).filter(Boolean);
+    if (urls.length) await enqueue({ type: 'urls', urls, options: optionsFromForm() });
+  }
+  for (const f of files.filter(f => /\.(mp4|mkv|mov|webm|avi|m4v)$/i.test(f.name))) {
+    const p = f.path || f.webkitRelativePath || '';
+    if (p && p.length > 2) { await enqueue({ type: 'local', path: p, options: optionsFromForm() }); }
+    else toast('Use “Queue a local recording…” for this video (browser hides the file path)');
+  }
+});
+
+refresh(true);
+setInterval(refresh, 3000);
+</script>
+</body>
+</html>

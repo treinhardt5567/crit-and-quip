@@ -1,0 +1,85 @@
+{
+ "mix_seed": 550984686,
+ "mix_day": "2026-12-22",
+ "heartbeat": 1797989777.89904,
+ "daemon_pid": 27708,
+ "started": 1797988380.840849,
+ "current": {
+  "name": "This Season Has the Most Insane Challenges We've Ever Done\u2026 OhHH",
+  "job_id": "recut-hUYP14z7zOQ-20261221-013243_20261221-014238__01_recut-huyp14z7zoq-20261221-01324",
+  "status": "uploading",
+  "source": "YouTube",
+  "phase": "uploading to YouTube (unlisted review)",
+  "progress": 0.35,
+  "started": 1797989712.6393554
+ },
+ "history": [
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\recut-X92bQhzgnIg-20261222-200104_20261222-200333",
+   "name": "recut-X92bQhzgnIg-20261222-200104",
+   "queued": 1797987813.0362976,
+   "status": "done",
+   "updated": 1797987850.8419707,
+   "source": "recut-X92bQhzgnIg-20261222-200104.mp4",
+   "errors": []
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\recut-rznOFFB9LYs-20261222-200121_20261222-200403",
+   "name": "recut-rznOFFB9LYs-20261222-200121",
+   "queued": 1797987843.052671,
+   "status": "done",
+   "updated": 1797987872.58076,
+   "source": "recut-rznOFFB9LYs-20261222-200121.mp4",
+   "errors": []
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261222-200145_20261222-200413",
+   "name": "daily-20261222-200145",
+   "queued": 1797987853.2413425,
+   "status": "done",
+   "updated": 1797987894.0702288,
+   "sources": [
+    "CWTuFGVQLRA.mp4"
+   ],
+   "last_title": "[Jerma] \"Mom do you still love me anymore?\"",
+   "source": "CWTuFGVQLRA.mp4",
+   "errors": []
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\recut-N3GIez-eGno-20261222-200203_20261222-200440",
+   "name": "recut-N3GIez-eGno-20261222-200203",
+   "queued": 1797987880.160079,
+   "status": "done",
+   "updated": 1797987909.8036327,
+   "source": "recut-N3GIez_eGno-20261222-200203.mp4",
+   "errors": []
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261222-201809_20261222-201809",
+   "name": "daily-20261222-201809",
+   "queued": 1797988689.322378,
+   "status": "done",
+   "updated": 1797988731.1021783,
+   "sources": [
+    "W-Qc8z8YXyU.mp4"
+   ],
+   "last_title": "xQc tried so hard to not laugh reacting to Drake - ICEMAN and still glazed through it",
+   "source": "W-Qc8z8YXyU.mp4",
+   "errors": []
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261222-203417_20261222-203417",
+   "name": "daily-20261222-203417",
+   "queued": 1797989657.5469372,
+   "status": "done",
+   "updated": 1797989700.9957278,
+   "sources": [
+    "MJvHs_OYzwk.mp4"
+   ],
+   "last_title": "Asmongold regrets everything",
+   "source": "MJvHs_OYzwk.mp4",
+   "errors": []
+  }
+ ],
+ "paused": false
+}

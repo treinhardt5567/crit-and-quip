@@ -1,0 +1,48 @@
+{
+  "last_day": "2026-12-21",
+  "last_try": "2026-12-22 20:34:01",
+  "last_error": "saved as Private (Draft) although Unlisted was selected — and the Edit-draft repair failed",
+  "last_key": "recut-Mxs30-4E8iA-20261221-012343_20261221-012439__01_recut-mxs30-4e8ia-20261221-01234",
+  "last_result": {
+    "ok": false,
+    "video_id": "",
+    "url": "",
+    "error": "saved as Private (Draft) although Unlisted was selected — and the Edit-draft repair failed"
+  },
+  "day": "2026-12-22",
+  "count": 25,
+  "per_day": 100,
+  "made_public": {
+    "at": "2026-12-22 18:48:24",
+    "done": [
+      "iDOxQIHGJIk"
+    ],
+    "failed": []
+  },
+  "failed": {
+    "daily-20261220-230701_20261220-231849__03_8pyez8cj1ie": 1797976368.8788946,
+    "daily-20261220-210754_20261220-223447__01_7ji6dxvujqc": 1797972614.178462,
+    "daily-20261220-210754_20261220-223447__03_og0eykki7hy": 1797977717.8356483,
+    "daily-20261220-210152_20261220-221048__04_3-hz2pv-61i": 1797982586.5521765,
+    "daily-20261220-230701_20261220-231849__01_c8s3kuvbzfa": 1797982781.4935217,
+    "daily-20261220-212125_20261220-224557__03_yqiaocbrvak": 1797988516.6626458,
+    "recut-w0SZBaE-J24-20261221-012703_20261221-013142__01_recut-w0szbae-j24-20261221-01270": 1797983286.0928006,
+    "daily-20261220-210754_20261220-223447__04_7ji6dxvujqc": 1797988672.62965,
+    "daily-20261220-211332_20261220-215019__04_tkg6ab54hhi": 1797983827.8296816,
+    "recut-djyOafBkIRI-20261221-013127_20261221-013938__01_recut-djyoafbkiri-20261221-01312": 1797984006.8141093,
+    "recut-mxs30-4e8ia-20261221-011841_20261221-012307__01_mxs30-4e8ia": 1797989208.8049123,
+    "recut-3FPY5JUUIkc-20261221-012947_20261221-013621__01_recut-3fpy5juuikc-20261221-01294": 1797989483.1903884,
+    "recut-Mxs30-4E8iA-20261221-012343_20261221-012439__01_recut-mxs30-4e8ia-20261221-01234": 1797989641.675953,
+    "recut-hUYP14z7zOQ-20261221-013243_20261221-014238__01_recut-huyp14z7zoq-20261221-01324": 1797988355.9961214,
+    "daily-20261220-231854_20261220-232101__02_abkkpxz-po": 1797988874.8563282,
+    "recut-3FPY5JUUIkc-20261221-012912_20261221-013509__01_recut-3fpy5juuikc-20261221-01291": 1797989029.850923,
+    "daily-20261220-212426_20261220-214452__01_u0whed6n-zc": 1797989186.5983508
+  },
+  "notified_hint": "browse relay not connected (the browser extension relay must be running)",
+  "pub_day": "2026-12-22",
+  "pub_count": 1,
+  "last_public": {
+    "video_id": "iDOxQIHGJIk",
+    "at": "2026-12-22 18:48:24"
+  }
+}

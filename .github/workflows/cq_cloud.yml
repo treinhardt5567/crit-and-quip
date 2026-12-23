@@ -1,0 +1,75 @@
+name: Crit & Quip — cloud clips
+
+# Free always-on compute: GitHub Actions schedule (no PC needed).
+# Each run: flip due Unlisted uploads to Public, upload approved clips via the YouTube
+# Data API, and — when nothing is due — clip the next unseen playlist video.
+#
+# One-time setup (repo → Settings → Secrets and variables → Actions):
+#   CQ_YT_CLIENT_JSON  = contents of the Google OAuth desktop client JSON
+#   CQ_YT_TOKEN_JSON   = contents of daily_clips/appdata/yt_token.json (from `--auth`)
+# Optional repo variable: CQ_MAX_UPLOADS_PER_RUN (default 1).
+#
+# Notes: GitHub cron is UTC and can be delayed a few minutes under load; the workflow
+# also has a manual "Run workflow" button. State JSON is committed back to the repo so
+# the local board/Studio keep the same queue when pulled.
+
+on:
+  schedule:
+    - cron: "17 */2 * * *"        # every 2 hours at :17 UTC
+  workflow_dispatch:
+    inputs:
+      max_uploads:
+        description: "Uploads this run"
+        default: "1"
+      auto_approve:
+        description: "Clips to auto-approve per new batch"
+        default: "1"
+      no_clip:
+        description: "Only upload/publish (skip fetching new sources)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cq-cloud
+  cancel-in-progress: false
+
+jobs:
+  cloud:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install system deps (ffmpeg + fonts)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core fonts-liberation >/dev/null
+      - name: Install Python deps
+        run: pip install -q -r requirements-cloud.txt
+      - name: Run cloud tick
+        env:
+          CQ_YT_CLIENT_JSON: ${{ secrets.CQ_YT_CLIENT_JSON }}
+          CQ_YT_TOKEN_JSON: ${{ secrets.CQ_YT_TOKEN_JSON }}
+          CQ_MAX_UPLOADS_PER_RUN: ${{ vars.CQ_MAX_UPLOADS_PER_RUN }}
+        run: |
+          python daily_clips/cloud_runner.py \
+            --max-uploads "${{ github.event.inputs.max_uploads || vars.CQ_MAX_UPLOADS_PER_RUN || '1' }}" \
+            --auto-approve "${{ github.event.inputs.auto_approve || '1' }}" \
+            ${{ github.event.inputs.no_clip == 'true' && '--no-clip' || '' }}
+      - name: Commit state back to the repo
+        run: |
+          git config user.name "crit-and-quip-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A daily_clips/appdata daily_clips/cloud_state.json 2>/dev/null || true
+          git add -A daily_clips/appdata 2>/dev/null || true
+          if ! git diff --cached --quiet; then
+            git commit -m "cloud tick $(date -u +%FT%TZ)"
+            git push
+          else
+            echo "no state changes"
+          fi

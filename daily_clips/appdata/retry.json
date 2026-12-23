@@ -1,0 +1,44 @@
+{
+ "daily-20261221-011755": {
+  "attempts": 2,
+  "next": 1797835339.24793,
+  "last_error": "fetch failed (YouTube throttling or sign-in check)",
+  "reason": "fetch failed (YouTube throttling or sign-in check)"
+ },
+ "daily-20261221-021042": {
+  "attempts": 1,
+  "next": 1797838671.264445,
+  "last_error": "fetch failed (YouTube throttling or sign-in check)",
+  "reason": "fetch failed (YouTube throttling or sign-in check)"
+ },
+ "daily-20261221-021141": {
+  "attempts": 9,
+  "next": 1797929951.0237262,
+  "last_error": "fetch failed (YouTube throttling or sign-in check)",
+  "reason": "fetch failed (YouTube throttling or sign-in check)"
+ },
+ "daily-20261221-194044": {
+  "attempts": 4,
+  "next": 1797906714.1369321,
+  "last_error": "fetch failed (YouTube throttling or sign-in check)",
+  "reason": "fetch failed (YouTube throttling or sign-in check)"
+ },
+ "daily-20261222-152147": {
+  "attempts": 3,
+  "next": 1797974188.601425,
+  "last_error": "fetch failed (YouTube throttling or sign-in check)",
+  "reason": "fetch failed (YouTube throttling or sign-in check)"
+ },
+ "daily-20261222-153705": {
+  "attempts": 4,
+  "next": 1797978529.7170985,
+  "last_error": "fetch failed (YouTube throttling or sign-in check)",
+  "reason": "fetch failed (YouTube throttling or sign-in check)"
+ },
+ "daily-20261222-155225": {
+  "attempts": 2,
+  "next": 1797974185.9209967,
+  "last_error": "fetch failed (YouTube throttling or sign-in check)",
+  "reason": "fetch failed (YouTube throttling or sign-in check)"
+ }
+}

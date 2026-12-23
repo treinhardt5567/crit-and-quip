@@ -1,0 +1,2628 @@
+{
+ "paused": false,
+ "daemon_pid": 21332,
+ "started": 1797977954.6763945,
+ "heartbeat": 1797978659.571483,
+ "current": {
+  "name": "daily-20261222-153705",
+  "job_id": "daily-20261222-153705",
+  "status": "fetching",
+  "started": 1797978608.7580867
+ },
+ "history": [
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261221-100312_20261221-100312",
+   "name": "daily-20261221-100312",
+   "queued": 1797865392.9924562,
+   "status": "retry_wait",
+   "updated": 1797865457.3890083,
+   "errors": [
+    "attempt 1 failed; retrying after 10:11"
+   ],
+   "retry_attempts": 1
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261221-091723_20261221-100943",
+   "name": "daily-20261221-091723",
+   "queued": 1797865783.1940033,
+   "status": "done",
+   "updated": 1797865845.3630538,
+   "sources": [
+    "UG0YdU96qFQ.mp4"
+   ],
+   "last_title": "Jerma985 - Yoinky Sploinky",
+   "source": "UG0YdU96qFQ.mp4",
+   "errors": [
+    "retrying later: 2 link(s) could not be fetched"
+   ]
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261221-100312_20261221-101119",
+   "name": "daily-20261221-100312",
+   "queued": 1797865879.0310614,
+   "status": "done",
+   "updated": 1797866141.6795404,
+   "sources": [
+    "2m7fizN2-Lw.mp4",
+    "L4zDcvwV7Fk.mp4"
+   ],
+   "last_title": "We will never get this back..",
+   "source": "L4zDcvwV7Fk.mp4",
+   "errors": [
+    "retrying later: 1 link(s) could not be fetched"
+   ]
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261221-094756_20261221-101545",
+   "name": "daily-20261221-094756",
+   "queued": 1797866145.266629,
+   "status": "done",
+   "updated": 1797866247.6272645,
+   "sources": [
+    "R4V6r9yKGRM.mp4",
+    "1Z5T-81twck.mp4"
+   ],
+   "last_title": "Jerma985 - career over",
+   "source": "1Z5T-81twck.mp4",
+   "errors": [
+    "retrying later: 1 link(s) could not be fetched"
+   ]
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261221-101829_20261221-101829",
+   "name": "daily-20261221-101829",
+   "queued": 1797866309.2631476,
+   "status": "done",
+   "updated": 1797866489.1383364,
+   "sources": [
+    "cEi5xipDhQA.mp4",
+    "TBq9OmjFvjM.mp4"
+   ],
+   "last_title": "xQc's barber is very thankful (wholesome)",
+   "source": "TBq9OmjFvjM.mp4",
+   "errors": [
+    "retrying later: 1 link(s) could not be fetched"
+   ]
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261221-093240_20261221-102656",
+   "name": "daily-20261221-093240",
+   "queued": 1797866816.3322864,
+   "status": "done",
+   "updated": 1797866908.5091293,
+   "sources": [
+    "98lauAXdTLk.mp4",
+    "5hSGJpoiDpo.mp4"
+   ],
+   "last_title": "xQc tells his biggest regrets he's ever done",
+   "source": "5hSGJpoiDpo.mp4",
+   "errors": [
+    "retrying later: 1 link(s) could not be fetched"
+   ]
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261221-103346_20261221-103346",
+   "name": "daily-20261221-103346",
+   "queued": 1797867226.694416,
+   "status": "done",
+   "updated": 1797867480.617442,
+   "sources": [
+    "0eVhBlK_uvs.mp4",
+    "QZcpU7qKIl8.mp4",
+    "5m7GBroMoX0.mp4"
+   ],
+   "last_title": "Jerma985 - ANGER RAGE PSYCHO ANGER ANGER",
+   "source": "5m7GBroMoX0.mp4",
+   "errors": []
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261221-084646_20261221-103803",
+   "name": "daily-20261221-084646",
+   "queued": 1797867483.9529397,
+   "status": "done",
+   "updated": 1797867684.9176133,
+   "sources": [
+    "2x1wKxIdpzc.mp4",
+    "8inkG9XcUBM.mp4"
+   ],
+   "last_title": "A\u034fs\u034fmongold LOSES IT While Watching \"Twitch Analysis - How You Can Stream Like A\u034fs\u034fmongold\"",
+   "source": "8inkG9XcUBM.mp4",
+   "errors": [
+    "retrying later: 1 link(s) could not be fetched"
+   ]
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261221-031415_20261221-104133",
+   "name": "daily-20261221-031415",
+   "queued": 1797867693.527685,
+   "status": "done",
+   "updated": 1797867889.1024203,
+   "sources": [
+    "WzXbowj9p4Y.mp4"
+   ],
+   "last_title": "Asmongold Reacts to \"How Kwebbelkop Lost His Entire Audience In 1 Year\" by SunnyV2",
+   "source": "WzXbowj9p4Y.mp4",
+   "errors": [
+    "retrying later: 2 link(s) could not be fetched"
+   ]
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261221-104903_20261221-104903",
+   "name": "daily-20261221-104903",
+   "queued": 1797868143.9124837,
+   "status": "done",
+   "updated": 1797868315.7469969,
+   "sources": [
+    "u8Ol8ykxpHA.mp4",
+    "hVDJm2EL2YY.mp4"
+   ],
+   "last_title": "Jerma MOGS the Ad Watchers",
+   "source": "hVDJm2EL2YY.mp4",
+   "errors": [
+    "retrying later: 1 link(s) could not be fetched"
+   ]
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261221-090208_20261221-105244",
+   "name": "daily-20261221-090208",
+   "queued": 1797868364.5485542,
+   "status": "done",
+   "updated": 1797868594.5413792,
+   "sources": [
+    "P8gp4ZM937w.mp4",
+    "-uLV_dU-KMs.mp4"
+   ],
+   "last_title": "The Real Reason Rent Is So Damn High",
+   "source": "-uLV_dU-KMs.mp4",
+   "errors": [
+    "retrying later: 1 link(s) could not be fetched"
+   ]
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261221-110422_20261221-110422",
+   "name": "daily-20261221-110422",
+   "queued": 1797869062.5913742,
+   "status": "done",
+   "updated": 1797869347.236294,
+   "sources": [
+    "jeeOjzO5i4g.mp4",
+    "rbf-rBIb-HM.mp4",
+    "VkeOx8TPJrI.mp4"
+   ],
+   "last_title": "xQc is Addicted to his Tiktok Edit",
+   "source": "VkeOx8TPJrI.mp4",
+   "errors": []
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261221-111939_20261221-111939",
+   "name": "daily-20261221-111939",
+   "queued": 1797869979.6426632,
+   "status": "done",
+   "updated": 1797870440.8882272,
+   "sources": [
+    "3fd12E-qh0A.mp4",
+    "gu9KaIhNnfU.mp4"
+   ],
+   "last_title": "Asmongolds BRAIN EXPLODES In The Worst Game Ever Made (ALTF4\u034f\u034f)",
+   "source": "gu9KaIhNnfU.mp4",
+   "errors": [
+    "retrying later: 1 link(s) could not be fetched"
+   ]
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261221-113458_20261221-113458",
+   "name": "daily-20261221-113458",
+   "queued": 1797870898.7394834,
+   "status": "done",
+   "updated": 1797871081.2254202,
+   "sources": [
+    "WUhC9aU8C28.mp4",
+    "vToi4sQOTc8.mp4",
+    "8dc4zr2UOsU.mp4"
+   ],
+   "last_title": "Jerma985 - Jerma makes his own laugh track",
+   "source": "8dc4zr2UOsU.mp4",
+   "errors": []
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261221-115028_20261221-115028",
+   "name": "daily-20261221-115028",
+   "queued": 1797871828.8449366,
+   "status": "done",
+   "updated": 1797872082.3408499,
+   "sources": [
+    "bIuXqSyP-G0.mp4",
+    "7pylfxM_ZTs.mp4"
+   ],
+   "last_title": "Jurassic Park Horror Game (Clawed)",
+   "source": "7pylfxM_ZTs.mp4",
+   "errors": [
+    "retrying later: 1 link(s) could not be fetched"
+   ]
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261221-120549_20261221-120549",
+   "name": "daily-20261221-120549",
+   "queued": 1797872749.3108175,
+   "status": "done",
+   "updated": 1797872912.6018772,
+   "sources": [
+    "nlYtRsqjrG8.mp4",
+    "7Xgh_huQIqU.mp4",
+    "cRgKxaKDTlk.mp4"
+   ],
+   "last_title": "Jerma985 - Jerma dies of laughter AGAIN",
+   "source": "cRgKxaKDTlk.mp4",
+   "errors": []
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261221-121604_20261221-121604",
+   "name": "daily-20261221-121604",
+   "queued": 1797873364.3579793,
+   "status": "retry_wait",
+   "updated": 1797873386.3054187,
+   "errors": [
+    "attempt 1 failed; retrying after 12:23"
+   ],
+   "retry_attempts": 1
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261221-121650_20261221-121650",
+   "name": "daily-20261221-121650",
+   "queued": 1797873410.4505997,
+   "status": "retry_wait",
+   "updated": 1797873431.5671978,
+   "errors": [
+    "attempt 1 failed; retrying after 12:24"
+   ],
+   "retry_attempts": 1
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261221-122109_20261221-122109",
+   "name": "daily-20261221-122109",
+   "queued": 1797873669.5981193,
+   "status": "retry_wait",
+   "updated": 1797873735.1024888,
+   "errors": [
+    "attempt 1 failed; retrying after 12:29"
+   ],
+   "retry_attempts": 1
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261221-121604_20261221-122328",
+   "name": "daily-20261221-121604",
+   "queued": 1797873808.7988365,
+   "status": "retry_wait",
+   "updated": 1797873829.7044284,
+   "errors": [
+    "attempt 2 failed; retrying after 12:37"
+   ],
+   "retry_attempts": 2
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261221-121650_20261221-122417",
+   "name": "daily-20261221-121650",
+   "queued": 1797873857.435721,
+   "status": "retry_wait",
+   "updated": 1797873878.8248572,
+   "errors": [
+    "attempt 2 failed; retrying after 12:38"
+   ],
+   "retry_attempts": 2
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261221-122109_20261221-122915",
+   "name": "daily-20261221-122109",
+   "queued": 1797874155.894069,
+   "status": "retry_wait",
+   "updated": 1797874219.2271714,
+   "errors": [
+    "attempt 2 failed; retrying after 12:44"
+   ],
+   "retry_attempts": 2
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261221-123624_20261221-123624",
+   "name": "daily-20261221-123624",
+   "queued": 1797874584.3208141,
+   "status": "retry_wait",
+   "updated": 1797874650.2982364,
+   "errors": [
+    "attempt 1 failed; retrying after 12:44"
+   ],
+   "retry_attempts": 1
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261221-121604_20261221-123752",
+   "name": "daily-20261221-121604",
+   "queued": 1797874672.6806176,
+   "status": "retry_wait",
+   "updated": 1797874693.6596916,
+   "errors": [
+    "attempt 3 failed; retrying after 13:06"
+   ],
+   "retry_attempts": 3
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261221-121650_20261221-123842",
+   "name": "daily-20261221-121650",
+   "queued": 1797874722.164293,
+   "status": "retry_wait",
+   "updated": 1797874742.8326993,
+   "errors": [
+    "attempt 3 failed; retrying after 13:07"
+   ],
+   "retry_attempts": 3
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261221-122109_20261221-124421",
+   "name": "daily-20261221-122109",
+   "queued": 1797875061.3134289,
+   "status": "retry_wait",
+   "updated": 1797875126.51643,
+   "errors": [
+    "attempt 3 failed; retrying after 13:13"
+   ],
+   "retry_attempts": 3
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261221-123624_20261221-124528",
+   "name": "daily-20261221-123624",
+   "queued": 1797875128.5317256,
+   "status": "retry_wait",
+   "updated": 1797875192.8929129,
+   "errors": [
+    "attempt 2 failed; retrying after 13:00"
+   ],
+   "retry_attempts": 2
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261221-125141_20261221-125141",
+   "name": "daily-20261221-125141",
+   "queued": 1797875501.070982,
+   "status": "retry_wait",
+   "updated": 1797875567.6267378,
+   "errors": [
+    "attempt 1 failed; retrying after 12:59"
+   ],
+   "retry_attempts": 1
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261221-125141_20261221-125948",
+   "name": "daily-20261221-125141",
+   "queued": 1797875988.3920524,
+   "status": "retry_wait",
+   "updated": 1797876056.3876865,
+   "errors": [
+    "attempt 2 failed; retrying after 13:14"
+   ],
+   "retry_attempts": 2
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261221-123624_20261221-130058",
+   "name": "daily-20261221-123624",
+   "queued": 1797876058.5217052,
+   "status": "retry_wait",
+   "updated": 1797876125.445052,
+   "errors": [
+    "attempt 3 failed; retrying after 13:30"
+   ],
+   "retry_attempts": 3
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261221-121604_20261221-130618",
+   "name": "daily-20261221-121604",
+   "queued": 1797876378.6038966,
+   "status": "retry_wait",
+   "updated": 1797876400.4268503,
+   "errors": [
+    "attempt 4 failed; retrying after 14:02"
+   ],
+   "retry_attempts": 4
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261221-130657_20261221-130657",
+   "name": "daily-20261221-130657",
+   "queued": 1797876417.7831748,
+   "status": "retry_wait",
+   "updated": 1797876485.9716353,
+   "errors": [
+    "attempt 1 failed; retrying after 13:15"
+   ],
+   "retry_attempts": 1
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261221-121650_20261221-130810",
+   "name": "daily-20261221-121650",
+   "queued": 1797876490.3774016,
+   "status": "retry_wait",
+   "updated": 1797876511.1086292,
+   "errors": [
+    "attempt 4 failed; retrying after 14:04"
+   ],
+   "retry_attempts": 4
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261221-122109_20261221-131329",
+   "name": "daily-20261221-122109",
+   "queued": 1797876809.9112384,
+   "status": "retry_wait",
+   "updated": 1797876876.5487285,
+   "errors": [
+    "attempt 4 failed; retrying after 14:10"
+   ],
+   "retry_attempts": 4
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261221-125141_20261221-131458",
+   "name": "daily-20261221-125141",
+   "queued": 1797876898.7769852,
+   "status": "retry_wait",
+   "updated": 1797876964.3955503,
+   "errors": [
+    "attempt 3 failed; retrying after 13:44"
+   ],
+   "retry_attempts": 3
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261221-130657_20261221-131606",
+   "name": "daily-20261221-130657",
+   "queued": 1797876966.4103396,
+   "status": "retry_wait",
+   "updated": 1797877034.4928684,
+   "errors": [
+    "attempt 2 failed; retrying after 13:31"
+   ],
+   "retry_attempts": 2
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261221-132215_20261221-132215",
+   "name": "daily-20261221-132215",
+   "queued": 1797877335.4780965,
+   "status": "retry_wait",
+   "updated": 1797877402.2864215,
+   "errors": [
+    "attempt 1 failed; retrying after 13:30"
+   ],
+   "retry_attempts": 1
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261221-123624_20261221-133009",
+   "name": "daily-20261221-123624",
+   "queued": 1797877809.8151062,
+   "status": "retry_wait",
+   "updated": 1797877877.056363,
+   "errors": [
+    "attempt 4 failed; retrying after 14:27"
+   ],
+   "retry_attempts": 4
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261221-130657_20261221-133119",
+   "name": "daily-20261221-130657",
+   "queued": 1797877879.1888287,
+   "status": "retry_wait",
+   "updated": 1797877943.798606,
+   "errors": [
+    "attempt 3 failed; retrying after 14:00"
+   ],
+   "retry_attempts": 3
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261221-132215_20261221-133225",
+   "name": "daily-20261221-132215",
+   "queued": 1797877945.8153143,
+   "status": "retry_wait",
+   "updated": 1797878012.2740362,
+   "errors": [
+    "attempt 2 failed; retrying after 13:47"
+   ],
+   "retry_attempts": 2
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261221-133732_20261221-133732",
+   "name": "daily-20261221-133732",
+   "queued": 1797878252.3101969,
+   "status": "retry_wait",
+   "updated": 1797878317.971166,
+   "errors": [
+    "attempt 1 failed; retrying after 13:45"
+   ],
+   "retry_attempts": 1
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261221-125141_20261221-134406",
+   "name": "daily-20261221-125141",
+   "queued": 1797878646.2530606,
+   "status": "retry_wait",
+   "updated": 1797878712.4926057,
+   "errors": [
+    "attempt 4 failed; retrying after 14:41"
+   ],
+   "retry_attempts": 4
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261221-133732_20261221-134541",
+   "name": "daily-20261221-133732",
+   "queued": 1797878741.69162,
+   "status": "retry_wait",
+   "updated": 1797878807.8921454,
+   "errors": [
+    "attempt 2 failed; retrying after 14:00"
+   ],
+   "retry_attempts": 2
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261221-132215_20261221-134735",
+   "name": "daily-20261221-132215",
+   "queued": 1797878855.3970768,
+   "status": "retry_wait",
+   "updated": 1797878920.794785,
+   "errors": [
+    "attempt 3 failed; retrying after 14:16"
+   ],
+   "retry_attempts": 3
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261221-135248_20261221-135248",
+   "name": "daily-20261221-135248",
+   "queued": 1797879168.3009996,
+   "status": "retry_wait",
+   "updated": 1797879237.4674537,
+   "errors": [
+    "attempt 1 failed; retrying after 14:00"
+   ],
+   "retry_attempts": 1
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261221-130657_20261221-140029",
+   "name": "daily-20261221-130657",
+   "queued": 1797879629.8500237,
+   "status": "retry_wait",
+   "updated": 1797879696.3230724,
+   "errors": [
+    "attempt 4 failed; retrying after 14:57"
+   ],
+   "retry_attempts": 4
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261221-133732_20261221-140138",
+   "name": "daily-20261221-133732",
+   "queued": 1797879698.338186,
+   "status": "retry_wait",
+   "updated": 1797879765.488757,
+   "errors": [
+    "attempt 3 failed; retrying after 14:30"
+   ],
+   "retry_attempts": 3
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261221-121604_20261221-140247",
+   "name": "daily-20261221-121604",
+   "queued": 1797879767.619048,
+   "status": "retry_wait",
+   "updated": 1797879787.9026358,
+   "errors": [
+    "attempt 5 failed; retrying after 15:55"
+   ],
+   "retry_attempts": 5
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261221-135248_20261221-140309",
+   "name": "daily-20261221-135248",
+   "queued": 1797879789.9168015,
+   "status": "retry_wait",
+   "updated": 1797879854.5853355,
+   "errors": [
+    "attempt 2 failed; retrying after 14:18"
+   ],
+   "retry_attempts": 2
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261221-121650_20261221-140431",
+   "name": "daily-20261221-121650",
+   "queued": 1797879871.1910186,
+   "status": "retry_wait",
+   "updated": 1797879892.364589,
+   "errors": [
+    "attempt 5 failed; retrying after 15:56"
+   ],
+   "retry_attempts": 5
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261221-140809_20261221-140809",
+   "name": "daily-20261221-140809",
+   "queued": 1797880089.6782959,
+   "status": "retry_wait",
+   "updated": 1797880160.759868,
+   "errors": [
+    "attempt 1 failed; retrying after 14:16"
+   ],
+   "retry_attempts": 1
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261221-122109_20261221-141042",
+   "name": "daily-20261221-122109",
+   "queued": 1797880242.21613,
+   "status": "done",
+   "updated": 1797880344.3189461,
+   "sources": [
+    "_a83tt-Jvn8.mp4",
+    "HwQ4VKvRFWk.mp4"
+   ],
+   "last_title": "Jerma laughing at a ragdoll",
+   "source": "HwQ4VKvRFWk.mp4",
+   "errors": [
+    "retrying later: 1 link(s) could not be fetched"
+   ]
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261221-140809_20261221-141622",
+   "name": "daily-20261221-140809",
+   "queued": 1797880582.3695424,
+   "status": "done",
+   "updated": 1797880682.3383904,
+   "sources": [
+    "sWWVgkTSpUM.mp4"
+   ],
+   "last_title": "Dinotopia",
+   "source": "sWWVgkTSpUM.mp4",
+   "errors": [
+    "retrying later: 2 link(s) could not be fetched"
+   ]
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261221-132215_20261221-141804",
+   "name": "daily-20261221-132215",
+   "queued": 1797880684.3523521,
+   "status": "done",
+   "updated": 1797880815.0998592,
+   "sources": [
+    "PdJE4JVhOPs.mp4",
+    "LVoUmCX6MU4.mp4"
+   ],
+   "last_title": "xQc Regrets Doing Today's Wordle...",
+   "source": "LVoUmCX6MU4.mp4",
+   "errors": [
+    "retrying later: 1 link(s) could not be fetched"
+   ]
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261221-135248_20261221-142018",
+   "name": "daily-20261221-135248",
+   "queued": 1797880818.7451656,
+   "status": "done",
+   "updated": 1797881078.761256,
+   "sources": [
+    "2yvaCmLNAfA.mp4",
+    "dpxXxEIHCUg.mp4"
+   ],
+   "last_title": "Jerma's MASSIVE L Moment",
+   "source": "dpxXxEIHCUg.mp4",
+   "errors": [
+    "retrying later: 1 link(s) could not be fetched"
+   ]
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261221-142458_20261221-142458",
+   "name": "daily-20261221-142458",
+   "queued": 1797881098.4636831,
+   "status": "done",
+   "updated": 1797881171.097567,
+   "sources": [
+    "aGtByjgvOr4.mp4",
+    "ZCrSypoOUNY.mp4"
+   ],
+   "last_title": "Penguinz0 Jumpscares AI MoistCr1TiKaL",
+   "source": "ZCrSypoOUNY.mp4",
+   "errors": [
+    "retrying later: 1 link(s) could not be fetched"
+   ]
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261221-123624_20261221-142722",
+   "name": "daily-20261221-123624",
+   "queued": 1797881242.838866,
+   "status": "done",
+   "updated": 1797881355.6510663,
+   "sources": [
+    "DEhbVpybp24.mp4",
+    "JWndhzXBDGg.mp4"
+   ],
+   "last_title": "Jerma - The Eye drops Incident",
+   "source": "JWndhzXBDGg.mp4",
+   "errors": [
+    "retrying later: 1 link(s) could not be fetched"
+   ]
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261221-133732_20261221-143050",
+   "name": "daily-20261221-133732",
+   "queued": 1797881450.1538293,
+   "status": "done",
+   "updated": 1797881574.3923204,
+   "sources": [
+    "HcuTVTzDmr8.mp4",
+    "0oyABxVAOCU.mp4"
+   ],
+   "last_title": "xQc Laughs at Himself & Jesse Almost Passing Out Laughing",
+   "source": "0oyABxVAOCU.mp4",
+   "errors": [
+    "retrying later: 1 link(s) could not be fetched"
+   ]
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261221-144017_20261221-144017",
+   "name": "daily-20261221-144017",
+   "queued": 1797882017.212296,
+   "status": "done",
+   "updated": 1797882280.3463488,
+   "sources": [
+    "bLaW6Y5F_FQ.mp4",
+    "YvQ8J21yevM.mp4",
+    "VsU_b8dvkRs.mp4"
+   ],
+   "last_title": "The Book of Dinosaurs",
+   "source": "VsU_b8dvkRs.mp4",
+   "errors": []
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261221-125141_20261221-144444",
+   "name": "daily-20261221-125141",
+   "queued": 1797882284.1758237,
+   "status": "done",
+   "updated": 1797882376.617271,
+   "sources": [
+    "f0_3WGR1BYE.mp4",
+    "mwc4NDyegWk.mp4"
+   ],
+   "last_title": "Jerma Loses Easiest Card Game",
+   "source": "mwc4NDyegWk.mp4",
+   "errors": [
+    "retrying later: 1 link(s) could not be fetched"
+   ]
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261221-145534_20261221-145534",
+   "name": "daily-20261221-145534",
+   "queued": 1797882934.7191033,
+   "status": "done",
+   "updated": 1797883180.5867543,
+   "sources": [
+    "QgVcIEsouCE.mp4"
+   ],
+   "last_title": "I\u2019m actually doing this..",
+   "source": "QgVcIEsouCE.mp4",
+   "errors": [
+    "retrying later: 2 link(s) could not be fetched"
+   ]
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261221-130657_20261221-145942",
+   "name": "daily-20261221-130657",
+   "queued": 1797883182.7304037,
+   "status": "done",
+   "updated": 1797883273.1418784,
+   "sources": [
+    "rznOFFB9LYs.mp4",
+    "evJdQioY_DI.mp4"
+   ],
+   "last_title": "Asmon Instantly Regrets His Decision in Dragon Age: The Veilguard",
+   "source": "evJdQioY_DI.mp4",
+   "errors": [
+    "retrying later: 1 link(s) could not be fetched"
+   ]
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261221-150543_20261221-150543",
+   "name": "daily-20261221-150543",
+   "queued": 1797883543.3205018,
+   "status": "retry_wait",
+   "updated": 1797883559.5219865,
+   "errors": [
+    "attempt 1 failed; retrying after 15:12"
+   ],
+   "retry_attempts": 1
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261221-151054_20261221-151054",
+   "name": "daily-20261221-151054",
+   "queued": 1797883854.6556895,
+   "status": "done",
+   "updated": 1797883954.6557083,
+   "sources": [
+    "qlpqk0JZsQ4.mp4"
+   ],
+   "last_title": "xQc Roasts His Own Dinosaur Game",
+   "source": "qlpqk0JZsQ4.mp4",
+   "errors": [
+    "retrying later: 2 link(s) could not be fetched"
+   ]
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261221-150543_20261221-151302",
+   "name": "daily-20261221-150543",
+   "queued": 1797883982.7601738,
+   "status": "done",
+   "updated": 1797884231.0164707,
+   "sources": [
+    "IdoFGvppORE.mp4"
+   ],
+   "last_title": "I Played the AI Game That Blew Up on Steam",
+   "source": "IdoFGvppORE.mp4",
+   "errors": []
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261221-152610_20261221-152610",
+   "name": "daily-20261221-152610",
+   "queued": 1797884770.7354438,
+   "status": "done",
+   "updated": 1797884894.582997,
+   "sources": [
+    "IKm5CknfV4Y.mp4",
+    "lR1hWR0bZXQ.mp4"
+   ],
+   "last_title": "Jerma VS the Caiman DINOSAUR",
+   "source": "lR1hWR0bZXQ.mp4",
+   "errors": [
+    "retrying later: 1 link(s) could not be fetched"
+   ]
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261221-152913_20261221-152918",
+   "name": "daily-20261221-152913",
+   "queued": 1797884958.7882972,
+   "status": "done",
+   "updated": 1797885113.3424332,
+   "sources": [
+    "riSsF8xZDOQ.mp4"
+   ],
+   "last_title": "AI just built the Death Star..",
+   "source": "riSsF8xZDOQ.mp4",
+   "errors": [
+    "retrying later: 2 link(s) could not be fetched"
+   ]
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261221-154429_20261221-154429",
+   "name": "daily-20261221-154429",
+   "queued": 1797885870.004465,
+   "status": "done",
+   "updated": 1797885979.3964503,
+   "sources": [
+    "2SMlhBuUunI.mp4",
+    "GeFAqwxor3Y.mp4"
+   ],
+   "last_title": "xQc Regrets Coming Back to Streaming After Watching This",
+   "source": "GeFAqwxor3Y.mp4",
+   "errors": [
+    "retrying later: 1 link(s) could not be fetched"
+   ]
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261221-121604_20261221-155510",
+   "name": "daily-20261221-121604",
+   "queued": 1797886510.704831,
+   "status": "retry_wait",
+   "updated": 1797886530.1158726,
+   "errors": [
+    "attempt 6 failed; retrying after 19:39"
+   ],
+   "retry_attempts": 6
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261221-121650_20261221-155652",
+   "name": "daily-20261221-121650",
+   "queued": 1797886612.6107779,
+   "status": "retry_wait",
+   "updated": 1797886686.4559758,
+   "errors": [
+    "attempt 6 failed; retrying after 19:42"
+   ],
+   "retry_attempts": 6
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261221-021141_20261221-155904",
+   "name": "daily-20261221-021141",
+   "queued": 1797886744.166273,
+   "status": "retry_wait",
+   "updated": 1797886744.237057,
+   "errors": [
+    "attempt 8 failed; retrying after 21:59"
+   ],
+   "retry_attempts": 8
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261221-155947_20261221-155947",
+   "name": "daily-20261221-155947",
+   "queued": 1797886787.7431166,
+   "status": "done",
+   "updated": 1797886869.6866071,
+   "sources": [
+    "dvYfksdVAik.mp4"
+   ],
+   "last_title": "Jerma Explains Why You Can't Escape",
+   "source": "dvYfksdVAik.mp4",
+   "errors": [
+    "retrying later: 2 link(s) could not be fetched"
+   ]
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261221-161503_20261221-161503",
+   "name": "daily-20261221-161503",
+   "queued": 1797887703.3145483,
+   "status": "retry_wait",
+   "updated": 1797887765.1529183,
+   "errors": [
+    "attempt 1 failed; retrying after 16:23"
+   ],
+   "retry_attempts": 1
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261221-161503_20261221-162305",
+   "name": "daily-20261221-161503",
+   "queued": 1797888185.4235795,
+   "status": "retry_wait",
+   "updated": 1797888247.0979228,
+   "errors": [
+    "attempt 2 failed; retrying after 16:38"
+   ],
+   "retry_attempts": 2
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261221-163023_20261221-163023",
+   "name": "daily-20261221-163023",
+   "queued": 1797888623.1584625,
+   "status": "retry_wait",
+   "updated": 1797888693.0464017,
+   "errors": [
+    "attempt 1 failed; retrying after 16:38"
+   ],
+   "retry_attempts": 1
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261221-161503_20261221-163810",
+   "name": "daily-20261221-161503",
+   "queued": 1797889090.8793695,
+   "status": "retry_wait",
+   "updated": 1797889155.45099,
+   "errors": [
+    "attempt 3 failed; retrying after 17:07"
+   ],
+   "retry_attempts": 3
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261221-163023_20261221-163917",
+   "name": "daily-20261221-163023",
+   "queued": 1797889157.4658775,
+   "status": "retry_wait",
+   "updated": 1797889220.903207,
+   "errors": [
+    "attempt 2 failed; retrying after 16:54"
+   ],
+   "retry_attempts": 2
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261221-164542_20261221-164542",
+   "name": "daily-20261221-164542",
+   "queued": 1797889542.3232286,
+   "status": "retry_wait",
+   "updated": 1797889605.0202441,
+   "errors": [
+    "attempt 1 failed; retrying after 16:53"
+   ],
+   "retry_attempts": 1
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261221-164542_20261221-165351",
+   "name": "daily-20261221-164542",
+   "queued": 1797890031.2662914,
+   "status": "retry_wait",
+   "updated": 1797890092.3123686,
+   "errors": [
+    "attempt 2 failed; retrying after 17:08"
+   ],
+   "retry_attempts": 2
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261221-163023_20261221-165454",
+   "name": "daily-20261221-163023",
+   "queued": 1797890094.4530387,
+   "status": "retry_wait",
+   "updated": 1797890153.3109293,
+   "errors": [
+    "attempt 3 failed; retrying after 17:23"
+   ],
+   "retry_attempts": 3
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261221-170058_20261221-170058",
+   "name": "daily-20261221-170058",
+   "queued": 1797890458.5059688,
+   "status": "retry_wait",
+   "updated": 1797890521.7631717,
+   "errors": [
+    "attempt 1 failed; retrying after 17:09"
+   ],
+   "retry_attempts": 1
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261221-161503_20261221-170717",
+   "name": "daily-20261221-161503",
+   "queued": 1797890837.30723,
+   "status": "retry_wait",
+   "updated": 1797890899.7695808,
+   "errors": [
+    "attempt 4 failed; retrying after 18:04"
+   ],
+   "retry_attempts": 4
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261221-164542_20261221-170852",
+   "name": "daily-20261221-164542",
+   "queued": 1797890932.797813,
+   "status": "retry_wait",
+   "updated": 1797890995.9269001,
+   "errors": [
+    "attempt 3 failed; retrying after 17:37"
+   ],
+   "retry_attempts": 3
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261221-170058_20261221-170957",
+   "name": "daily-20261221-170058",
+   "queued": 1797890997.9437017,
+   "status": "retry_wait",
+   "updated": 1797891060.861139,
+   "errors": [
+    "attempt 2 failed; retrying after 17:25"
+   ],
+   "retry_attempts": 2
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261221-171619_20261221-171619",
+   "name": "daily-20261221-171619",
+   "queued": 1797891379.694858,
+   "status": "retry_wait",
+   "updated": 1797891443.433252,
+   "errors": [
+    "attempt 1 failed; retrying after 17:24"
+   ],
+   "retry_attempts": 1
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261221-171844_20261221-171844",
+   "name": "daily-20261221-171844",
+   "queued": 1797891524.5081081,
+   "status": "retry_wait",
+   "updated": 1797891545.3239925,
+   "errors": [
+    "attempt 1 failed; retrying after 17:26"
+   ],
+   "retry_attempts": 1
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261221-163023_20261221-172358",
+   "name": "daily-20261221-163023",
+   "queued": 1797891838.8788073,
+   "status": "retry_wait",
+   "updated": 1797891902.5788937,
+   "errors": [
+    "attempt 4 failed; retrying after 18:21"
+   ],
+   "retry_attempts": 4
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261221-170058_20261221-172504",
+   "name": "daily-20261221-170058",
+   "queued": 1797891904.7233284,
+   "status": "retry_wait",
+   "updated": 1797891963.680276,
+   "errors": [
+    "attempt 3 failed; retrying after 17:54"
+   ],
+   "retry_attempts": 3
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261221-171619_20261221-172605",
+   "name": "daily-20261221-171619",
+   "queued": 1797891965.6936548,
+   "status": "retry_wait",
+   "updated": 1797892063.8831193,
+   "errors": [
+    "attempt 2 failed; retrying after 17:41"
+   ],
+   "retry_attempts": 2
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261221-171844_20261221-172746",
+   "name": "daily-20261221-171844",
+   "queued": 1797892066.8016608,
+   "status": "retry_wait",
+   "updated": 1797892082.7963297,
+   "errors": [
+    "attempt 2 failed; retrying after 17:42"
+   ],
+   "retry_attempts": 2
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261221-173136_20261221-173136",
+   "name": "daily-20261221-173136",
+   "queued": 1797892296.918573,
+   "status": "retry_wait",
+   "updated": 1797892350.6140227,
+   "errors": [
+    "attempt 1 failed; retrying after 17:39"
+   ],
+   "retry_attempts": 1
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261221-164542_20261221-173758",
+   "name": "daily-20261221-164542",
+   "queued": 1797892678.6340036,
+   "status": "retry_wait",
+   "updated": 1797892743.3191373,
+   "errors": [
+    "attempt 4 failed; retrying after 18:35"
+   ],
+   "retry_attempts": 4
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261221-173136_20261221-173935",
+   "name": "daily-20261221-173136",
+   "queued": 1797892775.9825523,
+   "status": "retry_wait",
+   "updated": 1797892837.7095976,
+   "errors": [
+    "attempt 2 failed; retrying after 17:54"
+   ],
+   "retry_attempts": 2
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261221-171619_20261221-174146",
+   "name": "daily-20261221-171619",
+   "queued": 1797892906.1171908,
+   "status": "retry_wait",
+   "updated": 1797892969.6909115,
+   "errors": [
+    "attempt 3 failed; retrying after 18:10"
+   ],
+   "retry_attempts": 3
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261221-171844_20261221-174251",
+   "name": "daily-20261221-171844",
+   "queued": 1797892971.7086322,
+   "status": "retry_wait",
+   "updated": 1797892992.5510333,
+   "errors": [
+    "attempt 3 failed; retrying after 18:11"
+   ],
+   "retry_attempts": 3
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261221-174656_20261221-174656",
+   "name": "daily-20261221-174656",
+   "queued": 1797893216.5152495,
+   "status": "retry_wait",
+   "updated": 1797893278.1719766,
+   "errors": [
+    "attempt 1 failed; retrying after 17:54"
+   ],
+   "retry_attempts": 1
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261221-170058_20261221-175412",
+   "name": "daily-20261221-170058",
+   "queued": 1797893652.6648448,
+   "status": "retry_wait",
+   "updated": 1797893713.8554287,
+   "errors": [
+    "attempt 4 failed; retrying after 18:51"
+   ],
+   "retry_attempts": 4
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261221-173136_20261221-175515",
+   "name": "daily-20261221-173136",
+   "queued": 1797893715.86921,
+   "status": "retry_wait",
+   "updated": 1797893776.493227,
+   "errors": [
+    "attempt 3 failed; retrying after 18:24"
+   ],
+   "retry_attempts": 3
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261221-174656_20261221-175618",
+   "name": "daily-20261221-174656",
+   "queued": 1797893778.6595252,
+   "status": "retry_wait",
+   "updated": 1797893839.4718356,
+   "errors": [
+    "attempt 2 failed; retrying after 18:11"
+   ],
+   "retry_attempts": 2
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261221-180217_20261221-180217",
+   "name": "daily-20261221-180217",
+   "queued": 1797894137.8732147,
+   "status": "retry_wait",
+   "updated": 1797894239.6531138,
+   "errors": [
+    "attempt 1 failed; retrying after 18:10"
+   ],
+   "retry_attempts": 1
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261221-161503_20261221-180421",
+   "name": "daily-20261221-161503",
+   "queued": 1797894261.8515084,
+   "status": "retry_wait",
+   "updated": 1797894340.2952013,
+   "errors": [
+    "attempt 5 failed; retrying after 19:57"
+   ],
+   "retry_attempts": 5
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261221-171619_20261221-181054",
+   "name": "daily-20261221-171619",
+   "queued": 1797894654.9917462,
+   "status": "done",
+   "updated": 1797894951.880609,
+   "sources": [
+    "vEcL963vwig.mp4",
+    "mlKl93VgkqM.mp4",
+    "MBxb8DGcdlw.mp4"
+   ],
+   "last_title": "xQc Is A KILLING MACHINE In THE ISLE ft. Jesse #2",
+   "source": "MBxb8DGcdlw.mp4",
+   "errors": []
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261221-171844_20261221-181554",
+   "name": "daily-20261221-171844",
+   "queued": 1797894954.978221,
+   "status": "retry_wait",
+   "updated": 1797894972.2570884,
+   "errors": [
+    "attempt 4 failed; retrying after 19:12"
+   ],
+   "retry_attempts": 4
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261221-174656_20261221-181614",
+   "name": "daily-20261221-174656",
+   "queued": 1797894974.2726283,
+   "status": "done",
+   "updated": 1797895071.1528256,
+   "sources": [
+    "LH0EKLlQnik.mp4",
+    "YA9s3ypfMSA.mp4"
+   ],
+   "last_title": "Voice actor mocks Jerma",
+   "source": "YA9s3ypfMSA.mp4",
+   "errors": [
+    "retrying later: 1 link(s) could not be fetched"
+   ]
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261221-180217_20261221-181753",
+   "name": "daily-20261221-180217",
+   "queued": 1797895073.1670601,
+   "status": "done",
+   "updated": 1797895267.3271632,
+   "sources": [
+    "8vSq9LR_UZ8.mp4",
+    "hCpYI4e9lFE.mp4",
+    "VfKH_wPna9I.mp4"
+   ],
+   "last_title": "xQc Reacts to Pro Music Producer Fixing his Beats | xQc Reacts",
+   "source": "VfKH_wPna9I.mp4",
+   "errors": []
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261221-163023_20261221-182110",
+   "name": "daily-20261221-163023",
+   "queued": 1797895270.569557,
+   "status": "done",
+   "updated": 1797895353.329591,
+   "sources": [
+    "n9eigtdiAM8.mp4"
+   ],
+   "last_title": "xQc regrets telling Destiny \"that's why you are single\"",
+   "source": "n9eigtdiAM8.mp4",
+   "errors": [
+    "retrying later: 2 link(s) could not be fetched"
+   ]
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261221-173136_20261221-182418",
+   "name": "daily-20261221-173136",
+   "queued": 1797895458.9553597,
+   "status": "done",
+   "updated": 1797895536.766197,
+   "sources": [
+    "XbKZtDxs9RM.mp4"
+   ],
+   "last_title": "Jerma985 - DAWNING REALIZATION LUL",
+   "source": "XbKZtDxs9RM.mp4",
+   "errors": [
+    "retrying later: 2 link(s) could not be fetched"
+   ]
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261221-164542_20261221-183509",
+   "name": "daily-20261221-164542",
+   "queued": 1797896109.296785,
+   "status": "done",
+   "updated": 1797896262.3253706,
+   "sources": [
+    "QmUqA4Byptw.mp4",
+    "7yHD2S_-pFQ.mp4"
+   ],
+   "last_title": "xQc reacts to Only Up but beaten in 33 seconds",
+   "source": "7yHD2S_-pFQ.mp4",
+   "errors": [
+    "retrying later: 1 link(s) could not be fetched"
+   ]
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261221-183818_20261221-183818",
+   "name": "daily-20261221-183818",
+   "queued": 1797896298.784023,
+   "status": "done",
+   "updated": 1797896536.7986155,
+   "sources": [
+    "WrlWDJ_kZrY.mp4",
+    "WhojWVjPnZE.mp4",
+    "emR9iQn96Aw.mp4"
+   ],
+   "last_title": "xQc needs a latina mommy...",
+   "source": "emR9iQn96Aw.mp4",
+   "errors": []
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261221-170058_20261221-185118",
+   "name": "daily-20261221-170058",
+   "queued": 1797897078.1088483,
+   "status": "done",
+   "updated": 1797897172.2123437,
+   "sources": [
+    "K8Pgq4fYf60.mp4"
+   ],
+   "last_title": "WW2 vet is going viral..",
+   "source": "K8Pgq4fYf60.mp4",
+   "errors": [
+    "retrying later: 2 link(s) could not be fetched"
+   ]
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261221-185349_20261221-185349",
+   "name": "daily-20261221-185349",
+   "queued": 1797897229.6937418,
+   "status": "done",
+   "updated": 1797897432.8793452,
+   "sources": [
+    "DOBonhjkoKA.mp4",
+    "zou1fJd4p9s.mp4",
+    "VFW-LEW_TmI.mp4"
+   ],
+   "last_title": "Asmon dies laughing to a twitter meme",
+   "source": "VFW-LEW_TmI.mp4",
+   "errors": []
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261221-190905_20261221-190905",
+   "name": "daily-20261221-190905",
+   "queued": 1797898145.1948025,
+   "status": "done",
+   "updated": 1797898341.0059214,
+   "sources": [
+    "9j5zl4vzS8k.mp4"
+   ],
+   "last_title": "Asmongold Reacts to Speedrunners Making An Impossible Hitman Kill",
+   "source": "9j5zl4vzS8k.mp4",
+   "errors": [
+    "retrying later: 2 link(s) could not be fetched"
+   ]
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261221-171844_20261221-191223",
+   "name": "daily-20261221-171844",
+   "queued": 1797898343.220361,
+   "status": "retry_wait",
+   "updated": 1797898365.9848459,
+   "errors": [
+    "attempt 5 failed; retrying after 21:04"
+   ],
+   "retry_attempts": 5
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261221-192448_20261221-192448",
+   "name": "daily-20261221-192448",
+   "queued": 1797899088.3470516,
+   "status": "retry_wait",
+   "updated": 1797899156.13263,
+   "errors": [
+    "attempt 1 failed; retrying after 19:32"
+   ],
+   "retry_attempts": 1
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261221-192448_20261221-193259",
+   "name": "daily-20261221-192448",
+   "queued": 1797899579.559875,
+   "status": "retry_wait",
+   "updated": 1797899648.7394676,
+   "errors": [
+    "attempt 2 failed; retrying after 19:48"
+   ],
+   "retry_attempts": 2
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261221-121604_20261221-193933",
+   "name": "daily-20261221-121604",
+   "queued": 1797899973.7633207,
+   "status": "retry_wait",
+   "updated": 1797899999.4323292,
+   "errors": [
+    "attempt 7 failed; retrying after 01:39"
+   ],
+   "retry_attempts": 7
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261221-194044_20261221-194044",
+   "name": "daily-20261221-194044",
+   "queued": 1797900044.441871,
+   "status": "retry_wait",
+   "updated": 1797900116.7921755,
+   "errors": [
+    "attempt 1 failed; retrying after 19:48"
+   ],
+   "retry_attempts": 1
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261221-121650_20261221-194211",
+   "name": "daily-20261221-121650",
+   "queued": 1797900131.7837794,
+   "status": "retry_wait",
+   "updated": 1797900148.3606114,
+   "errors": [
+    "attempt 7 failed; retrying after 01:42"
+   ],
+   "retry_attempts": 7
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261221-192448_20261221-194812",
+   "name": "daily-20261221-192448",
+   "queued": 1797900492.2113888,
+   "status": "retry_wait",
+   "updated": 1797900564.1275494,
+   "errors": [
+    "attempt 3 failed; retrying after 20:17"
+   ],
+   "retry_attempts": 3
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261221-194044_20261221-194927",
+   "name": "daily-20261221-194044",
+   "queued": 1797900567.526122,
+   "status": "retry_wait",
+   "updated": 1797900635.0204937,
+   "errors": [
+    "attempt 2 failed; retrying after 20:04"
+   ],
+   "retry_attempts": 2
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261221-195601_20261221-195601",
+   "name": "daily-20261221-195601",
+   "queued": 1797900961.031307,
+   "status": "retry_wait",
+   "updated": 1797901031.0366068,
+   "errors": [
+    "attempt 1 failed; retrying after 20:04"
+   ],
+   "retry_attempts": 1
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261221-161503_20261221-195744",
+   "name": "daily-20261221-161503",
+   "queued": 1797901064.1226332,
+   "status": "retry_wait",
+   "updated": 1797901131.0730898,
+   "errors": [
+    "attempt 6 failed; retrying after 23:42"
+   ],
+   "retry_attempts": 6
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261221-195601_20261221-200413",
+   "name": "daily-20261221-195601",
+   "queued": 1797901453.0792763,
+   "status": "retry_wait",
+   "updated": 1797901521.2936108,
+   "errors": [
+    "attempt 2 failed; retrying after 20:19"
+   ],
+   "retry_attempts": 2
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261221-194044_20261221-200524",
+   "name": "daily-20261221-194044",
+   "queued": 1797901524.764434,
+   "status": "retry_wait",
+   "updated": 1797901592.7197504,
+   "errors": [
+    "attempt 3 failed; retrying after 20:34"
+   ],
+   "retry_attempts": 3
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261221-201118_20261221-201118",
+   "name": "daily-20261221-201118",
+   "queued": 1797901878.3893569,
+   "status": "retry_wait",
+   "updated": 1797901945.3805723,
+   "errors": [
+    "attempt 1 failed; retrying after 20:19"
+   ],
+   "retry_attempts": 1
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261221-192448_20261221-201730",
+   "name": "daily-20261221-192448",
+   "queued": 1797902250.2880876,
+   "status": "retry_wait",
+   "updated": 1797902320.8131044,
+   "errors": [
+    "attempt 4 failed; retrying after 21:14"
+   ],
+   "retry_attempts": 4
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261221-195601_20261221-201922",
+   "name": "daily-20261221-195601",
+   "queued": 1797902362.297135,
+   "status": "retry_wait",
+   "updated": 1797902436.2091203,
+   "errors": [
+    "attempt 3 failed; retrying after 20:48"
+   ],
+   "retry_attempts": 3
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261221-201118_20261221-202039",
+   "name": "daily-20261221-201118",
+   "queued": 1797902439.4497592,
+   "status": "retry_wait",
+   "updated": 1797902511.8487,
+   "errors": [
+    "attempt 2 failed; retrying after 20:35"
+   ],
+   "retry_attempts": 2
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261221-202635_20261221-202635",
+   "name": "daily-20261221-202635",
+   "queued": 1797902795.769358,
+   "status": "retry_wait",
+   "updated": 1797902860.7660718,
+   "errors": [
+    "attempt 1 failed; retrying after 20:34"
+   ],
+   "retry_attempts": 1
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261221-194044_20261221-203451",
+   "name": "daily-20261221-194044",
+   "queued": 1797903291.0856948,
+   "status": "retry_wait",
+   "updated": 1797903354.1395433,
+   "errors": [
+    "attempt 4 failed; retrying after 21:31"
+   ],
+   "retry_attempts": 4
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261221-201118_20261221-203557",
+   "name": "daily-20261221-201118",
+   "queued": 1797903357.1698976,
+   "status": "retry_wait",
+   "updated": 1797903424.6721148,
+   "errors": [
+    "attempt 3 failed; retrying after 21:05"
+   ],
+   "retry_attempts": 3
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261221-202635_20261221-203706",
+   "name": "daily-20261221-202635",
+   "queued": 1797903426.6875732,
+   "status": "retry_wait",
+   "updated": 1797903494.405336,
+   "errors": [
+    "attempt 2 failed; retrying after 20:52"
+   ],
+   "retry_attempts": 2
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261221-204207_20261221-204207",
+   "name": "daily-20261221-204207",
+   "queued": 1797903727.2088816,
+   "status": "done",
+   "updated": 1797903863.7638636,
+   "sources": [
+    "_RxZv8PIKFk.mp4",
+    "uugn1YA1vs8.mp4"
+   ],
+   "last_title": "xQc Reacts to his beats being in geometry dash",
+   "source": "uugn1YA1vs8.mp4",
+   "errors": [
+    "retrying later: 1 link(s) could not be fetched"
+   ]
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261221-195601_20261221-204841",
+   "name": "daily-20261221-195601",
+   "queued": 1797904121.4812675,
+   "status": "done",
+   "updated": 1797904364.787442,
+   "sources": [
+    "T5i8aPCVqdY.mp4",
+    "B0ed2CMuycg.mp4"
+   ],
+   "last_title": "Misinput",
+   "source": "B0ed2CMuycg.mp4",
+   "errors": [
+    "retrying later: 1 link(s) could not be fetched"
+   ]
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261221-202635_20261221-205248",
+   "name": "daily-20261221-202635",
+   "queued": 1797904368.1925476,
+   "status": "done",
+   "updated": 1797904602.2864296,
+   "sources": [
+    "2MUhsM0kY6c.mp4",
+    "MBzUd7_aX3s.mp4"
+   ],
+   "last_title": "We're not going to make it..",
+   "source": "MBzUd7_aX3s.mp4",
+   "errors": [
+    "retrying later: 1 link(s) could not be fetched"
+   ]
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261221-205723_20261221-205723",
+   "name": "daily-20261221-205723",
+   "queued": 1797904643.939754,
+   "status": "done",
+   "updated": 1797904889.5668252,
+   "sources": [
+    "9K3wc3TUPqA.mp4",
+    "oVZ7dDhlKpY.mp4",
+    "Bsx_E40b0kA.mp4"
+   ],
+   "last_title": "A\u034fs\u034fmongold Reacts To Are Hippos & Elephants OP? | TierZoo",
+   "source": "Bsx_E40b0kA.mp4",
+   "errors": []
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261221-171844_20261221-210447",
+   "name": "daily-20261221-171844",
+   "queued": 1797905087.774533,
+   "status": "done",
+   "updated": 1797905245.4725888,
+   "sources": [
+    "MB-dIsrXWN4.mp4"
+   ],
+   "last_title": "What the hell happened to the Game Awards..",
+   "source": "MB-dIsrXWN4.mp4",
+   "errors": []
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261221-201118_20261221-210728",
+   "name": "daily-20261221-201118",
+   "queued": 1797905248.8512714,
+   "status": "done",
+   "updated": 1797905349.833076,
+   "sources": [
+    "3K51-TN65RI.mp4"
+   ],
+   "last_title": "Troll Destroys Asmon's Base after Hours of Work",
+   "source": "3K51-TN65RI.mp4",
+   "errors": [
+    "retrying later: 2 link(s) could not be fetched"
+   ]
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261221-211243_20261221-211243",
+   "name": "daily-20261221-211243",
+   "queued": 1797905563.4892957,
+   "status": "done",
+   "updated": 1797905860.8411345,
+   "sources": [
+    "ai39OX9GgSc.mp4",
+    "5ocUOJ2Zuaw.mp4",
+    "LotgQdvqb70.mp4"
+   ],
+   "last_title": "Moistcr1tikal Reacts to \"Why I Stopped Working With SethTheProgrammer\" by Clyde",
+   "source": "LotgQdvqb70.mp4",
+   "errors": []
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261221-192448_20261221-211744",
+   "name": "daily-20261221-192448",
+   "queued": 1797905864.2922986,
+   "status": "done",
+   "updated": 1797906437.717244,
+   "sources": [
+    "UhrO9wmyFs8.mp4",
+    "SBHFsxwP1ok.mp4",
+    "aBAMPox7g7A.mp4"
+   ],
+   "last_title": "Kinect Games - Game Sucks Extravaganza",
+   "source": "aBAMPox7g7A.mp4",
+   "errors": []
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261221-212721_20261221-212721",
+   "name": "daily-20261221-212721",
+   "queued": 1797906441.643936,
+   "status": "retry_wait",
+   "updated": 1797906472.741583,
+   "errors": [
+    "attempt 1 failed; retrying after 21:34"
+   ],
+   "retry_attempts": 1
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261221-212811_20261221-212811",
+   "name": "daily-20261221-212811",
+   "queued": 1797906491.5096154,
+   "status": "done",
+   "updated": 1797907685.8723981,
+   "sources": [
+    "u2UZ82Neimo.mp4",
+    "Y5qVEBUaYlk.mp4"
+   ],
+   "last_title": "xQc has a message for Abe",
+   "source": "Y5qVEBUaYlk.mp4",
+   "errors": [
+    "retrying later: 1 link(s) could not be fetched"
+   ]
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261221-212721_20261221-214825",
+   "name": "daily-20261221-212721",
+   "queued": 1797907706.001606,
+   "status": "retry_wait",
+   "updated": 1797907734.2724192,
+   "errors": [
+    "attempt 2 failed; retrying after 22:02"
+   ],
+   "retry_attempts": 2
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261221-214825_20261221-214856",
+   "name": "daily-20261221-214825",
+   "queued": 1797907736.286603,
+   "status": "done",
+   "updated": 1797908098.7844076,
+   "sources": [
+    "X3i8fkQWfR0.mp4",
+    "XNZDATiMZxA.mp4",
+    "PTMdv_7d0EM.mp4"
+   ],
+   "last_title": "Jerma985 - LiveLeak",
+   "source": "PTMdv_7d0EM.mp4",
+   "errors": []
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261221-021141_20261221-215910",
+   "name": "daily-20261221-021141",
+   "queued": 1797908350.9248621,
+   "status": "retry_wait",
+   "updated": 1797908351.0259972,
+   "errors": [
+    "attempt 9 failed; retrying after 03:59"
+   ],
+   "retry_attempts": 9
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261221-220106_20261221-220106",
+   "name": "daily-20261221-220106",
+   "queued": 1797908466.6148489,
+   "status": "fetching",
+   "updated": 1797908548.14925,
+   "sources": [
+    "Dtw9642hOAs.mp4"
+   ],
+   "last_title": "30 MINS OF PEANUT GTA 6 FUNNIEST MOMENTS YOU MAY HAVE MISSED!"
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261221-121604_20261222-141904",
+   "name": "daily-20261221-121604",
+   "queued": 1797967144.8234205,
+   "status": "done",
+   "updated": 1797967196.527977,
+   "sources": [
+    "Xca0zb56IMo.mp4"
+   ],
+   "last_title": "DEA Larper",
+   "source": "Xca0zb56IMo.mp4",
+   "errors": []
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261221-121650_20261222-141958",
+   "name": "daily-20261221-121650",
+   "queued": 1797967198.5427823,
+   "status": "done",
+   "updated": 1797967299.580371,
+   "sources": [
+    "l4M7s7_NnnY.mp4"
+   ],
+   "last_title": "Nick Shirley just dropped a nuke..",
+   "source": "l4M7s7_NnnY.mp4",
+   "errors": []
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261221-161503_20261222-142141",
+   "name": "daily-20261221-161503",
+   "queued": 1797967301.7665918,
+   "status": "done",
+   "updated": 1797967609.0604079,
+   "sources": [
+    "NMFn6IjThPk.mp4",
+    "7KNMPM4pjP8.mp4",
+    "4KJWSYlP1WM.mp4"
+   ],
+   "last_title": "Best Bodybuilder in Get Yoked",
+   "source": "4KJWSYlP1WM.mp4",
+   "errors": []
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261221-212721_20261222-142652",
+   "name": "daily-20261221-212721",
+   "queued": 1797967612.4715884,
+   "status": "done",
+   "updated": 1797967660.0482059,
+   "sources": [
+    "UI9MmdkSzA0.mp4"
+   ],
+   "last_title": "Don't Sleep on This",
+   "source": "UI9MmdkSzA0.mp4",
+   "errors": []
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261222-141849_20261222-142742",
+   "name": "daily-20261222-141849",
+   "queued": 1797967662.0620103,
+   "status": "done",
+   "updated": 1797967870.3387067,
+   "sources": [
+    "FLs_SbSKgkk.mp4",
+    "ShB512Wca8k.mp4"
+   ],
+   "last_title": "What the f*ck have I done..",
+   "source": "ShB512Wca8k.mp4",
+   "errors": []
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261222-141904_20261222-143112",
+   "name": "daily-20261222-141904",
+   "queued": 1797967872.525301,
+   "status": "done",
+   "updated": 1797968000.610636,
+   "sources": [
+    "zwd4brk2YlU.mp4",
+    "QYKz-wVjf1Y.mp4",
+    "R6cnLpcUBc0.mp4"
+   ],
+   "last_title": "A\u034fs\u034fmongold Reacts to \"Challenging vs Punishing Games - When Difficult Is Fun\" | By Extra Credits",
+   "source": "R6cnLpcUBc0.mp4",
+   "errors": []
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261222-143428_20261222-143428",
+   "name": "daily-20261222-143428",
+   "queued": 1797968068.1286757,
+   "status": "done",
+   "updated": 1797968287.582783,
+   "sources": [
+    "Z2JFgID_Ogg.mp4",
+    "ljyEfZKn5WE.mp4"
+   ],
+   "last_title": "He Made Her Cry..",
+   "source": "ljyEfZKn5WE.mp4",
+   "errors": [
+    "retrying later: 1 link(s) could not be fetched"
+   ]
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261222-144950_20261222-144950",
+   "name": "daily-20261222-144950",
+   "queued": 1797968990.589972,
+   "status": "done",
+   "updated": 1797969091.5507715,
+   "sources": [
+    "nl-tfLWOPfQ.mp4",
+    "Sxi5kpKvQgQ.mp4"
+   ],
+   "last_title": "Jerma get's ignored",
+   "source": "Sxi5kpKvQgQ.mp4",
+   "errors": [
+    "retrying later: 1 link(s) could not be fetched"
+   ]
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261222-150513_20261222-150513",
+   "name": "daily-20261222-150513",
+   "queued": 1797969913.6406465,
+   "status": "rendering",
+   "updated": 1797969997.0440035,
+   "sources": [
+    "X96uaAHMFFw.mp4",
+    "1k4i9PkWPrw.mp4",
+    "jbehCzucFP0.mp4"
+   ],
+   "last_title": "I can't stop laughing at this",
+   "source": "1k4i9PkWPrw.mp4"
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261222-152147_20261222-152147",
+   "name": "daily-20261222-152147",
+   "queued": 1797970907.5705936,
+   "status": "retry_wait",
+   "updated": 1797970971.0348246,
+   "errors": [
+    "attempt 1 failed; retrying after 15:29"
+   ],
+   "retry_attempts": 1
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261222-152147_20261222-153215",
+   "name": "daily-20261222-152147",
+   "queued": 1797971535.5523214,
+   "status": "retry_wait",
+   "updated": 1797971599.8177152,
+   "errors": [
+    "attempt 2 failed; retrying after 15:47"
+   ],
+   "retry_attempts": 2
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261222-153705_20261222-153705",
+   "name": "daily-20261222-153705",
+   "queued": 1797971825.6884553,
+   "status": "retry_wait",
+   "updated": 1797971890.016355,
+   "errors": [
+    "attempt 1 failed; retrying after 15:45"
+   ],
+   "retry_attempts": 1
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261222-153705_20261222-154511",
+   "name": "daily-20261222-153705",
+   "queued": 1797972311.4780893,
+   "status": "retry_wait",
+   "updated": 1797972377.2371821,
+   "errors": [
+    "attempt 2 failed; retrying after 16:00"
+   ],
+   "retry_attempts": 2
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261222-152147_20261222-154724",
+   "name": "daily-20261222-152147",
+   "queued": 1797972444.1220696,
+   "status": "retry_wait",
+   "updated": 1797972508.6043458,
+   "errors": [
+    "attempt 3 failed; retrying after 16:16"
+   ],
+   "retry_attempts": 3
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261222-155225_20261222-155225",
+   "name": "daily-20261222-155225",
+   "queued": 1797972745.711669,
+   "status": "retry_wait",
+   "updated": 1797972809.8120055,
+   "errors": [
+    "attempt 1 failed; retrying after 16:00"
+   ],
+   "retry_attempts": 1
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261222-153705_20261222-160019",
+   "name": "daily-20261222-153705",
+   "queued": 1797973219.6461868,
+   "status": "retry_wait",
+   "updated": 1797973282.854509,
+   "errors": [
+    "attempt 3 failed; retrying after 16:29"
+   ],
+   "retry_attempts": 3
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261222-155225_20261222-160124",
+   "name": "daily-20261222-155225",
+   "queued": 1797973284.8679562,
+   "status": "retry_wait",
+   "updated": 1797973345.9242742,
+   "errors": [
+    "attempt 2 failed; retrying after 16:16"
+   ],
+   "retry_attempts": 2
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261222-152147_20261222-161737",
+   "name": "daily-20261222-152147",
+   "queued": 1797974257.1221027,
+   "status": "fetching",
+   "updated": 1797974257.1221116
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261222-153705_20261222-163149",
+   "name": "daily-20261222-153705",
+   "queued": 1797975109.063118,
+   "status": "retry_wait",
+   "updated": 1797975169.719324,
+   "errors": [
+    "attempt 4 failed; retrying after 17:28"
+   ],
+   "retry_attempts": 4
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\recut-Hm-Dgqga-jQ-20261222-160814_20261222-163518",
+   "name": "recut-Hm-Dgqga-jQ-20261222-160814",
+   "queued": 1797975318.71401,
+   "status": "done",
+   "updated": 1797975338.4265063,
+   "source": "recut-Hm-Dgqga_jQ-20261222-160814.mp4",
+   "errors": []
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\recut-BTg-W4R-81E-20261222-160831_20261222-163659",
+   "name": "recut-BTg-W4R-81E-20261222-160831",
+   "queued": 1797975419.61694,
+   "status": "done",
+   "updated": 1797975464.3681877,
+   "source": "recut-BTg_W4R_81E-20261222-160831.mp4",
+   "errors": []
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\recut-S119IgNw4AY-20261222-160856_20261222-163817",
+   "name": "recut-S119IgNw4AY-20261222-160856",
+   "queued": 1797975497.6650918,
+   "status": "done",
+   "updated": 1797975518.2047768,
+   "source": "recut-S119IgNw4AY-20261222-160856.mp4",
+   "errors": []
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\recut-nsSfW7IOiqk-20261222-160935_20261222-163843",
+   "name": "recut-nsSfW7IOiqk-20261222-160935",
+   "queued": 1797975523.326702,
+   "status": "done",
+   "updated": 1797975546.383619,
+   "source": "recut-nsSfW7IOiqk-20261222-160935.mp4",
+   "errors": []
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\recut-7Ji6DXvUjQc-20261222-160955_20261222-163952",
+   "name": "recut-7Ji6DXvUjQc-20261222-160955",
+   "queued": 1797975592.1623743,
+   "status": "done",
+   "updated": 1797975614.4979558,
+   "source": "recut-7Ji6DXvUjQc-20261222-160955.mp4",
+   "errors": []
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\recut-OG0eYkKI7hY-20261222-161039_20261222-164049",
+   "name": "recut-OG0eYkKI7hY-20261222-161039",
+   "queued": 1797975649.3539352,
+   "status": "done",
+   "updated": 1797975672.7657416,
+   "source": "recut-OG0eYkKI7hY-20261222-161039.mp4",
+   "errors": []
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\recut-ABkKPXz-Po-20261222-161112_20261222-164114",
+   "name": "recut-ABkKPXz-Po-20261222-161112",
+   "queued": 1797975674.7831378,
+   "status": "done",
+   "updated": 1797975693.6164894,
+   "source": "recut-_ABkKPXz-Po-20261222-161112.mp4",
+   "errors": []
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\recut-4GomDTPd1KI-20261222-161216_20261222-164229",
+   "name": "recut-4GomDTPd1KI-20261222-161216",
+   "queued": 1797975749.0671062,
+   "status": "done",
+   "updated": 1797975773.0217698,
+   "source": "recut-4GomDTPd1KI-20261222-161216.mp4",
+   "errors": []
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\recut-Uicc8o3p-bI-20261222-161400_20261222-164309",
+   "name": "recut-Uicc8o3p-bI-20261222-161400",
+   "queued": 1797975789.2229192,
+   "status": "done",
+   "updated": 1797975816.7460768,
+   "source": "recut-Uicc8o3p_bI-20261222-161400.mp4",
+   "errors": []
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\recut-hUYP14z7zOQ-20261222-161421_20261222-164338",
+   "name": "recut-hUYP14z7zOQ-20261222-161421",
+   "queued": 1797975818.7628913,
+   "status": "done",
+   "updated": 1797975833.636127,
+   "source": "recut-hUYP14z7zOQ-20261222-161421.mp4",
+   "errors": []
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\recut-RB6o6UI6Sdw-20261222-161459_20261222-171517",
+   "name": "recut-RB6o6UI6Sdw-20261222-161459",
+   "queued": 1797977717.8772655,
+   "status": "done",
+   "updated": 1797977741.87647,
+   "source": "recut-RB6o6UI6Sdw-20261222-161459.mp4",
+   "errors": []
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\recut-tKg6ab54hhI-20261222-161517_20261222-171543",
+   "name": "recut-tKg6ab54hhI-20261222-161517",
+   "queued": 1797977743.89311,
+   "status": "done",
+   "updated": 1797977769.8056228,
+   "source": "recut-tKg6ab54hhI-20261222-161517.mp4",
+   "errors": []
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\recut-0BFvvjTz2-o-20261222-161532_20261222-171611",
+   "name": "recut-0BFvvjTz2-o-20261222-161532",
+   "queued": 1797977771.8224716,
+   "status": "done",
+   "updated": 1797977784.2655578,
+   "source": "recut-0BFvvjTz2-o-20261222-161532.mp4",
+   "errors": []
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\recut-8pyEz8cj1IE-20261222-161543_20261222-171626",
+   "name": "recut-8pyEz8cj1IE-20261222-161543",
+   "queued": 1797977786.2824914,
+   "status": "done",
+   "updated": 1797977803.4075043,
+   "source": "recut-8pyEz8cj1IE-20261222-161543.mp4",
+   "errors": []
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\recut-8k2xH1CCASg-20261222-161602_20261222-171645",
+   "name": "recut-8k2xH1CCASg-20261222-161602",
+   "queued": 1797977805.8163192,
+   "status": "rendering",
+   "updated": 1797977805.8219705,
+   "source": "recut-8k2xH1CCASg-20261222-161602.mp4"
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\recut-7pylfxM-ZTs-20261222-161617_20261222-171748",
+   "name": "recut-7pylfxM-ZTs-20261222-161617",
+   "queued": 1797977868.5909343,
+   "status": "done",
+   "updated": 1797977887.4068794,
+   "source": "recut-7pylfxM_ZTs-20261222-161617.mp4",
+   "errors": []
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\recut-F5Dsw6Kjkuo-20261222-161702_20261222-171809",
+   "name": "recut-F5Dsw6Kjkuo-20261222-161702",
+   "queued": 1797977889.4237325,
+   "status": "done",
+   "updated": 1797977911.2439675,
+   "source": "recut-F5Dsw6Kjkuo-20261222-161702.mp4",
+   "errors": []
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\recut-QZcpU7qKIl8-20261222-161711_20261222-171833",
+   "name": "recut-QZcpU7qKIl8-20261222-161711",
+   "queued": 1797977913.2607777,
+   "status": "done",
+   "updated": 1797977926.0162725,
+   "source": "recut-QZcpU7qKIl8-20261222-161711.mp4",
+   "errors": []
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\recut-0pAnD8I29qo-20261222-161744_20261222-171848",
+   "name": "recut-0pAnD8I29qo-20261222-161744",
+   "queued": 1797977928.415293,
+   "status": "rendering",
+   "updated": 1797977928.4219825,
+   "source": "recut-0pAnD8I29qo-20261222-161744.mp4"
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\recut-2yvaCmLNAfA-20261222-161831_20261222-172000",
+   "name": "recut-2yvaCmLNAfA-20261222-161831",
+   "queued": 1797978000.095037,
+   "status": "done",
+   "updated": 1797978020.3003767,
+   "source": "recut-2yvaCmLNAfA-20261222-161831.mp4",
+   "errors": []
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261222-161917_20261222-172022",
+   "name": "daily-20261222-161917",
+   "queued": 1797978022.3185222,
+   "status": "done",
+   "updated": 1797978055.3880112,
+   "sources": [
+    "Gar6eRpVjq0.mp4"
+   ],
+   "last_title": "Jerma985 - Jerma cringes at himself",
+   "source": "Gar6eRpVjq0.mp4",
+   "errors": []
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\recut-gu9KaIhNnfU-20261222-161925_20261222-172057",
+   "name": "recut-gu9KaIhNnfU-20261222-161925",
+   "queued": 1797978057.7755003,
+   "status": "done",
+   "updated": 1797978086.2207863,
+   "source": "recut-gu9KaIhNnfU-20261222-161925.mp4",
+   "errors": []
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\recut-xTgUzTkFm3E-20261222-162026_20261222-172128",
+   "name": "recut-xTgUzTkFm3E-20261222-162026",
+   "queued": 1797978088.236636,
+   "status": "done",
+   "updated": 1797978102.6046422,
+   "source": "recut-xTgUzTkFm3E-20261222-162026.mp4",
+   "errors": []
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\recut-sAG14Rv0ajw-20261222-162047_20261222-172144",
+   "name": "recut-sAG14Rv0ajw-20261222-162047",
+   "queued": 1797978104.6213677,
+   "status": "done",
+   "updated": 1797978162.4245028,
+   "source": "recut-sAG14Rv0ajw-20261222-162047.mp4",
+   "errors": []
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\recut-AdTuscDoKXs-20261222-162115_20261222-172429",
+   "name": "recut-AdTuscDoKXs-20261222-162115",
+   "queued": 1797978269.3322215,
+   "status": "done",
+   "updated": 1797978303.587406,
+   "source": "recut-AdTuscDoKXs-20261222-162115.mp4",
+   "errors": []
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\recut-nNdOtsMaVxA-20261222-162120_20261222-172508",
+   "name": "recut-nNdOtsMaVxA-20261222-162120",
+   "queued": 1797978308.5574348,
+   "status": "done",
+   "updated": 1797978321.7487566,
+   "source": "recut-nNdOtsMaVxA-20261222-162120.mp4",
+   "errors": []
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\recut-kIZHe24rwBI-20261222-162142_20261222-172523",
+   "name": "recut-kIZHe24rwBI-20261222-162142",
+   "queued": 1797978323.7693515,
+   "status": "done",
+   "updated": 1797978352.378336,
+   "source": "recut-kIZHe24rwBI-20261222-162142.mp4",
+   "errors": []
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\recut-2m7fizN2-Lw-20261222-162146_20261222-172554",
+   "name": "recut-2m7fizN2-Lw-20261222-162146",
+   "queued": 1797978354.3970861,
+   "status": "done",
+   "updated": 1797978377.1718578,
+   "source": "recut-2m7fizN2-Lw-20261222-162146.mp4",
+   "errors": []
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\recut-jyOop3AJ56E-20261222-162153_20261222-172619",
+   "name": "recut-jyOop3AJ56E-20261222-162153",
+   "queued": 1797978379.72963,
+   "status": "done",
+   "updated": 1797978418.8444748,
+   "source": "recut-jyOop3AJ56E-20261222-162153.mp4",
+   "errors": []
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\recut-9K3wc3TUPqA-20261222-162212_20261222-172723",
+   "name": "recut-9K3wc3TUPqA-20261222-162212",
+   "queued": 1797978443.345272,
+   "status": "done",
+   "updated": 1797978462.4234128,
+   "source": "recut-9K3wc3TUPqA-20261222-162212.mp4",
+   "errors": []
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\recut-nlYtRsqjrG8-20261222-162230_20261222-172744",
+   "name": "recut-nlYtRsqjrG8-20261222-162230",
+   "queued": 1797978464.4385755,
+   "status": "done",
+   "updated": 1797978479.1512544,
+   "source": "recut-nlYtRsqjrG8-20261222-162230.mp4",
+   "errors": []
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\recut-NMFn6IjThPk-20261222-162236_20261222-172801",
+   "name": "recut-NMFn6IjThPk-20261222-162236",
+   "queued": 1797978481.183076,
+   "status": "done",
+   "updated": 1797978495.3960693,
+   "source": "recut-NMFn6IjThPk-20261222-162236.mp4",
+   "errors": []
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\recut-Z2JFgID-Ogg-20261222-162242_20261222-172817",
+   "name": "recut-Z2JFgID-Ogg-20261222-162242",
+   "queued": 1797978497.4116797,
+   "status": "done",
+   "updated": 1797978520.0060554,
+   "source": "recut-Z2JFgID_Ogg-20261222-162242.mp4",
+   "errors": []
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\recut-WzXbowj9p4Y-20261222-162258_20261222-172842",
+   "name": "recut-WzXbowj9p4Y-20261222-162258",
+   "queued": 1797978522.4103997,
+   "status": "done",
+   "updated": 1797978568.5737538,
+   "source": "recut-WzXbowj9p4Y-20261222-162258.mp4",
+   "errors": []
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261222-153705_20261222-173008",
+   "name": "daily-20261222-153705",
+   "queued": 1797978608.7624202,
+   "status": "fetching",
+   "updated": 1797978657.8515098,
+   "sources": [
+    "O5vch1Fk_vg.mp4"
+   ],
+   "last_title": "This Got Even More Wild.."
+  }
+ ],
+ "days": {
+  "2026-12-20": [
+   "djyOafBkIRI_20261220-192102::02_djyoafbkiri.mp4"
+  ],
+  "2026-12-21": [
+   "daily-20261220-193214_20261220-193705::06_w0szbae-j24.mp4"
+  ],
+  "2026-12-22": [
+   "daily-20261220-210754_20261220-223447::03_og0eykki7hy.mp4"
+  ],
+  "2026-12-23": [
+   "daily-20261220-210036_20261220-220052::01_btg-w4r-81e.mp4"
+  ],
+  "2026-12-24": [
+   "daily-20261220-211332_20261220-215019::04_da7qmqp5jqg.mp4"
+  ],
+  "2026-12-25": [
+   "daily-20261220-212223_20261220-224915::01_yqe5pqf5mmg.mp4"
+  ],
+  "2026-12-26": [
+   "daily-20261220-230701_20261220-231849::03_8pyez8cj1ie.mp4"
+  ],
+  "2026-12-27": [
+   "daily-20261220-210036_20261220-220052::04_btg-w4r-81e.mp4"
+  ],
+  "2026-12-28": [
+   "daily-20261220-230701_20261220-231849::04_8pyez8cj1ie.mp4"
+  ],
+  "2026-12-29": [
+   "daily-20261220-231854_20261220-232101::03_abkkpxz-po.mp4"
+  ],
+  "2026-12-30": [
+   "daily-20261220-212223_20261220-224915::04_tgbt3ym-of8.mp4"
+  ],
+  "2026-12-31": [
+   "daily-20261220-212029_20261220-224151::01_lsiohotagek.mp4"
+  ],
+  "2027-01-01": [
+   "daily-20261220-210754_20261220-223447::01_7ji6dxvujqc.mp4"
+  ],
+  "2027-01-02": [
+   "daily-20261220-212426_20261220-214452::02_u0whed6n-zc.mp4"
+  ],
+  "2027-01-03": [
+   "daily-20261220-212029_20261220-224151::01_eh7lmmtj1wo.mp4"
+  ],
+  "2027-01-04": [
+   "daily-20261220-212029_20261220-224151::02_eh7lmmtj1wo.mp4"
+  ],
+  "2027-01-05": [
+   "daily-20261220-212125_20261220-224557::04_yqiaocbrvak.mp4"
+  ],
+  "2027-01-06": [
+   "daily-20261220-211332_20261220-215019::01_tkg6ab54hhi.mp4"
+  ],
+  "2027-01-07": [
+   "daily-20261220-212426_20261220-214452::03_u0whed6n-zc.mp4"
+  ],
+  "2027-01-08": [
+   "daily-20261220-210652_20261220-222509::01_maijy34hdok.mp4"
+  ],
+  "2027-01-09": [
+   "daily-20261220-210328_20261220-221318::01_crkk9sweyng.mp4"
+  ],
+  "2027-01-10": [
+   "daily-20261220-212223_20261220-224915::02_tgbt3ym-of8.mp4"
+  ],
+  "2027-01-11": [
+   "daily-20261220-212323_20261220-225208::02_o3on8nssln0.mp4"
+  ],
+  "2027-01-12": [
+   "daily-20261220-210555_20261220-222210::01_s119ignw4ay.mp4"
+  ],
+  "2027-01-13": [
+   "daily-20261220-210152_20261220-221048::04_3-hz2pv-61i.mp4"
+  ],
+  "2027-01-14": [
+   "daily-20261220-230701_20261220-231849::01_c8s3kuvbzfa.mp4"
+  ],
+  "2027-01-15": [
+   "daily-20261220-212125_20261220-224557::03_yqiaocbrvak.mp4"
+  ],
+  "2027-01-16": [
+   "recut-w0SZBaE-J24-20261221-012703_20261221-013142::01_recut-w0szbae-j24-20261221-01270.mp4"
+  ],
+  "2027-01-17": [
+   "daily-20261220-210036-2_20261220-220504::02_mgqngen53bg.mp4"
+  ],
+  "2027-01-18": [
+   "daily-20261220-210754_20261220-223447::04_7ji6dxvujqc.mp4"
+  ],
+  "2027-01-19": [
+   "daily-20261220-211332_20261220-215019::04_tkg6ab54hhi.mp4"
+  ],
+  "2027-01-20": [
+   "recut-djyOafBkIRI-20261221-013127_20261221-013938::01_recut-djyoafbkiri-20261221-01312.mp4"
+  ],
+  "2027-01-21": [
+   "recut-djyOafBkIRI-20261221-013114_20261221-013921::01_recut-djyoafbkiri-20261221-01311.mp4"
+  ],
+  "2027-01-22": [
+   "recut-mxs30-4e8ia-20261221-011841_20261221-012307::01_mxs30-4e8ia.mp4"
+  ],
+  "2027-01-23": [
+   "recut-djyOafBkIRI-20261221-013057_20261221-013850::01_recut-djyoafbkiri-20261221-01305.mp4"
+  ],
+  "2027-01-24": [
+   "recut-3FPY5JUUIkc-20261221-012947_20261221-013621::01_recut-3fpy5juuikc-20261221-01294.mp4"
+  ],
+  "2027-01-25": [
+   "recut-Mxs30-4E8iA-20261221-012343_20261221-012439::01_recut-mxs30-4e8ia-20261221-01234.mp4"
+  ],
+  "2027-01-26": [
+   "recut-hUYP14z7zOQ-20261221-013243_20261221-014238::01_recut-huyp14z7zoq-20261221-01324.mp4"
+  ],
+  "2027-01-27": [
+   "daily-20261220-231854_20261220-232101::02_abkkpxz-po.mp4"
+  ],
+  "2027-01-28": [
+   "recut-3FPY5JUUIkc-20261221-012912_20261221-013509::01_recut-3fpy5juuikc-20261221-01291.mp4"
+  ],
+  "2027-01-29": [
+   "daily-20261220-212426_20261220-214452::01_u0whed6n-zc.mp4"
+  ],
+  "2027-01-30": [
+   "recut-w0SZBaE-J24-20261221-012638_20261221-013107::01_recut-w0szbae-j24-20261221-01263.mp4"
+  ],
+  "2027-01-31": [
+   "recut-S119IgNw4AY-20261221-013728_20261221-020331::01_recut-s119ignw4ay-20261221-01372.mp4"
+  ],
+  "2027-02-01": [
+   "recut-tGBt3ym-oF8-20261221-014752_20261221-021724::01_recut-tgbt3ym-of8-20261221-01475.mp4"
+  ],
+  "2027-02-02": [
+   "daily-20261221-110422_20261221-110907::01_rbf-rbib-hm.mp4"
+  ],
+  "2027-02-03": [
+   "recut-yQIAOcBRVAk-20261221-014503_20261221-021231::01_recut-yqiaocbrvak-20261221-01450.mp4"
+  ],
+  "2027-02-04": [
+   "daily-20261221-110422_20261221-110907::02_rbf-rbib-hm.mp4"
+  ],
+  "2027-02-05": [
+   "daily-20261221-051612_20261221-052619::01_sag14rv0ajw.mp4"
+  ],
+  "2027-02-06": [
+   "daily-20261221-073026_20261221-080040::03_tlvg1w659t8.mp4"
+  ],
+  "2027-02-07": [
+   "daily-20261221-110422_20261221-110907::03_rbf-rbib-hm.mp4"
+  ],
+  "2027-02-08": [
+   "daily-20261221-140809_20261221-141802::01_swwvgktspum.mp4"
+  ],
+  "2027-02-09": [
+   "daily-20261221-100312_20261221-101541::04_l4zdcvwv7fk.mp4"
+  ],
+  "2027-02-10": [
+   "daily-20261221-043026_20261221-053454::01_v2-8dcau9aa.mp4"
+  ],
+  "2027-02-11": [
+   "daily-20261221-051612_20261221-052619::02_xtguztkfm3e.mp4"
+  ],
+  "2027-02-12": [
+   "daily-20261221-020824_20261221-023047::04_c1oixhi2fpk.mp4"
+  ],
+  "2027-02-13": [
+   "daily-20261221-020609_20261221-022744::02_nndotsmavxa.mp4"
+  ],
+  "2027-02-14": [
+   "daily-20261221-115028_20261221-115442::01_7pylfxm-zts.mp4"
+  ],
+  "2027-02-15": [
+   "daily-20261221-100312_20261221-101541::01_l4zdcvwv7fk.mp4"
+  ],
+  "2027-02-16": [
+   "daily-20261221-035956_20261221-055834::03_ztgg98z2sje.mp4"
+  ],
+  "2027-02-17": [
+   "recut-tGBt3ym-oF8-20261221-014803_20261221-021736::01_recut-tgbt3ym-of8-20261221-01480.mp4"
+  ],
+  "2027-02-18": [
+   "recut-HtZB2wkTV54-20261221-014856_20261221-021941::01_recut-htzb2wktv54-20261221-01485.mp4"
+  ],
+  "2027-02-19": [
+   "daily-20261221-111939_20261221-112720::01_gu9kaihnnfu.mp4",
+   "daily-20261221-150543_20261221-151711::03_idofgvppore.mp4",
+   "daily-20261221-020824_20261221-023047::02_c1oixhi2fpk.mp4",
+   "recut-O3on8nSSLn0-20261221-014820_20261221-021819::01_recut-o3on8nssln0-20261221-01482.mp4",
+   "daily-20261221-113458_20261221-113801::01_vtoi4sqotc8.mp4",
+   "daily-20261221-071510_20261221-074315::01_aaqpiduqccs.mp4",
+   "daily-20261221-071510_20261221-074315::01_yry7eq1a18.mp4",
+   "daily-20261221-035956_20261221-055834::02_ztgg98z2sje.mp4",
+   "daily-20261221-021835_20261221-024328::01_f5dsw6kjkuo.mp4"
+  ],
+  "2027-02-20": [
+   "daily-20261221-043026_20261221-053454::01_eobxjcanl9k.mp4",
+   "daily-20261221-180217_20261221-182107::01_vfkh-wpna9i.mp4",
+   "daily-20261221-142458_20261221-142611::01_agtbyjgvor4.mp4",
+   "daily-20261221-192448_20261221-212717::01_sbhfsxwp1ok.mp4",
+   "daily-20261221-133732_20261221-143254::01_0oyabxvaocu.mp4",
+   "daily-20261221-214825_20261221-215458::03_x3i8fkqwfr0.mp4",
+   "recut-k0rFZXzW5eA-20261221-014317_20261221-021025::01_recut-k0rfzxzw5ea-20261221-01431.mp4",
+   "daily-20261221-133732_20261221-143254::02_hcutvtzdmr8.mp4",
+   "daily-20261221-061413_20261221-081101::02_6ct-fbnde8y.mp4",
+   "daily-20261222-141849_20261222-143110::04_shb512wca8k.mp4",
+   "daily-20261221-154429_20261221-154619::01_gefaqwxor3y.mp4",
+   "daily-20261221-110422_20261221-110907::01_jeeojzo5i4g.mp4",
+   "daily-20261221-171844_20261221-210725::01_mb-disrxwn4.mp4",
+   "daily-20261222-141904_20261222-143320::01_qykz-wvjf1y.mp4",
+   "daily-20261221-101829_20261221-102129::04_cei5xipdhqa.mp4",
+   "daily-20261221-150543_20261221-151711::04_idofgvppore.mp4",
+   "daily-20261221-171844_20261221-210725::03_mb-disrxwn4.mp4",
+   "daily-20261221-043026_20261221-053454::04_eobxjcanl9k.mp4",
+   "daily-20261221-073026_20261221-080040::04_tlvg1w659t8.mp4",
+   "daily-20261221-202635_20261221-205642::02_2muhsm0ky6c.mp4",
+   "daily-20261221-034443_20261221-053807::01_91ht98fhsi0.mp4",
+   "daily-20261221-155947_20261221-160109::01_dvyfksdvaik.mp4"
+  ]
+ },
+ "evergreen": {
+  "djyOafBkIRI_20261220-192102::02_djyoafbkiri.mp4": true
+ },
+ "mix_seed": 1969597732,
+ "mix_day": "2026-12-22"
+}

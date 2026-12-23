@@ -1,0 +1,8 @@
+pillow>=10.0
+numpy>=2.0
+imageio-ffmpeg>=0.5
+yt-dlp>=2024.1
+youtube-transcript-api>=0.6
+google-api-python-client>=2.100
+google-auth-oauthlib>=1.1
+google-auth-httplib2>=0.2

@@ -1,0 +1,78 @@
+{
+  "key": "recut-tGBt3ym-oF8-20261221-014752_20261221-021724__01_recut-tgbt3ym-of8-20261221-01475",
+  "clip": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\recut-tGBt3ym-oF8-20261221-014752_20261221-021700\\_fetch\\recut-tGBt3ym_oF8-20261221-014752_20261221-021700\\clips\\01_recut-tgbt3ym-of8-20261221-01475.mp4",
+  "title": "Somebody Throws a Grenade Into the Room",
+  "source_title": "Death to Spies",
+  "source_url": "https://www.youtube.com/watch?v=tGBt3ym_oF8",
+  "approved_day": "2027-02-01",
+  "created": "2026-12-22 15:44:50",
+  "status": "draft",
+  "duration": 29.0,
+  "compliance": {
+    "status": "review",
+    "basis": "standard",
+    "public_ok": false,
+    "monetizable": false,
+    "narrated": false,
+    "duration": 29.0,
+    "license": "Standard YouTube license (all rights reserved)",
+    "creator": "Jerma985",
+    "source_title": "Death to Spies",
+    "source_url": "https://www.youtube.com/watch?v=tGBt3ym_oF8",
+    "reasons": [
+      "All rights reserved source — short excerpt with captions, credit/link and editing: fair-use posture only (not licensed, monetization/Content ID risk). Auto-uploads as Unlisted for review before Public."
+    ],
+    "attribution": "Footage: \"Death to Spies\" by Jerma985 — https://www.youtube.com/watch?v=tGBt3ym_oF8\nEdited into a Short with word-by-word captions, hook/title overlay, brand bug, outro card and scene selection by Crit & Quip — a transformative commentary use, not the original video.",
+    "transformative": {
+      "caption_selection": true,
+      "hook": true,
+      "watermark": true,
+      "short_form": true,
+      "commentary_limit_s": 40.0
+    },
+    "checked_at": "2026-12-22 20:36:17"
+  },
+  "variants": {
+    "youtube": {
+      "title": "Somebody Throws a Grenade Into the Room",
+      "caption": "I'm being hidden By this guy Are you guys kidding now? These people are\n\nFootage: \"Death to Spies\" by Jerma985 — https://www.youtube.com/watch?v=tGBt3ym_oF8\nEdited into a Short with word-by-word captions, hook/title overlay, brand bug, outro card and scene selection by Crit & Quip — a transformative commentary use, not the original video.\n\n#gaming #shorts #critandquip",
+      "tags": [
+        "#gaming",
+        "#shorts",
+        "#critandquip"
+      ]
+    },
+    "tiktok": {
+      "caption": "Somebody Throws a Grenade Into the Room #gaming #shorts #critandquip",
+      "tags": [
+        "#gaming",
+        "#shorts",
+        "#critandquip"
+      ]
+    },
+    "x": {
+      "caption": "Somebody Throws a Grenade Into the Room\n\nFootage: \"Death to Spies\" by Jerma985 — https://www.youtube.com/watch?v=tGBt3ym_oF8\nEdited into a Short with word-by-word captions, hook/title overlay, brand bug, outro card and scene selection by Crit & Quip — a transformative commentary use, not the original video.\n\n@critandquip #gaming #shorts #critandquip",
+      "tags": [
+        "#gaming",
+        "#shorts",
+        "#critandquip"
+      ]
+    },
+    "instagram": {
+      "caption": "I'm being hidden By this guy Are you guys kidding now? These people are\n\nFootage: \"Death to Spies\" by Jerma985 — https://www.youtube.com/watch?v=tGBt3ym_oF8\nEdited into a Short with word-by-word captions, hook/title overlay, brand bug, outro card and scene selection by Crit & Quip — a transformative commentary use, not the original video.\n\n#gaming #shorts #critandquip",
+      "tags": [
+        "#gaming",
+        "#shorts",
+        "#critandquip"
+      ]
+    },
+    "facebook": {
+      "caption": "I'm being hidden By this guy Are you guys kidding now? These people are\n\nFootage: \"Death to Spies\" by Jerma985 — https://www.youtube.com/watch?v=tGBt3ym_oF8\nEdited into a Short with word-by-word captions, hook/title overlay, brand bug, outro card and scene selection by Crit & Quip — a transformative commentary use, not the original video.\n\n#gaming #shorts #critandquip",
+      "tags": [
+        "#gaming",
+        "#shorts",
+        "#critandquip"
+      ]
+    }
+  }
+}

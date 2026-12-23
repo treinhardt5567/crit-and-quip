@@ -1,0 +1,83 @@
+{
+  "key": "recut-hUYP14z7zOQ-20261221-013243_20261221-014238__01_recut-huyp14z7zoq-20261221-01324",
+  "clip": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\recut-hUYP14z7zOQ-20261221-013243_20261221-014204\\_fetch\\recut-hUYP14z7zOQ-20261221-013243_20261221-014205\\clips\\01_recut-huyp14z7zoq-20261221-01324.mp4",
+  "title": "This Season Has the Most Insane Challenges We've Ever Done… OhHH",
+  "source_title": "I Recreated Video Games in Real Life",
+  "source_url": "https://www.youtube.com/watch?v=hUYP14z7zOQ",
+  "approved_day": "2027-01-26",
+  "created": "2026-12-22 15:44:50",
+  "status": "draft",
+  "duration": 24.0,
+  "compliance": {
+    "status": "review",
+    "basis": "standard",
+    "public_ok": false,
+    "monetizable": false,
+    "narrated": false,
+    "duration": 24.0,
+    "license": "Standard YouTube license (all rights reserved)",
+    "creator": "MrBeast",
+    "source_title": "I Recreated Video Games in Real Life",
+    "source_url": "https://www.youtube.com/watch?v=hUYP14z7zOQ",
+    "reasons": [
+      "All rights reserved source — short excerpt with captions, credit/link and editing: fair-use posture only (not licensed, monetization/Content ID risk). Auto-uploads as Unlisted for review before Public."
+    ],
+    "attribution": "Footage: \"I Recreated Video Games in Real Life\" by MrBeast — https://www.youtube.com/watch?v=hUYP14z7zOQ\nEdited into a Short with word-by-word captions, hook/title overlay, brand bug, outro card and scene selection by Crit & Quip — a transformative commentary use, not the original video.",
+    "transformative": {
+      "caption_selection": true,
+      "hook": true,
+      "watermark": true,
+      "short_form": true,
+      "commentary_limit_s": 40.0
+    },
+    "checked_at": "2026-12-22 20:36:17"
+  },
+  "variants": {
+    "youtube": {
+      "title": "This Season Has the Most Insane Challenges We've Ever Done… OhHH",
+      "caption": "From, someone from your country is Representing you in the Beast Games: World Champions!\n\nFootage: \"I Recreated Video Games in Real Life\" by MrBeast — https://www.youtube.com/watch?v=hUYP14z7zOQ\nEdited into a Short with word-by-word captions, hook/title overlay, brand bug, outro card and scene selection by Crit & Quip — a transformative commentary use, not the original video.\n\n#minecraft #shorts #gaming #critandquip",
+      "tags": [
+        "#minecraft",
+        "#shorts",
+        "#gaming",
+        "#critandquip"
+      ]
+    },
+    "tiktok": {
+      "caption": "This Season Has the Most Insane Challenges We've Ever Done… OhHH #minecraft #shorts #gaming #critandquip",
+      "tags": [
+        "#minecraft",
+        "#shorts",
+        "#gaming",
+        "#critandquip"
+      ]
+    },
+    "x": {
+      "caption": "This Season Has the Most Insane Challenges We've Ever Done… OhHH\n\nFootage: \"I Recreated Video Games in Real Life\" by MrBeast — https://www.youtube.com/watch?v=hUYP14z7zOQ\nEdited into a Short with word-by-word captions, hook/title overlay, brand bug, outro card and scene selection by Crit & Quip — a transformative commentary use, not the original video.\n\n@critandquip #minecraft #shorts #gaming #critandquip",
+      "tags": [
+        "#minecraft",
+        "#shorts",
+        "#gaming",
+        "#critandquip"
+      ]
+    },
+    "instagram": {
+      "caption": "From, someone from your country is Representing you in the Beast Games: World Champions!\n\nFootage: \"I Recreated Video Games in Real Life\" by MrBeast — https://www.youtube.com/watch?v=hUYP14z7zOQ\nEdited into a Short with word-by-word captions, hook/title overlay, brand bug, outro card and scene selection by Crit & Quip — a transformative commentary use, not the original video.\n\n#minecraft #shorts #gaming #critandquip",
+      "tags": [
+        "#minecraft",
+        "#shorts",
+        "#gaming",
+        "#critandquip"
+      ]
+    },
+    "facebook": {
+      "caption": "From, someone from your country is Representing you in the Beast Games: World Champions!\n\nFootage: \"I Recreated Video Games in Real Life\" by MrBeast — https://www.youtube.com/watch?v=hUYP14z7zOQ\nEdited into a Short with word-by-word captions, hook/title overlay, brand bug, outro card and scene selection by Crit & Quip — a transformative commentary use, not the original video.\n\n#minecraft #shorts #gaming #critandquip",
+      "tags": [
+        "#minecraft",
+        "#shorts",
+        "#gaming",
+        "#critandquip"
+      ]
+    }
+  }
+}
