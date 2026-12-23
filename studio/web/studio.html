@@ -264,7 +264,9 @@
         <div class="row" style="margin:8px 0 10px;flex-wrap:wrap">
           <button class="small" id="btnUpNext">Upload next due clip</button>
           <button class="ghost small" id="btnUpRefresh">↻ Refresh</button>
+          <button class="small" id="btnAutoUploadClean">Auto-upload clean clips</button>
           <span class="meta" id="uploadsHint"></span>
+          <span class="meta" id="autoUploadStatus"></span>
         </div>
         <div id="uploadsList"></div>
         <h2 style="margin-top:14px;font-size:11.5px">Upload queue (due &amp; upcoming)</h2>
@@ -832,6 +834,24 @@ window.runMix = async () => {
   btn.disabled = false;
 };
 $('#btnMix').onclick = () => runMix();
+const _btnAutoUploadClean = $('#btnAutoUploadClean');
+if (_btnAutoUploadClean) _btnAutoUploadClean.onclick = async () => {
+  const st = $('#autoUploadStatus'); st.textContent = 'Starting auto-upload…';
+  try {
+    const r = await api('/api/upload/auto_clean', {limit: 3});
+    st.textContent = r.message || 'started';
+    const poll = async () => {
+      const s = await api('/api/upload/auto_clean/status');
+      if (s.running) { st.textContent = 'Auto-uploading…'; setTimeout(poll, 3000); return; }
+      if (s.error) { st.textContent = 'Auto-upload error: ' + s.error; return; }
+      const res = s.result || {};
+      st.textContent = `Done: ${ (res.uploaded||[]).filter(x=>x.ok).length } uploaded, ${(res.skipped||[]).length} skipped (of ${res.considered||0} pending)`;
+      refresh();
+    };
+    setTimeout(poll, 3000);
+  } catch (e) { st.textContent = 'Auto-upload failed: ' + e; }
+};
+
 const _btnEditorRefresh = $('#btnEditorRefresh');
 if (_btnEditorRefresh) _btnEditorRefresh.onclick = async () => { $('#editorStatus').textContent = 'Rescanning…'; await api('/api/editor_office?refresh=1'); await loadEditor(); };
 

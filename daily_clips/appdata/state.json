@@ -1,18 +1,10 @@
 {
  "mix_seed": 550984686,
  "mix_day": "2026-12-22",
- "heartbeat": 1797989777.89904,
+ "heartbeat": 1797995949.1571753,
  "daemon_pid": 27708,
  "started": 1797988380.840849,
- "current": {
-  "name": "This Season Has the Most Insane Challenges We've Ever Done\u2026 OhHH",
-  "job_id": "recut-hUYP14z7zOQ-20261221-013243_20261221-014238__01_recut-huyp14z7zoq-20261221-01324",
-  "status": "uploading",
-  "source": "YouTube",
-  "phase": "uploading to YouTube (unlisted review)",
-  "progress": 0.35,
-  "started": 1797989712.6393554
- },
+ "current": null,
  "history": [
   {
    "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\recut-X92bQhzgnIg-20261222-200104_20261222-200333",
@@ -79,7 +71,83 @@
    "last_title": "Asmongold regrets everything",
    "source": "MJvHs_OYzwk.mp4",
    "errors": []
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261222-204937_20261222-204937",
+   "name": "daily-20261222-204937",
+   "queued": 1797990577.8594093,
+   "status": "done",
+   "updated": 1797990648.2452273,
+   "sources": [
+    "P-qkoGZuemg.mp4"
+   ],
+   "last_title": "Actions finally have consequences..",
+   "source": "P-qkoGZuemg.mp4",
+   "errors": []
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261222-210550_20261222-210550",
+   "name": "daily-20261222-210550",
+   "queued": 1797991550.6694186,
+   "status": "retry_wait",
+   "updated": 1797991567.4250066,
+   "errors": [
+    "attempt 1 failed; retrying after 21:13"
+   ],
+   "retry_attempts": 1
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261222-210550_20261222-211341",
+   "name": "daily-20261222-210550",
+   "queued": 1797992021.1479762,
+   "status": "done",
+   "updated": 1797992060.0779986,
+   "sources": [
+    "FsAwXV4yBp0.mp4"
+   ],
+   "last_title": "Jerma almost gets banned",
+   "source": "FsAwXV4yBp0.mp4",
+   "errors": []
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261222-212159_20261222-212159",
+   "name": "daily-20261222-212159",
+   "queued": 1797992519.8497908,
+   "status": "done",
+   "updated": 1797992562.0118473,
+   "sources": [
+    "sX2q7y419Bc.mp4"
+   ],
+   "last_title": "xQc gives his own Love Languange",
+   "source": "sX2q7y419Bc.mp4",
+   "errors": []
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261222-213808_20261222-213808",
+   "name": "daily-20261222-213808",
+   "queued": 1797993488.5891223,
+   "status": "done",
+   "updated": 1797994056.8017948,
+   "sources": [
+    "53zzOpEkieY.mp4"
+   ],
+   "last_title": "Jerma's Big VR Adventure",
+   "source": "53zzOpEkieY.mp4",
+   "errors": []
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261222-215328_20261222-215328",
+   "name": "daily-20261222-215328",
+   "queued": 1797994408.2703402,
+   "status": "done",
+   "updated": 1797994523.8817523,
+   "sources": [
+    "xcs1bpmk6OQ.mp4"
+   ],
+   "last_title": "Activists ruined this painting beyond repair..",
+   "source": "xcs1bpmk6OQ.mp4",
+   "errors": []
   }
  ],
- "paused": false
+ "paused": true
 }

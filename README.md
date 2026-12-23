@@ -324,3 +324,31 @@ new renders), `wordmark.png` (`@critandquip`).
   `subprocess.run(capture_output=True, timeout=...)` could hang forever joining pipe-reader threads
   when the browse CLI's descendant held the pipe open (this stalled the daemon for 15+ min inside
   `fix_draft_visibility`).
+
+### Cloud / free compute (run when the PC is off)
+The pipeline can run unattended on free GitHub Actions (2,000 min/month on private
+repos, unlimited on public) via `.github/workflows/cq_cloud.yml`. Each run flips
+due Unlisted uploads to Public, uploads approved clips through the YouTube Data API,
+and — when nothing is due — clips the next unseen playlist video.
+
+One-time setup:
+1. **GitHub**: `gh auth login` (or create a PAT with `repo` + `workflow`), then
+   `gh repo create crit-and-quip --public --source=. --push` from this folder.
+2. **Google Cloud (free)**: create a project, enable YouTube Data API v3, OAuth
+   consent screen (External, add your own account as a test user), then an OAuth
+   client ID (Desktop app). Download the JSON to
+   `daily_clips/appdata/yt_client_secret.json`.
+3. `python daily_clips/yt_api_upload.py --auth` (one browser sign-in) writes
+   `daily_clips/appdata/yt_token.json`.
+4. Add repo secrets: `CQ_YT_CLIENT_JSON` (contents of client JSON) and
+   `CQ_YT_TOKEN_JSON` (contents of yt_token.json). The workflow writes them back
+   to the files on each run, and commits the updated state JSON.
+5. (Optional) set repo variable `CQ_MAX_UPLOADS_PER_RUN` (default 1; the Data API
+   default quota is ~10,000 units/day ≈ 6 uploads/day — request a quota bump in
+   Google Cloud if you need more).
+
+The local PC keeps its board + browser uploader; the cloud runner shares the same
+appdata JSON so the board stays in sync after `git pull`. For a real 24/7 VPS
+(Edge + browse relay), Kamatera's 30-day trial signup link from the tool search is
+the recommended VPS option; Oracle Cloud Always Free (ARM) is the free alternative
+(requires a card on file).

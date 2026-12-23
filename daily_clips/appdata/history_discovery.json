@@ -26,6 +26,7 @@
     "4KJWSYlP1WM",
     "4PUu2I8SGcY",
     "4SVmXbZ90fo",
+    "53zzOpEkieY",
     "5hSGJpoiDpo",
     "5m7GBroMoX0",
     "5ocUOJ2Zuaw",
@@ -75,6 +76,7 @@
     "FOjGZauJsQY",
     "FaA2VkKUvbI",
     "Fho9hTyfaxw",
+    "FsAwXV4yBp0",
     "Gar6eRpVjq0",
     "GeFAqwxor3Y",
     "HFsuJsGYXcU",
@@ -112,6 +114,7 @@
     "O5vch1Fk_vg",
     "OKBOnTzlstA",
     "OnZ4UgOG7W0",
+    "P-qkoGZuemg",
     "P8gp4ZM937w",
     "PNqkscJdkuo",
     "PTMdv_7d0EM",
@@ -246,6 +249,7 @@
     "sSvzt1yVOZ8",
     "sVkUrGAcl-k",
     "sWWVgkTSpUM",
+    "sX2q7y419Bc",
     "sYA6fqffA-k",
     "smTE50Bf1TU",
     "tlVG1w659T8",
@@ -263,6 +267,7 @@
     "wJ13Y9q8QR0",
     "xID5ddWbE4g",
     "xTgUzTkFm3E",
+    "xcs1bpmk6OQ",
     "xpWEmycyY20",
     "xqSaCOA5_Kc",
     "y-lnf7wjEGY",
@@ -273,121 +278,16 @@
     "zvPUlfnLI2Y",
     "zwd4brk2YlU"
   ],
-  "last_run": "2026-12-22 20:34:17",
+  "last_run": "2026-12-22 21:53:28",
   "last_picked": [
     {
-      "id": "MJvHs_OYzwk",
-      "title": "Asmongold regrets everything",
-      "via": "search:Asmongold TV regrets"
+      "id": "xcs1bpmk6OQ",
+      "title": "Activists ruined this painting beyond repair..",
+      "via": "search:Asmongold TV asmongold dinosaur"
     }
   ],
-  "last_run_ts": 1797989657.5401878,
+  "last_run_ts": 1797994408.263201,
   "runs": [
-    {
-      "at": "2026-12-21 18:53:49",
-      "picked": [
-        "DOBonhjkoKA",
-        "zou1fJd4p9s",
-        "VFW-LEW_TmI"
-      ],
-      "titles": [
-        "xQc dies laughing about Fran making a 50% joke",
-        "This Guy Remade WoW's Most Legendary Weapon (HD)",
-        "Asmon dies laughing to a twitter meme"
-      ],
-      "queries": [
-        "dinosaur regrets",
-        "harder making",
-        "dinosaur",
-        "regrets",
-        "harder",
-        "making"
-      ]
-    },
-    {
-      "at": "2026-12-21 19:09:05",
-      "picked": [
-        "9j5zl4vzS8k",
-        "lYwQVl5_YnQ",
-        "ZC3-Gpc4eG4"
-      ],
-      "titles": [
-        "Asmongold Reacts to Speedrunners Making An Impossible Hitman Kill",
-        "Fallout: NV - \"Good Natured\"",
-        "This is going viral right now.."
-      ],
-      "queries": [
-        "dinosaur regrets",
-        "harder making",
-        "dinosaur",
-        "regrets",
-        "harder",
-        "making"
-      ]
-    },
-    {
-      "at": "2026-12-21 19:24:48",
-      "picked": [
-        "UhrO9wmyFs8",
-        "SBHFsxwP1ok",
-        "aBAMPox7g7A"
-      ],
-      "titles": [
-        "Asmongold Never Went THIS Hard On A Game (ft. Mcconnell)",
-        "Asmongold Fires His Own Еdіtоr",
-        "Kinect Games - Game Sucks Extravaganza"
-      ],
-      "queries": [
-        "dinosaur regrets",
-        "harder making",
-        "dinosaur",
-        "regrets",
-        "harder",
-        "making"
-      ]
-    },
-    {
-      "at": "2026-12-21 19:40:44",
-      "picked": [
-        "XzFfc-NDdSU",
-        "egMMUYkSNFk",
-        "BMqSZRUxyWM"
-      ],
-      "titles": [
-        "Cyberpunk Hacking is Literally God Mode",
-        "The Binding of Jerma (Supercut)",
-        "Holy sh*t.."
-      ],
-      "queries": [
-        "dinosaur regrets",
-        "harder making",
-        "dinosaur",
-        "regrets",
-        "harder",
-        "making"
-      ]
-    },
-    {
-      "at": "2026-12-21 19:56:01",
-      "picked": [
-        "T5i8aPCVqdY",
-        "B0ed2CMuycg",
-        "zlj5LF3iQQM"
-      ],
-      "titles": [
-        "I told you this would happen..",
-        "Misinput",
-        "Onimusha Way of the Sword Review"
-      ],
-      "queries": [
-        "dinosaur regrets",
-        "harder making",
-        "dinosaur",
-        "regrets",
-        "harder",
-        "making"
-      ]
-    },
     {
       "at": "2026-12-21 20:11:18",
       "picked": [
@@ -859,6 +759,91 @@
       ],
       "titles": [
         "Asmongold regrets everything"
+      ],
+      "queries": [
+        "regrets jerma",
+        "asmongold dinosaur",
+        "regrets",
+        "jerma",
+        "asmongold",
+        "dinosaur"
+      ]
+    },
+    {
+      "at": "2026-12-22 20:49:37",
+      "picked": [
+        "P-qkoGZuemg"
+      ],
+      "titles": [
+        "Actions finally have consequences.."
+      ],
+      "queries": [
+        "regrets jerma",
+        "asmongold dinosaur",
+        "regrets",
+        "jerma",
+        "asmongold",
+        "dinosaur"
+      ]
+    },
+    {
+      "at": "2026-12-22 21:05:50",
+      "picked": [
+        "FsAwXV4yBp0"
+      ],
+      "titles": [
+        "Jerma almost gets banned"
+      ],
+      "queries": [
+        "regrets jerma",
+        "asmongold dinosaur",
+        "regrets",
+        "jerma",
+        "asmongold",
+        "dinosaur"
+      ]
+    },
+    {
+      "at": "2026-12-22 21:21:59",
+      "picked": [
+        "sX2q7y419Bc"
+      ],
+      "titles": [
+        "xQc gives his own Love Languange"
+      ],
+      "queries": [
+        "regrets jerma",
+        "asmongold dinosaur",
+        "regrets",
+        "jerma",
+        "asmongold",
+        "dinosaur"
+      ]
+    },
+    {
+      "at": "2026-12-22 21:38:08",
+      "picked": [
+        "53zzOpEkieY"
+      ],
+      "titles": [
+        "Jerma's Big VR Adventure"
+      ],
+      "queries": [
+        "regrets jerma",
+        "asmongold dinosaur",
+        "regrets",
+        "jerma",
+        "asmongold",
+        "dinosaur"
+      ]
+    },
+    {
+      "at": "2026-12-22 21:53:28",
+      "picked": [
+        "xcs1bpmk6OQ"
+      ],
+      "titles": [
+        "Activists ruined this painting beyond repair.."
       ],
       "queries": [
         "regrets jerma",

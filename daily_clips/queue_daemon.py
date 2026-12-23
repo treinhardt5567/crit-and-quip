@@ -959,6 +959,19 @@ def upload_tick() -> None:
         now_ts = time.time()
         fresh_fail = {k for k, v in failed_map.items() if isinstance(v, (int, float)) and now_ts - v < 1200}
         due = [d for d in due if d[2] not in fresh_fail]
+    # QA gate: only upload clips that pass the editor's quality/subtitle/duplicate checks.
+    try:
+        import qa_gate
+        clean_due = []
+        for d in due:
+            ok, reason = qa_gate.clip_ok(d[2])
+            if ok:
+                clean_due.append(d)
+            else:
+                log(f"upload(qa): skipped {d[2]} -> {reason}")
+        due = clean_due
+    except Exception as exc:
+        log(f"upload: qa gate unavailable: {exc}")
     if not due:
         st.update(last_try=time.strftime("%Y-%m-%d %H:%M:%S"), last_error="")
         _write_json(UPLOAD_STATE, st)
@@ -976,7 +989,7 @@ def upload_tick() -> None:
     # Upload a small batch per tick so the queue keeps rendering between uploads
     # (at 1/tick and UPLOAD_EVERY=150s this drains ~24/hr up to the daily cap).
     # One upload per tick by default: spaced out, never a burst (CQ_UPLOAD_BATCH overrides).
-    batch = max(1, int(os.environ.get("CQ_UPLOAD_BATCH") or 1))
+    batch = max(1, int(os.environ.get("CQ_UPLOAD_BATCH") or 3))
     uploaded_any = 0
     for _prio, _day, key in due[:max(0, min(budget, batch))]:
         try:

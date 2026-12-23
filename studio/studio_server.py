@@ -319,6 +319,57 @@ def editor_office_mod():
     return importlib.import_module("editor_office")
 
 
+_AUTO_UPLOAD = {"running": False, "started_at": None, "result": None, "error": None, "lock": threading.Lock()}
+
+
+def _auto_upload_worker(limit, privacy):
+    global _AUTO_UPLOAD
+    with _AUTO_UPLOAD["lock"]:
+        _AUTO_UPLOAD["running"] = True
+        _AUTO_UPLOAD["started_at"] = time.time()
+        _AUTO_UPLOAD["result"] = None
+        _AUTO_UPLOAD["error"] = None
+    try:
+        sys.path.insert(0, str(DAILY))
+        import qa_gate
+        import yt_upload
+        import re
+        st = {}
+        try:
+            st = json.loads((APP / "upload_state.json").read_text(encoding="utf-8"))
+        except Exception:
+            st = {}
+        if not privacy:
+            privacy = st.get("privacy") or "public"
+        keys = yt_upload.pending_keys()
+        clean = []
+        skipped = []
+        for k in keys:
+            ok, reason = qa_gate.clip_ok(k)
+            if ok:
+                clean.append(k)
+            else:
+                skipped.append({"key": k, "reason": reason})
+        uploaded = []
+        for k in clean[:max(1, int(limit or 3))]:
+            try:
+                rec = yt_upload.upload_post(k, privacy=privacy)
+                uploaded.append({"key": k, "ok": bool(rec.get("ok")), "video_id": rec.get("video_id"),
+                                 "url": rec.get("url"), "error": rec.get("error")})
+            except Exception as exc:
+                uploaded.append({"key": k, "ok": False, "error": f"{type(exc).__name__}: {exc}"})
+        with _AUTO_UPLOAD["lock"]:
+            _AUTO_UPLOAD["result"] = {"ok": True, "considered": len(keys), "clean": len(clean),
+                                      "skipped": skipped[:50], "uploaded": uploaded,
+                                      "privacy": privacy}
+    except Exception as exc:
+        with _AUTO_UPLOAD["lock"]:
+            _AUTO_UPLOAD["error"] = f"{type(exc).__name__}: {exc}"
+    finally:
+        with _AUTO_UPLOAD["lock"]:
+            _AUTO_UPLOAD["running"] = False
+
+
 class Handler(BaseHTTPRequestHandler):
     server_version = "CritQuipStudio/1.0"
     def log_message(self, fmt, *args):
@@ -402,6 +453,11 @@ class Handler(BaseHTTPRequestHandler):
             return self._json(st)
         if path == "/api/activity":
             return self._json(activity())
+        if path == "/api/upload/auto_clean/status":
+            with _AUTO_UPLOAD["lock"]:
+                return self._json({"ok": True, "running": _AUTO_UPLOAD["running"],
+                                    "started_at": _AUTO_UPLOAD["started_at"],
+                                    "result": _AUTO_UPLOAD["result"], "error": _AUTO_UPLOAD["error"]})
         if path == "/api/editor_office":
             qs = urllib.parse.parse_qs(urllib.parse.urlparse(self.path).query)
             force = (qs.get("refresh", ["0"])[0] == "1")
@@ -572,6 +628,14 @@ class Handler(BaseHTTPRequestHandler):
                     pass
                 return self._json(res if res.get("ok") else {
                     "ok": False, "error": res.get("error") or "upload failed"})
+            if path == "/api/upload/auto_clean":
+                limit = int(body.get("limit") or 3)
+                privacy = body.get("privacy")
+                with _AUTO_UPLOAD["lock"]:
+                    if _AUTO_UPLOAD["running"]:
+                        return self._json({"ok": True, "running": True, "message": "auto-upload already running"})
+                threading.Thread(target=_auto_upload_worker, args=(limit, privacy), daemon=True).start()
+                return self._json({"ok": True, "running": True, "message": f"started auto-upload (limit {limit})"})
             if path == "/api/facebook":
                 sys.path.insert(0, str(DAILY))
                 import fb_upload
