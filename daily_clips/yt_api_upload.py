@@ -251,7 +251,16 @@ def post_desc(entry: dict) -> str:
     cap = (entry.get("variants") or {}).get("youtube", {}).get("caption") or ""
     if not cap:
         cap = entry.get("description") or ""
-    return str(cap)[:4900]
+    s = str(cap)
+    # YouTube rejects descriptions containing control/invisible characters or excessive
+    # blank lines with a vague "invalidDescription" 400. Normalise defensively so a
+    # bad caption can never sink an upload.
+    s = "".join(ch for ch in s if ch in "\n\t" or ord(ch) >= 32)
+    s = re.sub(r"\n{3,}", "\n\n", s).strip()
+    # Auto-captions sometimes emit '>>' artifacts; YouTube's validator rejects them
+    # with a vague invalidDescription 400. Normalise to an ellipsis.
+    s = re.sub(r">{2,}", "\u2026", s)
+    return s[:4900]
 
 
 def post_tags(entry: dict) -> list[str]:
@@ -441,7 +450,7 @@ def retry_failed(limit: int = 5) -> dict:
     draft/file — are skipped, not retried.
     """
     recs = uploads()
-    res: dict = {"ok": True, "retried": 0, "recovered": [], "still_failed": []}
+    res: dict = {"ok": True, "retried": 0, "recovered": [], "still_failed": [], "deferred_rate_limit": []}
     items = sorted(recs.items(), key=lambda kv: str((kv[1] or {}).get("at") or ""))
     for key, r in items:
         if res["retried"] >= limit:
@@ -450,22 +459,42 @@ def retry_failed(limit: int = 5) -> dict:
             continue
         err = str(r.get("error") or "")
         if any(s in err for s in ("clearance blocked", "post draft not found", "clip file missing")):
-            continue
+            continue  # permanent — needs a recut / draft / file, not a retry
         attempts = int(r.get("attempts") or 0)
         if attempts >= RETRY_MAX_ATTEMPTS:
             continue
-        r["attempts"] = attempts + 1
-        _record(key, r)
+        # Stuck drafts: the old browser uploader marked these "posted", but the video
+        # landed as a Private Draft and was deleted. Clear the stale posted flag (only
+        # when there is no live video) so upload_post genuinely re-uploads instead of
+        # hitting its "already posted" guard and returning an empty record.
+        found = _pick_post(key)
+        if found and not r.get("video_id"):
+            p, entry = found
+            if entry.get("status") == "posted":
+                entry["status"] = "approved"
+                entry["youtube_id"] = ""
+                entry["youtube_url"] = ""
+                p.write_text(json.dumps(entry, indent=2, ensure_ascii=False), encoding="utf-8")
         out = upload_post(key)
         res["retried"] += 1
-        if out.get("ok"):
+        if out.get("ok") and not out.get("skipped"):
             res["recovered"].append(key)
+        elif out.get("skipped"):
+            res.setdefault("skipped_still_posted", []).append(key)
         else:
-            # upload_post rewrote the record; keep the attempts counter alive.
+            fail_err = str(out.get("error") or "")
+            low = fail_err.lower()
+            # Rate-limit/quota errors are not the clip's fault — defer without burning
+            # an attempt, so the clip retries on a later run once the quota resets.
+            is_rate = any(s in low for s in ("quota", "exceeded the number", "rate limit",
+                                             "uploadlimit", "try again tomorrow", "upload quota"))
             cur = uploads().get(key) or {}
-            cur["attempts"] = attempts + 1
+            cur["attempts"] = attempts + (0 if is_rate else 1)
             _record(key, cur)
-            res["still_failed"].append({"key": key, "error": str(out.get("error") or "")[:120]})
+            if is_rate:
+                res["deferred_rate_limit"].append(key)
+            else:
+                res["still_failed"].append({"key": key, "error": fail_err[:120]})
     return res
 
 

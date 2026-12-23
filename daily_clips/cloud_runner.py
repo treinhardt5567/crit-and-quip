@@ -297,7 +297,7 @@ def main(argv: list[str] | None = None) -> int:
         if rt.get("retried"):
             uploaded += len(rt.get("recovered") or [])
             print(f"[cloud] retry: {rt.get('retried')} retried, {len(rt.get('recovered') or [])} recovered, "
-                  f"{len(rt.get('still_failed') or [])} still failing")
+                  f"{len(rt.get('deferred_rate_limit') or [])} deferred (quota), {len(rt.get('still_failed') or [])} still failing")
             for sf in rt.get("still_failed") or []:
                 print("[cloud]   still failed:", str(sf.get("key", ""))[:44], "|", sf.get("error", "")[:100])
     except Exception as exc:
