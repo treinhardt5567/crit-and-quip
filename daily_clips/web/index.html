@@ -36,6 +36,10 @@
   .unl-row { padding:10px 0; border-bottom:1px solid var(--panel2); }
   .unl-row:last-child { border-bottom:none; }
   .unl-title { font-size:13px; color:var(--ink); margin-bottom:3px; }
+  .vidwrap { position:relative; }
+  .card.buffering .vidwrap::after { content:""; position:absolute; top:8px; right:8px; width:18px; height:18px; border:3px solid rgba(255,255,255,.25); border-top-color:var(--accent); border-radius:50%; animation:cqspin .8s linear infinite; pointer-events:none; }
+  @keyframes cqspin { to { transform:rotate(360deg); } }
+  kbd { display:inline-block; padding:1px 5px; border-radius:4px; border:1px solid var(--panel2); background:#17132a; font-family:"Cascadia Code",Consolas,monospace; font-size:10.5px; color:var(--ink); }
   .sb-bar i { display:block; height:100%; background:linear-gradient(90deg,var(--ok),var(--accent)); }
   main { display:grid; grid-template-columns: minmax(320px, 420px) 1fr; gap:18px; padding:18px 22px; align-items:start; }
   @media (max-width: 900px) { main { grid-template-columns: 1fr; } }
@@ -294,8 +298,10 @@ document.addEventListener('keydown', (e) => {
   const id = card.dataset.id;
   if (k === 'arrowright') { e.preventDefault(); browseNext(); }
   else if (k === 'arrowleft') { e.preventDefault(); const list = currentPending(); const i = list.findIndex(p => p.id === focusId); focusId = list[(i - 1 + list.length) % list.length].id; renderPending(list, true); autoplayFocus(); }
-  else if (k === 'a') { e.preventDefault(); applyDecide(id, 'approved', card.querySelector('.ok'), null); }
-  else if (k === 'd') { e.preventDefault(); const btn = card.querySelector('.bad'); if (btn) askWhy(id, btn); }
+  else if (k === 'a' || k === 'y') { e.preventDefault(); applyDecide(id, 'approved', card.querySelector('.ok'), null); }
+  else if (k === 'd' || k === 'n') { e.preventDefault(); const btn = card.querySelector('.bad'); if (btn) askWhy(id, btn); }
+  else if (k === 's') { e.preventDefault(); browseNext(); }
+  else if (k === ' ') { e.preventDefault(); const v = card.querySelector('video'); if (v) { if (v.paused) primeAndPlay(v); else v.pause(); } }
 });
 
 window.applyDecide = async (id, decision, btn, reason) => {
@@ -406,9 +412,9 @@ function pendingCard(p, i, total) {
     ? `<span class="suggest" title="${esc(p.suggest_reason || '')}">✦ Top rated</span>`
     : `<span class="rank" title="Rank by rating (not the order you see — the queue is mixed)">#${rank} rated of ${total}</span>`;
   return `<div class="card pending${p.suggested ? ' suggested' : ''}" data-id="${esc(p.id)}">
-    <div>
+    <div class="vidwrap">
       <img class="thumb" src="/thumb/${esc(p.stem)}/${esc(p.clip_name)}" onclick="playThis(this)" alt="clip preview">
-      <video src="/clip/${esc(p.stem)}/${esc(p.clip_name)}" controls preload="auto" playsinline poster="/thumb/${esc(p.stem)}/${esc(p.clip_name)}" onplay="if(this.muted&&!document.hidden){this.muted=false;} this.volume=document.hidden?0:1.0;"></video>
+      <video src="/proxy/${esc(p.stem)}/${esc(p.clip_name)}" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src=this.src.replace('/proxy/','/clip/');this.load();}" controls preload="auto" playsinline poster="/thumb/${esc(p.stem)}/${esc(p.clip_name)}" onplay="if(this.muted&&!document.hidden){this.muted=false;} this.volume=document.hidden?0:1.0;"></video>
     </div>
     <div>
       <div class="meta">${ratingBadge(p)}${badge}${esc(p.job)} · <b>${esc(p.source_title || p.source)}</b> · ${Number(p.start).toFixed(1)}–${Number(p.end).toFixed(1)}s (${Number(p.duration).toFixed(1)}s)${p.source_url ? ` · <a href="${esc(p.source_url)}" target="_blank" rel="noopener">source</a>` : ''}</div>
@@ -466,10 +472,23 @@ function renderPending(pending, force) {
     return true;
   }
   const p = pending[i];
+  // The daemon keeps adding/recutting clips, which changes the queue signature often.
+  // If the FOCUSED clip itself hasn't changed, keep the live card (and its playing
+  // video) instead of rebuilding it — a rebuild recreates <video> and restarts the
+  // clip from 0:00, which looked like the first second looping forever.
+  const focusSig = `${p.id}|${p.title}|${p.rating}|${p.status}|${p.suggest_rank}|${p.duration}`;
+  const liveV = el.querySelector('video');
+  if (!force && renderPending._focusSig === focusSig && liveV && !liveV.ended && liveV.readyState >= 2) {
+    const c = $('#pendingCount');
+    if (c) c.textContent = `${i + 1} of ${total}`;
+    return false;
+  }
+  renderPending._focusSig = focusSig;
   const bar = total > 1
-    ? `<div class="row" style="justify-content:space-between;margin-bottom:10px"><span class="meta">${i + 1} of ${total} pending · one at a time · <b>mixed order</b> (weighted by ★ rating: idea, hook, history &amp; your deny reasons)</span>
-       <span><button class="ghost" onclick="browseNext()">Skip to next →</button></span></div>`
-    : '';
+    ? `<div class="row" style="justify-content:space-between;margin-bottom:10px"><span class="meta"><span id="pendingCount">${i + 1} of ${total}</span> pending · one at a time · <b>mixed order</b> (weighted by ★ rating: idea, hook, history &amp; your deny reasons)</span>
+       <span><button class="ghost" onclick="browseNext()">Skip to next →</button></span></div>
+       <div class="meta" style="margin:-4px 0 10px"><kbd>A</kbd>/<kbd>Y</kbd> approve · <kbd>D</kbd>/<kbd>N</kbd> deny · <kbd>←</kbd><kbd>→</kbd> or <kbd>S</kbd> navigate · <kbd>Space</kbd> play/pause</div>`
+    : `<div class="meta" style="margin:0 0 10px"><kbd>A</kbd>/<kbd>Y</kbd> approve · <kbd>D</kbd>/<kbd>N</kbd> deny · <kbd>Space</kbd> play/pause</div>`;
   el.innerHTML = bar + pendingCard(p, i, total);
   return true;
 }
@@ -635,6 +654,11 @@ window.openUnlisted = async () => {
 };
 window.closeUnlisted = () => $('#unlModal').classList.remove('open');
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeUnlisted(); });
+
+// Buffering spinner: shown while the clip is still loading, hidden once playback can start.
+document.addEventListener('waiting', e => { const v = e.target; if (v && v.tagName === 'VIDEO') { const c = v.closest('.card'); if (c) c.classList.add('buffering'); } }, true);
+document.addEventListener('playing', e => { const v = e.target; if (v && v.tagName === 'VIDEO') { const c = v.closest('.card'); if (c) c.classList.remove('buffering'); } }, true);
+document.addEventListener('error', e => { const v = e.target; if (v && v.tagName === 'VIDEO') { const c = v.closest('.card'); if (c) c.classList.remove('buffering'); } }, true);
 </script>
 <div class="modal-back" id="unlModal" onclick="if(event.target===this)closeUnlisted()">
   <div class="modal">

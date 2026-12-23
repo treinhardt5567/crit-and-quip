@@ -8,6 +8,7 @@ through the shared folders in ./appdata. Started at logon by the
 from __future__ import annotations
 
 import argparse
+import hashlib
 import hmac
 import json
 import os
@@ -38,6 +39,7 @@ PROJECT = HERE.parent
 VIDEOS = PROJECT.parent / "videos"
 PORT_DEFAULT = 8765
 VIDEO_EXTS = {".mp4", ".mkv", ".mov", ".webm", ".avi", ".m4v"}
+PROXIES = APP / "proxies"
 
 
 # ---------------------------------------------------------------------------
@@ -730,6 +732,161 @@ def suggested_order(pend: list[dict], seed: int | None = None) -> list[dict]:
     return order
 
 
+def cached_compliance(p: dict) -> dict | None:
+    """compliance.evaluate() memoized per clip (keyed on clip + pending-file mtimes).
+
+    evaluate() touches the filesystem (source meta, narration sidecars); calling it
+    for every pending clip on every board poll dominated /api/state latency.
+    """
+    f = str(p.get("file") or "")
+    if not f:
+        return None
+    try:
+        mtime = Path(f).stat().st_mtime
+    except OSError:
+        return None
+    key = f
+    pf = p.get("pending_file")
+    if pf:
+        try:
+            key += f"|{Path(pf).stat().st_mtime_ns}"
+        except OSError:
+            pass
+    hit = _COMPLIANCE_CACHE.get(key)
+    if hit is not None and hit[0] == mtime:
+        return hit[1]
+    result = compliance.evaluate(p)
+    if len(_COMPLIANCE_CACHE) > 3000:
+        _COMPLIANCE_CACHE.clear()
+    _COMPLIANCE_CACHE[key] = (mtime, result)
+    return result
+
+
+_COMPLIANCE_CACHE: dict = {}
+
+
+def read_pending_cached() -> list[dict]:
+    """read_pending() memoized on the pending directory's file list + mtimes.
+
+    /api/state is polled every few seconds; re-reading hundreds of JSON files each
+    time was a major cause of slow board responses. The signature is stat-only (no
+    content reads), so any write to the queue invalidates it immediately.
+    """
+    try:
+        files = sorted(PENDING.glob("*.json"), key=lambda p: p.stat().st_mtime)
+        sig = tuple((p.name, p.stat().st_mtime_ns) for p in files)
+    except OSError:
+        sig = None
+    if sig is not None and sig == _PENDING_CACHE["sig"] and _PENDING_CACHE["data"] is not None:
+        return _PENDING_CACHE["data"]
+    data = read_pending()
+    _PENDING_CACHE["sig"] = sig
+    _PENDING_CACHE["data"] = data
+    return data
+
+
+_PENDING_CACHE: dict = {"sig": None, "data": None}
+
+
+def _proxy_tag(fp: Path, st: os.stat_result) -> str:
+    return hashlib.sha1(f"{fp}|{st.st_mtime_ns}|{st.st_size}".encode("utf-8")).hexdigest()[:16]
+
+
+_PROXY_LOCK = threading.Lock()
+
+
+def ensure_proxy(found: Path) -> Path | None:
+    """Low-bitrate 480p preview of a clip, cached on disk.
+
+    The board plays these instead of the full-quality files, so a short fully
+    buffers (~1-2 MB) in well under a second — including over Wi-Fi to a phone.
+    """
+    try:
+        st = found.stat()
+    except OSError:
+        return None
+    out = PROXIES / f"{_proxy_tag(found, st)}.mp4"
+    if out.exists() and out.stat().st_size > 1024:
+        return out
+    with _PROXY_LOCK:
+        if out.exists() and out.stat().st_size > 1024:
+            return out
+        PROXIES.mkdir(parents=True, exist_ok=True)
+        try:
+            import imageio_ffmpeg
+            ff = imageio_ffmpeg.get_ffmpeg_exe()
+        except Exception:
+            ff = "ffmpeg"
+        tmp = out.with_name(out.stem + f".{os.getpid()}.{threading.get_ident()}.tmp.mp4")
+        try:
+            p = subprocess.run([ff, "-y", "-hide_banner", "-loglevel", "error", "-i", str(found),
+                                "-vf", "scale=-2:480", "-c:v", "libx264", "-crf", "32", "-preset", "veryfast",
+                                "-c:a", "aac", "-b:a", "96k", "-movflags", "+faststart", str(tmp)],
+                               stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=600,
+                               creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+            if p.returncode == 0 and tmp.exists() and tmp.stat().st_size > 1024:
+                os.replace(tmp, out)
+                return out
+        except Exception:
+            pass
+        finally:
+            try:
+                tmp.unlink(missing_ok=True)
+            except OSError:
+                pass
+    return None
+
+
+def proxy_prerender_loop(limit_per_pass: int = 4, sleep_s: int = 90) -> None:
+    """Background pre-render: keep preview proxies ready for the top-rated pending clips."""
+    while True:
+        try:
+            pend = [p for p in read_pending_cached() if (p.get("status") or "pending") == "pending"]
+            pend.sort(key=lambda p: (p.get("suggest_rank") if p.get("suggest_rank") is not None else 9999,
+                                     -(p.get("rating") or 0)))
+            made = 0
+            for p in pend:
+                if made >= limit_per_pass:
+                    break
+                f = p.get("file")
+                if not f:
+                    continue
+                fp = Path(f)
+                if not fp.exists():
+                    continue
+                try:
+                    st = fp.stat()
+                except OSError:
+                    continue
+                if (PROXIES / f"{_proxy_tag(fp, st)}.mp4").exists():
+                    continue
+                if ensure_proxy(fp):
+                    made += 1
+        except Exception:
+            pass
+        time.sleep(sleep_s)
+
+
+def resolve_clip_file(parts: list[str]) -> Path | None:
+    """Resolve /clip|/proxy/<pending-file-stem>/<clip file name> to a real video path."""
+    if len(parts) != 2 or "/" in parts[0] or "\\" in parts[0] or ".." in parts[0] or ".." in parts[1]:
+        return None
+    pf = PENDING / parts[0]
+    if pf.is_dir():
+        f = pf / parts[1]
+        return f if f.exists() else None
+    for jf in PENDING.glob(parts[0] + ".json"):
+        try:
+            d = json.loads(jf.read_text(encoding="utf-8"))
+        except Exception:
+            continue
+        for c in d.get("clips", []):
+            if Path(c["file"]).name == parts[1]:
+                p = Path(c["file"])
+                return p if p.exists() else None
+    return None
+
+
 def clip_meta(p: dict) -> dict:
     """Pending clip -> what the UI needs."""
     q = urllib.parse
@@ -749,7 +906,7 @@ def clip_meta(p: dict) -> dict:
         "rating_parts": p.get("rating_parts") or {}, "rating_note": p.get("rating_note") or {},
         "deny_reason": p.get("deny_reason", ""),
         "narrated": bool(p.get("narrated")), "narration": p.get("narration") or "",
-        "compliance": compliance.evaluate(p),
+        "compliance": cached_compliance(p),
     }
 
 
@@ -1015,6 +1172,7 @@ def today_pick() -> dict | None:
 # HTTP
 # ---------------------------------------------------------------------------
 class Handler(BaseHTTPRequestHandler):
+    protocol_version = "HTTP/1.1"
     server_version = "CritQuipDaily/1.0"
     # Optional access token (CQ_TOKEN / --token) so the board can be reached from a
     # phone through a tunnel without exposing approve/deny to the whole internet.
@@ -1078,7 +1236,7 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(200, (WEB / "index.html").read_bytes(), "text/html; charset=utf-8")
         if path == "/api/state":
             ds = daemon_status()
-            pend = read_pending()
+            pend = read_pending_cached()
             ordered = suggested_order(pend)
             decided = [p for p in reversed(pend) if p.get("status", "pending") != "pending"]
             decided.sort(key=lambda p: str(p.get("denied_at") or p.get("approved_at") or ""), reverse=True)
@@ -1100,24 +1258,17 @@ class Handler(BaseHTTPRequestHandler):
                 tail = []
             return self._json({"lines": tail})
         if path.startswith("/clip/"):
-            # /clip/<pending-file-stem>/<clip file name>
-            parts = path[len("/clip/"):].split("/")[-2:]
-            if len(parts) == 2 and "/" not in parts[0] and "\\" not in parts[0] and ".." not in parts[0] and ".." not in parts[1]:
-                found = None
-                pf = PENDING / parts[0]
-                if pf.is_dir():
-                    found = pf / parts[1]
-                else:
-                    for f in PENDING.glob(parts[0] + ".json"):
-                        try:
-                            d = json.loads(f.read_text(encoding="utf-8"))
-                        except Exception:
-                            continue
-                        for c in d.get("clips", []):
-                            if Path(c["file"]).name == parts[1]:
-                                found = Path(c["file"])
-                if found and found.exists() and found.suffix.lower() in VIDEO_EXTS:
-                    return self._serve_file(found, "video/mp4")
+            found = resolve_clip_file(path[len("/clip/"):].split("/")[-2:])
+            if found and found.suffix.lower() in VIDEO_EXTS:
+                return self._serve_file(found, "video/mp4")
+            return self._send(404, b"not found", "text/plain")
+        if path.startswith("/proxy/"):
+            # Fast 480p preview of the clip (generated + cached on first request).
+            found = resolve_clip_file(path[len("/proxy/"):].split("/")[-2:])
+            if found and found.suffix.lower() in VIDEO_EXTS:
+                pr = ensure_proxy(found)
+                if pr:
+                    return self._serve_file(pr, "video/mp4")
             return self._send(404, b"not found", "text/plain")
         if path.startswith("/thumb/"):
             parts = path[len("/thumb/"):].split("/")[-2:]
@@ -1144,11 +1295,22 @@ class Handler(BaseHTTPRequestHandler):
         rng = self.headers.get("Range")
         code = 200
         if rng and rng.startswith("bytes="):
+            spec = rng[6:].split(",", 1)[0].strip()
             try:
-                a, b = rng[6:].split("-", 1)
-                start = int(a) if a else 0
-                end = int(b) if b else size - 1
-                end = min(end, size - 1)
+                if spec.startswith("-"):  # suffix range: the last N bytes
+                    start = max(0, size - int(spec[1:]))
+                    end = size - 1
+                else:
+                    a, _, b = spec.partition("-")
+                    start = int(a) if a else 0
+                    end = int(b) if b else size - 1
+                    end = min(end, size - 1)
+                if start < 0 or start >= size or start > end:
+                    self.send_response(416)
+                    self.send_header("Content-Range", f"*/{size}")
+                    self.send_header("Content-Length", "0")
+                    self.end_headers()
+                    return
                 code = 206
             except ValueError:
                 pass
@@ -1284,6 +1446,7 @@ def main(argv: list[str] | None = None) -> int:
     Handler.access_token = str(args.token or "")
     if not args.no_watchdog:
         threading.Thread(target=watchdog, daemon=True).start()
+    threading.Thread(target=proxy_prerender_loop, daemon=True).start()
     port = args.port
     server = None
     for i in range(20):
