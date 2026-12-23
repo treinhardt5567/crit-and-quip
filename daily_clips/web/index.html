@@ -209,7 +209,36 @@ async function api(path, body) {
 }
 
 window.removeJob = async (name) => { try { await api('/api/remove_job', {name}); toast('Removed from queue'); refresh(); } catch (e) { toast(String(e)); } };
-window.playThis = (img) => { const v = img.nextElementSibling; img.style.display = 'none'; v.style.display = 'block'; v.muted = false; v.volume = 1.0; v.play().catch(() => {}); };
+
+// Buffer the ENTIRE short before autoplay so playback never stutters.
+// Primary goal: the whole clip is downloaded/buffered. If the network is slow we
+// fall back to the browser's "can play through" signal after a brief grace period
+// (so we never hang), with a hard stop so a dead buffer can't block forever.
+function primeAndPlay(v) {
+  v.muted = false; v.volume = 1.0;
+  const t0 = Date.now();
+  const fullBuffer = () => {
+    try { const d = v.duration; return d > 0 && v.buffered.length > 0 && (v.buffered.end(v.buffered.length - 1) >= d - 0.15); }
+    catch (e) { return false; }
+  };
+  const ready = () => fullBuffer() || (v.readyState >= 4 && Date.now() - t0 >= 2000);
+  let fired = false, iv = 0;
+  const fire = () => {
+    if (fired) return; fired = true;
+    if (iv) clearInterval(iv);
+    v.removeEventListener('canplaythrough', prog);
+    v.removeEventListener('progress', prog);
+    v.play().catch(() => {});
+  };
+  const prog = () => { if (ready()) fire(); };
+  if (fullBuffer()) { v.play().catch(() => {}); return; }
+  v.addEventListener('canplaythrough', prog);
+  v.addEventListener('progress', prog);
+  iv = setInterval(prog, 250);
+  setTimeout(() => { if (!fired) fire(); }, 6000); // hard stop
+}
+
+window.playThis = (img) => { const v = img.nextElementSibling; img.style.display = 'none'; v.style.display = 'block'; primeAndPlay(v); };
 window.copyThis = async (btn) => { try { await navigator.clipboard.writeText(btn.dataset.ct || ''); toast('Copied to clipboard'); } catch (e) { toast('Copy failed'); } };
 window.decide = (id, decision, btn) => {
   if (decision === 'denied') { askWhy(id, btn); return; }
@@ -289,11 +318,11 @@ function autoplayFocus() {
   if (!focusId || !list.some(p => p.id === focusId)) focusId = list[0].id;
   const card = document.querySelector(`.card[data-id="${CSS.escape(focusId)}"]`);
   if (!card) return;
-  // Let the layout settle, then start the clip.
+  // Let the layout settle, then buffer + start the clip.
   focusTimer = setTimeout(() => {
     const v = card.querySelector('video');
     const img = card.querySelector('.thumb');
-    if (v && img) { img.style.display = 'none'; v.style.display = 'block'; try { v.muted = false; v.volume = 1.0; v.play().catch(() => {}); } catch (e) {} }
+    if (v && img) { img.style.display = 'none'; v.style.display = 'block'; try { primeAndPlay(v); } catch (e) {} }
   }, 120);
 }
 
