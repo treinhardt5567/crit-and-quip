@@ -209,7 +209,7 @@ async function api(path, body) {
 }
 
 window.removeJob = async (name) => { try { await api('/api/remove_job', {name}); toast('Removed from queue'); refresh(); } catch (e) { toast(String(e)); } };
-window.playThis = (img) => { const v = img.nextElementSibling; img.style.display = 'none'; v.style.display = 'block'; v.play(); };
+window.playThis = (img) => { const v = img.nextElementSibling; img.style.display = 'none'; v.style.display = 'block'; v.muted = false; v.volume = 1.0; v.play().catch(() => {}); };
 window.copyThis = async (btn) => { try { await navigator.clipboard.writeText(btn.dataset.ct || ''); toast('Copied to clipboard'); } catch (e) { toast('Copy failed'); } };
 window.decide = (id, decision, btn) => {
   if (decision === 'denied') { askWhy(id, btn); return; }
@@ -293,7 +293,7 @@ function autoplayFocus() {
   focusTimer = setTimeout(() => {
     const v = card.querySelector('video');
     const img = card.querySelector('.thumb');
-    if (v && img) { img.style.display = 'none'; v.style.display = 'block'; try { v.muted = false; v.play().catch(() => {}); } catch (e) {} }
+    if (v && img) { img.style.display = 'none'; v.style.display = 'block'; try { v.muted = false; v.volume = 1.0; v.play().catch(() => {}); } catch (e) {} }
   }, 120);
 }
 
