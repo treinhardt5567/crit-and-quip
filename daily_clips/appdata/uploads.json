@@ -6,7 +6,8 @@
     "privacy": "public",
     "title": "Wait for It... >> Elver Cooked?!",
     "at": "2026-12-21 01:30:21",
-    "via": "browser"
+    "via": "browser",
+    "attempts": 2
   },
   "djyOafBkIRI_20261220-192102__02_djyoafbkiri": {
     "key": "djyOafBkIRI_20261220-192102__02_djyoafbkiri",
@@ -287,11 +288,11 @@
     "key": "daily-20261220-231854_20261220-232101__03_abkkpxz-po",
     "file": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261220-231854_20261220-231854\\_fetch\\_ABkKPXz-Po_20261220-231946\\clips\\03_abkkpxz-po.mp4",
     "title": "There's No Way You Found a Jersey with your Name — GTA 6 STAR MANHUNT #Shorts",
-    "privacy": "unlisted",
+    "privacy": "public",
     "requested_privacy": "public",
-    "review_downgraded": true,
-    "at": "2026-12-22 17:23:50",
-    "via": "browser",
+    "review_downgraded": false,
+    "at": "2026-12-23 15:18:43",
+    "via": "api",
     "compliance": {
       "status": "review",
       "basis": "standard",
@@ -304,7 +305,7 @@
       "source_title": "GTA 6 STAR MANHUNT",
       "source_url": "https://www.youtube.com/watch?v=_ABkKPXz-Po",
       "reasons": [
-        "All rights reserved source — short excerpt with captions, credit/link and editing: fair-use posture only (not licensed, monetization/Content ID risk). Auto-uploads as Unlisted for review before Public."
+        "All rights reserved source — short excerpt with captions, credit/link and editing: fair-use posture. Ships PUBLIC with attribution (Content ID/monetization risk noted)."
       ],
       "attribution": "Footage: \"GTA 6 STAR MANHUNT\" by Schenk — https://www.youtube.com/watch?v=_ABkKPXz-Po\nEdited into a Short with word-by-word captions, brand bug, outro card and scene selection by Crit & Quip — a transformative commentary use, not the original video.",
       "transformative": {
@@ -314,14 +315,12 @@
         "short_form": true,
         "commentary_limit_s": 40.0
       },
-      "checked_at": "2026-12-22 17:23:50"
+      "checked_at": "2026-12-23 15:18:43"
     },
     "needs_review": true,
     "ok": false,
-    "video_id": "",
-    "url": "",
-    "draft_state": true,
-    "error": "was recorded as uploaded, but the video landed as a Private Draft in Studio and was deleted — re-upload pending"
+    "error": "daily YouTube API upload quota reached — try again tomorrow (<HttpError 400 when requesting None returned \"The user has exceeded the number of videos they may upload.\". Details: \"[{)",
+    "attempts": 0
   },
   "daily-20261220-212223_20261220-224915__04_tgbt3ym-of8": {
     "key": "daily-20261220-212223_20261220-224915__04_tgbt3ym-of8",
@@ -765,11 +764,11 @@
     "key": "daily-20261220-212223_20261220-224915__02_tgbt3ym-of8",
     "file": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261220-212223_20261220-224559\\_fetch\\tGBt3ym_oF8_20261220-224801\\clips\\02_tgbt3ym-of8.mp4",
     "title": "Jerry, Did You Just Throw a Grenade Into the Room — Death to Spies #Shorts",
-    "privacy": "unlisted",
+    "privacy": "public",
     "requested_privacy": "public",
-    "review_downgraded": true,
-    "at": "2026-12-22 17:29:32",
-    "via": "browser",
+    "review_downgraded": false,
+    "at": "2026-12-23 15:15:15",
+    "via": "api",
     "compliance": {
       "status": "review",
       "basis": "standard",
@@ -782,7 +781,7 @@
       "source_title": "Death to Spies",
       "source_url": "https://www.youtube.com/watch?v=tGBt3ym_oF8",
       "reasons": [
-        "All rights reserved source — short excerpt with captions, credit/link and editing: fair-use posture only (not licensed, monetization/Content ID risk). Auto-uploads as Unlisted for review before Public."
+        "All rights reserved source — short excerpt with captions, credit/link and editing: fair-use posture. Ships PUBLIC with attribution (Content ID/monetization risk noted)."
       ],
       "attribution": "Footage: \"Death to Spies\" by Jerma985 — https://www.youtube.com/watch?v=tGBt3ym_oF8\nEdited into a Short with word-by-word captions, brand bug, outro card and scene selection by Crit & Quip — a transformative commentary use, not the original video.",
       "transformative": {
@@ -792,24 +791,22 @@
         "short_form": true,
         "commentary_limit_s": 40.0
       },
-      "checked_at": "2026-12-22 17:29:32"
+      "checked_at": "2026-12-23 15:15:15"
     },
     "needs_review": true,
-    "ok": false,
-    "video_id": "",
-    "url": "",
-    "draft_state": true,
-    "error": "was recorded as uploaded, but the video landed as a Private Draft in Studio and was deleted — re-upload pending"
+    "ok": true,
+    "video_id": "9uhbRM9s2e4",
+    "url": "https://www.youtube.com/shorts/9uhbRM9s2e4"
   },
   "daily-20261220-212323_20261220-225208__02_o3on8nssln0": {
     "key": "daily-20261220-212323_20261220-225208__02_o3on8nssln0",
     "file": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261220-212323_20261220-224919\\_fetch\\O3on8nSSLn0_20261220-225116\\clips\\02_o3on8nssln0.mp4",
     "title": "Vendetta - They Re-Released Raven's Cry #Shorts",
-    "privacy": "unlisted",
+    "privacy": "public",
     "requested_privacy": "public",
-    "review_downgraded": true,
-    "at": "2026-12-22 18:13:06",
-    "via": "browser",
+    "review_downgraded": false,
+    "at": "2026-12-23 15:15:31",
+    "via": "api",
     "compliance": {
       "status": "review",
       "basis": "standard",
@@ -822,7 +819,7 @@
       "source_title": "Vendetta - They Re-Released Raven's Cry",
       "source_url": "https://www.youtube.com/watch?v=O3on8nSSLn0",
       "reasons": [
-        "All rights reserved source — short excerpt with captions, credit/link and editing: fair-use posture only (not licensed, monetization/Content ID risk). Auto-uploads as Unlisted for review before Public."
+        "All rights reserved source — short excerpt with captions, credit/link and editing: fair-use posture. Ships PUBLIC with attribution (Content ID/monetization risk noted)."
       ],
       "attribution": "Footage: \"Vendetta - They Re-Released Raven's Cry\" by Jerma985 — https://www.youtube.com/watch?v=O3on8nSSLn0\nEdited into a Short with word-by-word captions, brand bug, outro card and scene selection by Crit & Quip — a transformative commentary use, not the original video.",
       "transformative": {
@@ -832,24 +829,22 @@
         "short_form": true,
         "commentary_limit_s": 40.0
       },
-      "checked_at": "2026-12-22 18:13:06"
+      "checked_at": "2026-12-23 15:15:31"
     },
     "needs_review": true,
-    "ok": false,
-    "video_id": "",
-    "url": "",
-    "draft_state": true,
-    "error": "was recorded as uploaded, but the video landed as a Private Draft in Studio and was deleted — re-upload pending"
+    "ok": true,
+    "video_id": "OLtMSXyIgus",
+    "url": "https://www.youtube.com/shorts/OLtMSXyIgus"
   },
   "daily-20261220-210555_20261220-222210__01_s119ignw4ay": {
     "key": "daily-20261220-210555_20261220-222210__01_s119ignw4ay",
     "file": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261220-210555_20261220-221722\\_fetch\\S119IgNw4AY_20261220-221911\\clips\\01_s119ignw4ay.mp4",
     "title": "This Inherently Threatens Their Monopoly on the Arts — A fan just embarrassed Blizzard #Shorts",
-    "privacy": "unlisted",
+    "privacy": "public",
     "requested_privacy": "public",
-    "review_downgraded": true,
-    "at": "2026-12-22 18:15:44",
-    "via": "browser",
+    "review_downgraded": false,
+    "at": "2026-12-23 15:15:50",
+    "via": "api",
     "compliance": {
       "status": "review",
       "basis": "standard",
@@ -862,7 +857,7 @@
       "source_title": "A fan just embarrassed Blizzard..",
       "source_url": "https://www.youtube.com/watch?v=S119IgNw4AY",
       "reasons": [
-        "All rights reserved source — short excerpt with captions, credit/link and editing: fair-use posture only (not licensed, monetization/Content ID risk). Auto-uploads as Unlisted for review before Public."
+        "All rights reserved source — short excerpt with captions, credit/link and editing: fair-use posture. Ships PUBLIC with attribution (Content ID/monetization risk noted)."
       ],
       "attribution": "Footage: \"A fan just embarrassed Blizzard..\" by Asmongold TV — https://www.youtube.com/watch?v=S119IgNw4AY\nEdited into a Short with word-by-word captions, brand bug, outro card and scene selection by Crit & Quip — a transformative commentary use, not the original video.",
       "transformative": {
@@ -872,14 +867,12 @@
         "short_form": true,
         "commentary_limit_s": 40.0
       },
-      "checked_at": "2026-12-22 18:15:44"
+      "checked_at": "2026-12-23 15:15:50"
     },
     "needs_review": true,
-    "ok": false,
-    "video_id": "",
-    "url": "",
-    "draft_state": true,
-    "error": "was recorded as uploaded, but the video landed as a Private Draft in Studio and was deleted — re-upload pending"
+    "ok": true,
+    "video_id": "LBmErH7zvXg",
+    "url": "https://www.youtube.com/shorts/LBmErH7zvXg"
   },
   "daily-20261220-210152_20261220-221048__04_3-hz2pv-61i": {
     "key": "daily-20261220-210152_20261220-221048__04_3-hz2pv-61i",
@@ -1241,7 +1234,7 @@
     "file": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\recut-mxs30-4e8ia-20261221-011841_20261221-011948\\_fetch\\Mxs30_4E8iA_20261221-011952\\clips\\01_mxs30-4e8ia.mp4",
     "title": "xQc's Vibe Coded Games Are ACTUALLY FUN #Shorts",
     "privacy": "public",
-    "at": "2026-12-23 00:01:07",
+    "at": "2026-12-23 15:14:28",
     "via": "api",
     "ok": false,
     "compliance": {
@@ -1267,7 +1260,7 @@
         "short_form": false,
         "commentary_limit_s": 40.0
       },
-      "checked_at": "2026-12-23 00:01:07"
+      "checked_at": "2026-12-23 15:14:28"
     },
     "needs_review": true,
     "error": "clearance blocked: clip is 51s (over 40s fair-use guideline); clip is 51s — keep excerpts short (<=30s) for commentary use"
@@ -1315,11 +1308,11 @@
     "key": "recut-3FPY5JUUIkc-20261221-012947_20261221-013621__01_recut-3fpy5juuikc-20261221-01294",
     "file": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\recut-3FPY5JUUIkc-20261221-012947_20261221-013528\\_fetch\\recut-3FPY5JUUIkc-20261221-012947_20261221-013530\\clips\\01_recut-3fpy5juuikc-20261221-01294.mp4",
     "title": "Jerma - The UNBELIEVABLE Police Chase #Shorts",
-    "privacy": "unlisted",
+    "privacy": "public",
     "requested_privacy": "public",
-    "review_downgraded": true,
-    "at": "2026-12-22 21:17:00",
-    "via": "browser",
+    "review_downgraded": false,
+    "at": "2026-12-23 15:12:42",
+    "via": "api",
     "compliance": {
       "status": "review",
       "basis": "standard",
@@ -1332,7 +1325,7 @@
       "source_title": "Jerma - The UNBELIEVABLE Police Chase",
       "source_url": "https://www.youtube.com/watch?v=3FPY5JUUIkc",
       "reasons": [
-        "All rights reserved source — short excerpt with captions, credit/link and editing: fair-use posture only (not licensed, monetization/Content ID risk). Auto-uploads as Unlisted for review before Public."
+        "All rights reserved source — short excerpt with captions, credit/link and editing: fair-use posture. Ships PUBLIC with attribution (Content ID/monetization risk noted)."
       ],
       "attribution": "Footage: \"Jerma - The UNBELIEVABLE Police Chase\" by Jermoments — https://www.youtube.com/watch?v=3FPY5JUUIkc\nEdited into a Short with word-by-word captions, brand bug, outro card and scene selection by Crit & Quip — a transformative commentary use, not the original video.",
       "transformative": {
@@ -1342,30 +1335,18 @@
         "short_form": true,
         "commentary_limit_s": 40.0
       },
-      "checked_at": "2026-12-22 21:17:00"
+      "checked_at": "2026-12-23 15:12:42"
     },
     "needs_review": true,
-    "ok": false,
-    "video_id": "",
-    "url": "",
-    "error": "saved as Private (Draft) although Unlisted was selected — and the Edit-draft repair failed",
-    "draft_state": true,
-    "draft_video_id": "0vieAqSRZ7I",
-    "repair_log": [
-      "draft page seen",
-      "save: \"saved\"",
-      "attempt 1 verify: {\"d\":true,\"r\":true,\"p\":false,\"v\":\"Private,Unlisted,Public\",\"h\":\"Video details Skip navigation Ask Studio Creat",
-      "save: \"saved\"",
-      "attempt 2 verify: {\"d\":true,\"r\":true,\"p\":false,\"v\":\"Private,Unlisted,Public\",\"h\":\"Video details Skip navigation Ask Studio Creat",
-      "save: \"saved\"",
-      "attempt 3 verify: {\"d\":true,\"r\":true,\"p\":false,\"v\":\"Private,Unlisted,Public\",\"h\":\"Video details Skip navigation Ask Studio Creat"
-    ]
+    "ok": true,
+    "video_id": "HvY67-fAitA",
+    "url": "https://www.youtube.com/shorts/HvY67-fAitA"
   },
   "recut-Mxs30-4E8iA-20261221-012343_20261221-012439__01_recut-mxs30-4e8ia-20261221-01234": {
     "key": "recut-Mxs30-4E8iA-20261221-012343_20261221-012439__01_recut-mxs30-4e8ia-20261221-01234",
     "file": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\recut-Mxs30-4E8iA-20261221-012343_20261221-012408\\_fetch\\recut-Mxs30_4E8iA-20261221-012343_20261221-012408\\clips\\01_recut-mxs30-4e8ia-20261221-01234.mp4",
     "title": "I'm Waiting for Two Games at the Same Time — xQc's Vibe Coded Games Are ACTUALLY FUN #Shorts",
-    "privacy": "unlisted",
+    "privacy": "public",
     "requested_privacy": "public",
     "review_downgraded": true,
     "at": "2026-12-22 20:39:35",
@@ -1397,13 +1378,14 @@
     "needs_review": true,
     "ok": true,
     "video_id": "DuH0B2ioDjE",
-    "url": "https://www.youtube.com/shorts/DuH0B2ioDjE"
+    "url": "https://www.youtube.com/shorts/DuH0B2ioDjE",
+    "made_public_at": "2026-12-23 15:05:10"
   },
   "recut-hUYP14z7zOQ-20261221-013243_20261221-014238__01_recut-huyp14z7zoq-20261221-01324": {
     "key": "recut-hUYP14z7zOQ-20261221-013243_20261221-014238__01_recut-huyp14z7zoq-20261221-01324",
     "file": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\recut-hUYP14z7zOQ-20261221-013243_20261221-014204\\_fetch\\recut-hUYP14z7zOQ-20261221-013243_20261221-014205\\clips\\01_recut-huyp14z7zoq-20261221-01324.mp4",
     "title": "This Season Has the Most Insane Challenges We've Ever Done… OhHH #Shorts",
-    "privacy": "unlisted",
+    "privacy": "public",
     "requested_privacy": "public",
     "review_downgraded": true,
     "at": "2026-12-22 20:35:12",
@@ -1435,7 +1417,8 @@
     "needs_review": true,
     "ok": true,
     "video_id": "et0LzaSpliA",
-    "url": "https://www.youtube.com/shorts/et0LzaSpliA"
+    "url": "https://www.youtube.com/shorts/et0LzaSpliA",
+    "made_public_at": "2026-12-23 14:50:10"
   },
   "daily-20261220-231854_20261220-232101__02_abkkpxz-po": {
     "key": "daily-20261220-231854_20261220-232101__02_abkkpxz-po",
@@ -1555,11 +1538,11 @@
     "key": "recut-w0SZBaE-J24-20261221-012638_20261221-013107__01_recut-w0szbae-j24-20261221-01263",
     "file": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\recut-w0SZBaE-J24-20261221-012638_20261221-013012\\_fetch\\recut-w0SZBaE-J24-20261221-012638_20261221-013012\\clips\\01_recut-w0szbae-j24-20261221-01263.mp4",
     "title": "His Farm is Breaking Containment Stop What — I Watched xQc's Most Unhinged Vibecoding #Shorts",
-    "privacy": "unlisted",
+    "privacy": "public",
     "requested_privacy": "public",
-    "review_downgraded": true,
-    "at": "2026-12-22 21:19:32",
-    "via": "browser",
+    "review_downgraded": false,
+    "at": "2026-12-23 15:12:59",
+    "via": "api",
     "compliance": {
       "status": "review",
       "basis": "standard",
@@ -1572,7 +1555,7 @@
       "source_title": "I Watched xQc's Most Unhinged Vibecoding Moments... And They're Hilarious",
       "source_url": "https://www.youtube.com/watch?v=w0SZBaE-J24",
       "reasons": [
-        "All rights reserved source — short excerpt with captions, credit/link and editing: fair-use posture only (not licensed, monetization/Content ID risk). Auto-uploads as Unlisted for review before Public."
+        "All rights reserved source — short excerpt with captions, credit/link and editing: fair-use posture. Ships PUBLIC with attribution (Content ID/monetization risk noted)."
       ],
       "attribution": "Footage: \"I Watched xQc's Most Unhinged Vibecoding Moments... And They're Hilarious\" by Dantes — https://www.youtube.com/watch?v=w0SZBaE-J24\nEdited into a Short with word-by-word captions, brand bug, outro card and scene selection by Crit & Quip — a transformative commentary use, not the original video.",
       "transformative": {
@@ -1582,24 +1565,12 @@
         "short_form": true,
         "commentary_limit_s": 40.0
       },
-      "checked_at": "2026-12-22 21:19:32"
+      "checked_at": "2026-12-23 15:12:59"
     },
     "needs_review": true,
-    "ok": false,
-    "video_id": "",
-    "url": "",
-    "error": "saved as Private (Draft) although Unlisted was selected — and the Edit-draft repair failed",
-    "draft_state": true,
-    "draft_video_id": "BQMKQ5taISg",
-    "repair_log": [
-      "draft page seen",
-      "save: \"saved\"",
-      "attempt 1 verify: {\"d\":true,\"r\":true,\"p\":false,\"v\":\"Private,Unlisted,Public\",\"h\":\"Video details Skip navigation Ask Studio Creat",
-      "save: \"saved\"",
-      "attempt 2 verify: {\"d\":true,\"r\":true,\"p\":false,\"v\":\"Private,Unlisted,Public\",\"h\":\"Video details Skip navigation Ask Studio Creat",
-      "save: \"saved\"",
-      "attempt 3 verify: {\"d\":true,\"r\":true,\"p\":false,\"v\":\"Private,Unlisted,Public\",\"h\":\"Video details Skip navigation Ask Studio Creat"
-    ]
+    "ok": true,
+    "video_id": "0F5hBl4YGzA",
+    "url": "https://www.youtube.com/shorts/0F5hBl4YGzA"
   },
   "recut-S119IgNw4AY-20261221-013728_20261221-020331__01_recut-s119ignw4ay-20261221-01372": {
     "key": "recut-S119IgNw4AY-20261221-013728_20261221-020331__01_recut-s119ignw4ay-20261221-01372",
@@ -1681,11 +1652,11 @@
     "key": "daily-20261221-110422_20261221-110907__01_rbf-rbib-hm",
     "file": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261221-110422_20261221-110422\\_fetch\\rbf-rBIb-HM_20261221-110648\\clips\\01_rbf-rbib-hm.mp4",
     "title": "Asmongold Plays a Game Designed to Make you #Shorts",
-    "privacy": "unlisted",
+    "privacy": "public",
     "requested_privacy": "public",
-    "review_downgraded": true,
-    "at": "2026-12-22 21:35:38",
-    "via": "browser",
+    "review_downgraded": false,
+    "at": "2026-12-23 15:14:00",
+    "via": "api",
     "compliance": {
       "status": "review",
       "basis": "standard",
@@ -1698,7 +1669,7 @@
       "source_title": "Asmongold Plays a Game Designed to Make you RAGE QUIT (ALTF4͏͏)",
       "source_url": "https://www.youtube.com/watch?v=rbf-rBIb-HM",
       "reasons": [
-        "All rights reserved source — short excerpt with captions, credit/link and editing: fair-use posture only (not licensed, monetization/Content ID risk). Auto-uploads as Unlisted for review before Public."
+        "All rights reserved source — short excerpt with captions, credit/link and editing: fair-use posture. Ships PUBLIC with attribution (Content ID/monetization risk noted)."
       ],
       "attribution": "Footage: \"Asmongold Plays a Game Designed to Make you RAGE QUIT (ALTF4͏͏)\" by Asmongold TV — https://www.youtube.com/watch?v=rbf-rBIb-HM\nEdited into a Short with word-by-word captions, brand bug, outro card and scene selection by Crit & Quip — a transformative commentary use, not the original video.",
       "transformative": {
@@ -1708,34 +1679,22 @@
         "short_form": true,
         "commentary_limit_s": 40.0
       },
-      "checked_at": "2026-12-22 21:35:38"
+      "checked_at": "2026-12-23 15:14:00"
     },
     "needs_review": true,
-    "ok": false,
-    "video_id": "",
-    "url": "",
-    "error": "saved as Private (Draft) although Unlisted was selected — and the Edit-draft repair failed",
-    "draft_state": true,
-    "draft_video_id": "FXKni6FE8xA",
-    "repair_log": [
-      "draft page seen",
-      "save: \"saved\"",
-      "attempt 1 verify: {\"d\":true,\"r\":true,\"p\":false,\"v\":\"Private,Unlisted,Public\",\"h\":\"Video details Skip navigation Ask Studio Creat",
-      "save: \"saved\"",
-      "attempt 2 verify: {\"d\":true,\"r\":true,\"p\":false,\"v\":\"Private,Unlisted,Public\",\"h\":\"Video details Skip navigation Ask Studio Creat",
-      "save: \"saved\"",
-      "attempt 3 verify: {\"d\":true,\"r\":true,\"p\":false,\"v\":\"Private,Unlisted,Public\",\"h\":\"Video details Skip navigation Ask Studio Creat"
-    ]
+    "ok": true,
+    "video_id": "GDIsGFHs3j4",
+    "url": "https://www.youtube.com/shorts/GDIsGFHs3j4"
   },
   "recut-yQIAOcBRVAk-20261221-014503_20261221-021231__01_recut-yqiaocbrvak-20261221-01450": {
     "key": "recut-yQIAOcBRVAk-20261221-014503_20261221-021231__01_recut-yqiaocbrvak-20261221-01450",
     "file": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\recut-yQIAOcBRVAk-20261221-014503_20261221-021215\\_fetch\\recut-yQIAOcBRVAk-20261221-014503_20261221-021215\\clips\\01_recut-yqiaocbrvak-20261221-01450.mp4",
     "title": "Granny's Post-Apocalyptic Gray Game #Shorts",
-    "privacy": "unlisted",
+    "privacy": "public",
     "requested_privacy": "public",
-    "review_downgraded": true,
-    "at": "2026-12-22 21:22:55",
-    "via": "browser",
+    "review_downgraded": false,
+    "at": "2026-12-23 15:13:15",
+    "via": "api",
     "compliance": {
       "status": "review",
       "basis": "standard",
@@ -1748,7 +1707,7 @@
       "source_title": "Granny's Post-Apocalyptic Gray Game",
       "source_url": "https://www.youtube.com/watch?v=yQIAOcBRVAk",
       "reasons": [
-        "All rights reserved source — short excerpt with captions, credit/link and editing: fair-use posture only (not licensed, monetization/Content ID risk). Auto-uploads as Unlisted for review before Public."
+        "All rights reserved source — short excerpt with captions, credit/link and editing: fair-use posture. Ships PUBLIC with attribution (Content ID/monetization risk noted)."
       ],
       "attribution": "Footage: \"Granny's Post-Apocalyptic Gray Game\" by Jerma985 — https://www.youtube.com/watch?v=yQIAOcBRVAk\nEdited into a Short with word-by-word captions, brand bug, outro card and scene selection by Crit & Quip — a transformative commentary use, not the original video.",
       "transformative": {
@@ -1758,34 +1717,22 @@
         "short_form": true,
         "commentary_limit_s": 40.0
       },
-      "checked_at": "2026-12-22 21:22:55"
+      "checked_at": "2026-12-23 15:13:15"
     },
     "needs_review": true,
-    "ok": false,
-    "video_id": "",
-    "url": "",
-    "error": "saved as Private (Draft) although Unlisted was selected — and the Edit-draft repair failed",
-    "draft_state": true,
-    "draft_video_id": "ohqjLZJRCMw",
-    "repair_log": [
-      "draft page seen",
-      "save: \"saved\"",
-      "attempt 1 verify: {\"d\":true,\"r\":true,\"p\":false,\"v\":\"Private,Unlisted,Public\",\"h\":\"Video details Skip navigation Ask Studio Creat",
-      "save: \"saved\"",
-      "attempt 2 verify: {\"d\":true,\"r\":true,\"p\":false,\"v\":\"Private,Unlisted,Public\",\"h\":\"Video details Skip navigation Ask Studio Creat",
-      "save: \"saved\"",
-      "attempt 3 verify: {\"d\":true,\"r\":true,\"p\":false,\"v\":\"Private,Unlisted,Public\",\"h\":\"Video details Skip navigation Ask Studio Creat"
-    ]
+    "ok": true,
+    "video_id": "IWDYpJrRkb8",
+    "url": "https://www.youtube.com/shorts/IWDYpJrRkb8"
   },
   "daily-20261221-110422_20261221-110907__02_rbf-rbib-hm": {
     "key": "daily-20261221-110422_20261221-110907__02_rbf-rbib-hm",
     "file": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261221-110422_20261221-110422\\_fetch\\rbf-rBIb-HM_20261221-110648\\clips\\02_rbf-rbib-hm.mp4",
     "title": "Asmongold Plays a Game Designed to Make you #Shorts",
-    "privacy": "unlisted",
+    "privacy": "public",
     "requested_privacy": "public",
-    "review_downgraded": true,
-    "at": "2026-12-22 21:28:01",
-    "via": "browser",
+    "review_downgraded": false,
+    "at": "2026-12-23 15:13:31",
+    "via": "api",
     "compliance": {
       "status": "review",
       "basis": "standard",
@@ -1799,7 +1746,7 @@
       "source_url": "https://www.youtube.com/watch?v=rbf-rBIb-HM",
       "reasons": [
         "clip is 33s — keep excerpts short (<=30s) for commentary use",
-        "All rights reserved source — short excerpt with captions, credit/link and editing: fair-use posture only (not licensed, monetization/Content ID risk). Auto-uploads as Unlisted for review before Public."
+        "All rights reserved source — short excerpt with captions, credit/link and editing: fair-use posture. Ships PUBLIC with attribution (Content ID/monetization risk noted)."
       ],
       "attribution": "Footage: \"Asmongold Plays a Game Designed to Make you RAGE QUIT (ALTF4͏͏)\" by Asmongold TV — https://www.youtube.com/watch?v=rbf-rBIb-HM\nEdited into a Short with word-by-word captions, brand bug, outro card and scene selection by Crit & Quip — a transformative commentary use, not the original video.",
       "transformative": {
@@ -1809,23 +1756,11 @@
         "short_form": true,
         "commentary_limit_s": 40.0
       },
-      "checked_at": "2026-12-22 21:28:01"
+      "checked_at": "2026-12-23 15:13:31"
     },
     "needs_review": true,
-    "ok": false,
-    "video_id": "",
-    "url": "",
-    "error": "saved as Private (Draft) although Unlisted was selected — and the Edit-draft repair failed",
-    "draft_state": true,
-    "draft_video_id": "_pGkqRwf_38",
-    "repair_log": [
-      "draft page seen",
-      "save: \"saved\"",
-      "attempt 1 verify: {\"d\":true,\"r\":true,\"p\":false,\"v\":\"Private,Unlisted,Public\",\"h\":\"Video details Skip navigation Ask Studio Creat",
-      "save: \"saved\"",
-      "attempt 2 verify: {\"d\":true,\"r\":true,\"p\":false,\"v\":\"Private,Unlisted,Public\",\"h\":\"Video details Skip navigation Ask Studio Creat",
-      "save: \"saved\"",
-      "attempt 3 verify: {\"d\":true,\"r\":true,\"p\":false,\"v\":\"Private,Unlisted,Public\",\"h\":\"Video details Skip navigation Ask Studio Creat"
-    ]
+    "ok": true,
+    "video_id": "nd9Zuu7vLn8",
+    "url": "https://www.youtube.com/shorts/nd9Zuu7vLn8"
   }
 }

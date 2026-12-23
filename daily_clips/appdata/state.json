@@ -1,10 +1,15 @@
 {
  "mix_seed": 2058772,
  "mix_day": "2026-12-23",
- "heartbeat": 1798055210.695772,
+ "heartbeat": 1798057172.0142198,
  "daemon_pid": 14216,
  "started": 1798002047.4364083,
- "current": null,
+ "current": {
+  "name": "daily-20261223-151755",
+  "job_id": "daily-20261223-151755",
+  "status": "fetching",
+  "started": 1798057075.1568651
+ },
  "history": [
   {
    "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\recut-X92bQhzgnIg-20261222-200104_20261222-200333",
@@ -147,6 +152,74 @@
    "last_title": "Activists ruined this painting beyond repair..",
    "source": "xcs1bpmk6OQ.mp4",
    "errors": []
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261223-144653_20261223-144653",
+   "name": "daily-20261223-144653",
+   "queued": 1798055224.9239202,
+   "status": "done",
+   "updated": 1798055329.2652128,
+   "sources": [
+    "VdfXJaphJ60.mp4"
+   ],
+   "last_title": "xQc reacts to Asmongold saying OTK viewers are attacking the victim",
+   "source": "VdfXJaphJ60.mp4",
+   "errors": [
+    "retrying later: 2 link(s) could not be fetched"
+   ]
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\recut-zOCpO0-048-20261223-145337_20261223-145347",
+   "name": "recut-zOCpO0-048-20261223-145337",
+   "queued": 1798055627.3672814,
+   "status": "done",
+   "updated": 1798055665.8651905,
+   "source": "recut--zOCpO0_048-20261223-145337.mp4",
+   "errors": []
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261223-150215_20261223-150215",
+   "name": "daily-20261223-150215",
+   "queued": 1798056135.2773225,
+   "status": "done",
+   "updated": 1798056232.681419,
+   "sources": [
+    "CAjeLdpfyZ0.mp4"
+   ],
+   "last_title": "Jerma - The Dino Debate",
+   "source": "CAjeLdpfyZ0.mp4",
+   "errors": [
+    "retrying later: 2 link(s) could not be fetched"
+   ]
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\recut-AEClKgYubN0-20261223-150526_20261223-150539",
+   "name": "recut-AEClKgYubN0-20261223-150526",
+   "queued": 1798056339.9036398,
+   "status": "done",
+   "updated": 1798056351.1055534,
+   "source": "recut-AEClKgYubN0-20261223-150526.mp4",
+   "errors": []
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\recut-3fd12E-qh0A-20261223-150836_20261223-150852",
+   "name": "recut-3fd12E-qh0A-20261223-150836",
+   "queued": 1798056532.175935,
+   "status": "done",
+   "updated": 1798056557.3952165,
+   "source": "recut-3fd12E-qh0A-20261223-150836.mp4",
+   "errors": []
+  },
+  {
+   "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261223-151755_20261223-151755",
+   "name": "daily-20261223-151755",
+   "queued": 1798057075.1581557,
+   "status": "fetching",
+   "updated": 1798057139.3747272,
+   "sources": [
+    "wYP22zhUGp0.mp4"
+   ],
+   "last_title": "This Was The Wildest Video I've Seen.."
   }
  ],
  "paused": false
