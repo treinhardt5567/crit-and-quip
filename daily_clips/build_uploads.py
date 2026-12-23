@@ -105,8 +105,9 @@ def scan(include_future: bool = False, today: str | None = None) -> dict:
         if comp["status"] == "blocked":
             continue
         privacy = str(e.get("privacy") or "public")
-        if privacy == "public" and not comp["public_ok"]:
-            privacy = "unlisted"
+        # Public by default: blocked clips are already excluded above, and everything
+        # else (including fair-use commentary on all-rights-reserved sources) ships
+        # public with attribution. Only an explicit privacy setting holds one back.
         items.append({
             "key": key, "post_file": str(f), "clip": str(clip), "clip_name": clip.name,
             "clip_id": _clip_id(clip), "size": clip.stat().st_size,

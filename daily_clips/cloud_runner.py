@@ -292,6 +292,17 @@ def main(argv: list[str] | None = None) -> int:
                 except Exception as exc:
                     print("[cloud] upload_pending error:", exc)
 
+    try:
+        rt = api.retry_failed(limit=5)
+        if rt.get("retried"):
+            uploaded += len(rt.get("recovered") or [])
+            print(f"[cloud] retry: {rt.get('retried')} retried, {len(rt.get('recovered') or [])} recovered, "
+                  f"{len(rt.get('still_failed') or [])} still failing")
+            for sf in rt.get("still_failed") or []:
+                print("[cloud]   still failed:", str(sf.get("key", ""))[:44], "|", sf.get("error", "")[:100])
+    except Exception as exc:
+        print("[cloud] retry_failed error:", exc)
+
     print(f"[cloud] done: uploaded={uploaded} published={published}")
     return 0
 

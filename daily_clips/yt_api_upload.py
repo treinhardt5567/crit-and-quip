@@ -324,8 +324,10 @@ def upload_post(post_key: str, privacy: str | None = None, dry: bool = False,
         if not dry:
             _record(post_key, rec)
         return {"dry": True, **rec} if dry else rec
-    if privacy == "public" and not comp["public_ok"]:
-        # Fair-use commentary posture only: never auto-publish public; upload Unlisted for review.
+    if privacy == "public" and comp["status"] == "blocked":
+        # Safety net: blocked clips are normally rejected above before upload.
+        # Everything else ships PUBLIC by default (fair-use commentary with
+        # attribution); only an explicit privacy setting holds one back.
         privacy = "unlisted"
         review_downgraded = True
     rec = {"key": post_key, "file": str(clip), "title": title, "privacy": privacy,
@@ -425,6 +427,46 @@ def due_posts(today: str | None = None) -> list[tuple[int, str, str]]:
             out.append((2, "", key))
     out.sort()
     return out
+
+
+RETRY_MAX_ATTEMPTS = 3
+
+
+def retry_failed(limit: int = 5) -> dict:
+    """Auto-retry previously failed uploads via the Data API.
+
+    Transient failures (network/quota blips, old browser-uploader private-draft
+    bugs) are re-uploaded, capped at RETRY_MAX_ATTEMPTS per post and `limit` per
+    run. Permanent failures — clearance-blocked clips (need a recut), missing
+    draft/file — are skipped, not retried.
+    """
+    recs = uploads()
+    res: dict = {"ok": True, "retried": 0, "recovered": [], "still_failed": []}
+    items = sorted(recs.items(), key=lambda kv: str((kv[1] or {}).get("at") or ""))
+    for key, r in items:
+        if res["retried"] >= limit:
+            break
+        if not isinstance(r, dict) or r.get("ok"):
+            continue
+        err = str(r.get("error") or "")
+        if any(s in err for s in ("clearance blocked", "post draft not found", "clip file missing")):
+            continue
+        attempts = int(r.get("attempts") or 0)
+        if attempts >= RETRY_MAX_ATTEMPTS:
+            continue
+        r["attempts"] = attempts + 1
+        _record(key, r)
+        out = upload_post(key)
+        res["retried"] += 1
+        if out.get("ok"):
+            res["recovered"].append(key)
+        else:
+            # upload_post rewrote the record; keep the attempts counter alive.
+            cur = uploads().get(key) or {}
+            cur["attempts"] = attempts + 1
+            _record(key, cur)
+            res["still_failed"].append({"key": key, "error": str(out.get("error") or "")[:120]})
+    return res
 
 
 def upload_pending(limit: int | None = None, privacy: str | None = None, dry: bool = False) -> dict:

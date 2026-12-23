@@ -422,7 +422,7 @@ function pendingCard(p, i, total) {
       <div style="margin-top:6px">${(p.keywords || []).map(k => `<span class="kw">${esc(k)}</span>`).join('')}</div>
       ${p.hook ? `<div class="meta" style="margin-top:6px">Hook on screen: <b>${esc(p.hook)}</b></div>` : ''}
       ${p.narration ? `<div class="meta" style="margin-top:6px">🎙 Narration: <b>${esc(p.narration)}</b></div>` : (p.narrated === false ? `<div class="meta" style="margin-top:6px;color:var(--bad)">⚠ No narration (original audio only)</div>` : '')}
-      ${p.compliance ? `<div class="meta" style="margin-top:6px">${p.compliance.status === 'cleared' ? `<span style="color:var(--ok)">✓ Cleared (${esc(p.compliance.basis)})</span>` : (p.compliance.status === 'blocked' ? `<span style="color:var(--bad)">⛔ Blocked: ${esc((p.compliance.reasons || [])[0] || '')}</span>` : `<span style="color:#e8b34a">⚖ ${esc(p.compliance.license)} — commentary/fair-use only · uploads Unlisted until cleared</span>`)}</div>` : ''}
+      ${p.compliance ? `<div class="meta" style="margin-top:6px">${p.compliance.status === 'cleared' ? `<span style="color:var(--ok)">✓ Cleared (${esc(p.compliance.basis)})</span>` : (p.compliance.status === 'blocked' ? `<span style="color:var(--bad)">⛔ Blocked: ${esc((p.compliance.reasons || [])[0] || '')}</span>` : `<span style="color:#e8b34a">⚖ ${esc(p.compliance.license)} — commentary/fair-use · ships public with attribution</span>`)}</div>` : ''}
       <div class="field"><label>Title (auto-picked — edit if you want)</label>
         <input type="text" class="title" value="${esc(p.title || '')}"></div>
       ${ideaOptions(p) ? `<label>Original title ideas</label><select class="ideas" onchange="pickIdea(this)"><option value="">— pick one —</option>${ideaOptions(p)}</select>` : ''}

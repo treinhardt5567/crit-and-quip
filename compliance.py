@@ -159,8 +159,7 @@ def evaluate(c: dict) -> dict:
         status = "review"
         public_ok = False
         reasons.append("All rights reserved source — short excerpt with captions, credit/link and "
-                       "editing: fair-use posture only (not licensed, monetization/Content ID risk). "
-                       "Auto-uploads as Unlisted for review before Public.")
+                       "editing: fair-use posture. Ships PUBLIC with attribution (Content ID/monetization risk noted).")
 
     att = []
     if source_title:
