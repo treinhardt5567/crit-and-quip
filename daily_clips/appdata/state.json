@@ -1,7 +1,7 @@
 {
  "mix_seed": 550984686,
  "mix_day": "2026-12-22",
- "heartbeat": 1797996073.2230384,
+ "heartbeat": 1798001890.5701423,
  "daemon_pid": 27708,
  "started": 1797988380.840849,
  "current": null,
@@ -147,6 +147,17 @@
    "last_title": "Activists ruined this painting beyond repair..",
    "source": "xcs1bpmk6OQ.mp4",
    "errors": []
+  },
+  {
+   "job_dir": "/home/runner/work/crit-and-quip/crit-and-quip/daily_clips/appdata/Output/cloud-20261223-045755_20261223-045755",
+   "name": "cloud-20261223-045755",
+   "queued": 1798001875.8221452,
+   "status": "retry_wait",
+   "updated": 1798001890.569365,
+   "errors": [
+    "attempt 1 failed; retrying after 05:05"
+   ],
+   "retry_attempts": 1
   }
  ],
  "paused": true
