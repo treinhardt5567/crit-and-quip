@@ -1,17 +1,10 @@
 {
  "mix_seed": 2058772,
  "mix_day": "2026-12-23",
- "heartbeat": 1798057188.0229971,
+ "heartbeat": 1798066676.583513,
  "daemon_pid": 14216,
  "started": 1798002047.4364083,
- "current": {
-  "name": "daily-20261223-151755",
-  "job_id": "daily-20261223-151755",
-  "status": "rendering",
-  "source": "wYP22zhUGp0.mp4",
-  "progress": 0.15,
-  "phase": "captioning"
- },
+ "current": null,
  "history": [
   {
    "job_dir": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\recut-X92bQhzgnIg-20261222-200104_20261222-200333",
@@ -224,6 +217,17 @@
    ],
    "last_title": "Chuck E Cheese's 7 Minutes of Pain",
    "source": "wYP22zhUGp0.mp4"
+  },
+  {
+   "job_dir": "/home/runner/work/crit-and-quip/crit-and-quip/daily_clips/appdata/Output/cloud-20261223-225739_20261223-225739",
+   "name": "cloud-20261223-225739",
+   "queued": 1798066659.1825151,
+   "status": "retry_wait",
+   "updated": 1798066676.5830302,
+   "errors": [
+    "attempt 1 failed; retrying after 23:04"
+   ],
+   "retry_attempts": 1
   }
  ],
  "paused": false

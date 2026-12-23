@@ -7,7 +7,7 @@
     "title": "Wait for It... >> Elver Cooked?!",
     "at": "2026-12-21 01:30:21",
     "via": "browser",
-    "attempts": 2
+    "attempts": 3
   },
   "djyOafBkIRI_20261220-192102__02_djyoafbkiri": {
     "key": "djyOafBkIRI_20261220-192102__02_djyoafbkiri",
@@ -320,7 +320,7 @@
     "needs_review": true,
     "ok": false,
     "error": "daily YouTube API upload quota reached — try again tomorrow (<HttpError 400 when requesting None returned \"The user has exceeded the number of videos they may upload.\". Details: \"[{)",
-    "attempts": 0
+    "attempts": 1
   },
   "daily-20261220-212223_20261220-224915__04_tgbt3ym-of8": {
     "key": "daily-20261220-212223_20261220-224915__04_tgbt3ym-of8",
