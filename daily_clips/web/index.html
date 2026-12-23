@@ -239,20 +239,76 @@ function primeAndPlay(v) {
   };
   const ready = () => fullBuffer() || (v.readyState >= 4 && Date.now() - t0 >= 2000);
   let fired = false, iv = 0;
+  const start = () => {
+    v.muted = false; v.volume = 1.0;
+    const pr = v.play();
+    if (pr && typeof pr.catch === 'function') {
+      pr.catch(() => {
+        // Browser blocked unmuted autoplay (no user gesture yet, or a phone policy).
+        // Play MUTED so the clip still moves, then unmute on the first interaction.
+        try { v.muted = true; v.play().catch(() => {}); } catch (e) {}
+        armGestureUnmute();
+        soundHint(true);
+      });
+    }
+  };
   const fire = () => {
     if (fired) return; fired = true;
     if (iv) clearInterval(iv);
     v.removeEventListener('canplaythrough', prog);
     v.removeEventListener('progress', prog);
-    v.play().catch(() => {});
+    start();
   };
   const prog = () => { if (ready()) fire(); };
-  if (fullBuffer()) { v.play().catch(() => {}); return; }
+  if (fullBuffer()) { start(); return; }
   v.addEventListener('canplaythrough', prog);
   v.addEventListener('progress', prog);
   iv = setInterval(prog, 250);
   setTimeout(() => { if (!fired) fire(); }, 6000); // hard stop
 }
+
+// --- Audio recovery -------------------------------------------------------
+// Browsers block unmuted autoplay until the user interacts, and a tab that
+// loaded in the background stays muted. Both are recoverable; without this the
+// board looks/sounds dead (the old code silently swallowed the play() reject).
+let gestureUnmuteArmed = false;
+function currentFocusVideo() {
+  return document.querySelector('.card.pending video') || document.querySelector('.card video');
+}
+function armGestureUnmute() {
+  if (gestureUnmuteArmed) return;
+  gestureUnmuteArmed = true;
+  const unmute = () => {
+    const v = currentFocusVideo();
+    if (v && v.muted) { try { v.muted = false; v.volume = 1.0; } catch (e) {} }
+    soundHint(false);
+    window.removeEventListener('pointerdown', unmute, true);
+    window.removeEventListener('keydown', unmute, true);
+    gestureUnmuteArmed = false;
+  };
+  window.addEventListener('pointerdown', unmute, true);
+  window.addEventListener('keydown', unmute, true);
+}
+function soundHint(on) {
+  let h = document.getElementById('soundHint');
+  if (on && !h) {
+    h = document.createElement('div');
+    h.id = 'soundHint';
+    h.textContent = '🔊 Click anywhere or press a key for sound';
+    h.style.cssText = 'position:fixed;top:12px;left:50%;transform:translateX(-50%);background:var(--accent,#ffd23f);color:#1a1a1a;padding:7px 16px;border-radius:999px;font-size:13px;font-weight:700;z-index:99999;box-shadow:0 3px 10px rgba(0,0,0,.45);pointer-events:none';
+    document.body.appendChild(h);
+    setTimeout(() => { if (h && h.parentNode) h.parentNode.removeChild(h); }, 8000);
+  } else if (!on && h && h.parentNode) {
+    h.parentNode.removeChild(h);
+  }
+}
+// Bring sound + motion back when a tab that loaded in the background becomes visible.
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) return;
+  const v = currentFocusVideo();
+  if (!v) return;
+  if (v.muted) { try { primeAndPlay(v); } catch (e) {} }  // muted => it was parked by the hidden-tab guard
+});
 
 window.playThis = (img) => { const v = img.nextElementSibling; img.style.display = 'none'; v.style.display = 'block'; primeAndPlay(v); };
 window.copyThis = async (btn) => { try { await navigator.clipboard.writeText(btn.dataset.ct || ''); toast('Copied to clipboard'); } catch (e) { toast('Copy failed'); } };
