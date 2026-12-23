@@ -2,10 +2,7 @@
 
 **Effective date:** December 23, 2026
 **Last updated:** December 23, 2026
-**Contact:** treinhardt5567@gmail.com (channel owner/operator)
-
-> Note: replace the contact address above with the email you want Google to see
-> (it must match or be reachable from the Google Cloud project's support email).
+**Contact:** t.reinhardt5567@gmail.com (channel owner/operator)
 
 ## 1. About this application
 
