@@ -1,254 +1,267 @@
 #!/usr/bin/env python3
-"""Crit & Quip — channel banner v2: the scissors cut.
+"""Crit & Quip — channel banner v3: Player One, low-angle hero shot.
 
-Concept: a long accordion-folded paper strip runs across the banner. On the
-left of the pixel scissors it reads CLIP; the scissors are mid-snip along the
-cut line; on the right the SAME paper continues and reads CRIT & QUIP — the
-clipped word folds away into the brand name.
+Player One silhouette — drawn from a LOW camera angle looking up (small head,
+huge shoulders/legs, arms folded across the chest) — backlit by the gold sun
+disc, same Mooninite-dark palette as the pin: space black, gold, pink, teal.
 
-Mooninite-dark palette (space black + stars), brand gold/teal/pink accents,
-gold arcade frame top/bottom. Safe area (1546x423 centred) holds the strip.
+Supersampled 2x and Lanczos-downsampled for HD smooth gradients.
 
 Outputs (assets/):
   banner_2560x1440.png
-  banner_1546x423.png   (safe-area crop, what desktop/TV shows)
+  banner_1546x423.png   (safe-area crop)
 
 Run:  python make_brand_banner.py
 """
 from __future__ import annotations
 
-import random
+import math
 from pathlib import Path
 
+import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 HERE = Path(__file__).resolve().parent
 OUT = HERE / "assets"
 OUT.mkdir(exist_ok=True)
 
-# ---- palette ----
-SPACE = (10, 10, 22)
-INK = (8, 8, 16)
+# ---- palette (same as the pin) ----
+SPACE = (8, 8, 18)
+INK = (6, 6, 14)
+BODY = (24, 24, 48)          # silhouette fill
+ARM = (34, 34, 64)           # folded arms, a shade lighter
 GOLD = (255, 205, 66)
-GOLD_D = (170, 124, 24)
+GOLD_HI = (255, 232, 150)
+GOLD_D = (150, 104, 20)
 PINK = (255, 95, 162)
 TEAL = (111, 240, 210)
 WHITE = (245, 243, 255)
-PAPER = (240, 238, 250)
-PAPER_SH = (196, 194, 214)
-SILVER = (216, 220, 232)
 
 W, H = 2560, 1440
-P = 8                       # pixel size for chunky rendering
+SS = 2                        # supersample
+SW, SH = W * SS, H * SS       # canvas dims (must match banner aspect!)
 
 
-def pixel_text(text: str, px: int, color, font_path=r"C:\Windows\Fonts\consolab.ttf",
-               shadow=(0, 0, 0, 220), shadow_off: int = 2):
-    f = ImageFont.truetype(font_path, px)
-    bb = f.getbbox(text)
-    tw, th = bb[2] - bb[0] + 8, bb[3] - bb[1] + 8
-    sm = Image.new("RGBA", (tw, th), (0, 0, 0, 0))
-    sd = ImageDraw.Draw(sm)
-    if shadow:
-        sd.text((4 - bb[0] + shadow_off, 4 - bb[1] + shadow_off), text, font=f, fill=shadow)
-    sd.text((4 - bb[0], 4 - bb[1]), text, font=f, fill=color)
-    return sm
+def _gradient_sky(d: ImageDraw.ImageDraw):
+    for yy in range(SH):
+        t = yy / SH
+        # deep purple at top fading to space black, slight lift at horizon
+        r = int(20 - 14 * t)
+        g = int(16 - 10 * t)
+        b = int(44 - 28 * t)
+        d.line([(0, yy), (SW, yy)], fill=(max(r, 6), max(g, 6), max(b, 12), 255))
 
 
-def make_scissors(scale: int) -> Image.Image:
-    """The pin's pixel scissors, V-open pointing down, bigger for the banner."""
-    SCW = 15
-    scc = Image.new("RGBA", (SCW, SCW), (0, 0, 0, 0))
-    sd = ImageDraw.Draw(scc)
-
-    def sstep(x1, y1, x2, y2, col, w=2):
-        n = int(max(abs(x2 - x1), abs(y2 - y1))) * 2 + 1
-        for i in range(n + 1):
-            x = x1 + (x2 - x1) * i / n
-            y = y1 + (y2 - y1) * i / n
-            sd.rectangle([x, y, x + w - 1, y + w - 1], fill=col + (255,))
-
-    PV = (7, 7)
-    sstep(PV[0], PV[1], 1, 14, SILVER, w=2)
-    sstep(PV[0] - 1, PV[1], 13, 14, SILVER, w=2)
-
-    def sring(cx, cy):
-        sd.rectangle([cx - 2, cy - 2, cx + 1, cy + 1], outline=PINK + (255,), width=1)
-
-    sring(3, 2)
-    sring(11, 2)
-    sstep(4, 4, 6, 6, PINK, w=1)
-    sstep(10, 4, 8, 6, PINK, w=1)
-    sd.rectangle([6, 6, 8, 8], fill=GOLD + (255,))
-    sd.point((7, 7), fill=INK + (255,))
-
-    import numpy as np
-    a = np.array(scc.split()[3])
-    grow = np.zeros_like(a)
-    grow[1:, :] |= a[:-1, :]
-    grow[:-1, :] |= a[1:, :]
-    grow[:, 1:] |= a[:, :-1]
-    grow[:, :-1] |= a[:, 1:]
-    outline = (grow > 0) & (a == 0)
-    out = Image.new("RGBA", (SCW, SCW), (0, 0, 0, 0))
-    od = ImageDraw.Draw(out)
-    for r in range(SCW):
-        for c in range(SCW):
-            if outline[r, c]:
-                od.point((c, r), fill=INK + (255,))
-    for r in range(SCW):
-        for c in range(SCW):
-            if a[r, c] > 0:
-                out.putpixel((c, r), scc.getpixel((c, r)))
-    return out.resize((SCW * scale, SCW * scale), Image.NEAREST)
+def _glow_disc(cx, cy, r):
+    """Smooth gold sun disc + halo, drawn additively into an RGBA layer."""
+    layer = Image.new("RGBA", (SW, SH), (0, 0, 0, 0))
+    yy, xx = np.mgrid[0:SH, 0:SW].astype(np.float32)
+    dist = np.sqrt((xx - cx) ** 2 + (yy - cy) ** 2)
+    # disc with soft edge
+    disc_a = np.clip((r - dist) / (r * 0.10), 0, 1) * 255
+    # halo
+    halo_a = np.clip(1 - dist / (r * 2.4), 0, 1) ** 2 * 110
+    a = np.clip(disc_a + halo_a, 0, 255).astype(np.uint8)
+    col = np.zeros((SH, SW, 4), np.uint8)
+    # warmer core, deeper gold at rim
+    tt = np.clip(dist / r, 0, 1)[..., None]
+    for ch, (hi, lo) in enumerate(zip(GOLD_HI, GOLD)):
+        col[..., ch] = (hi + (lo - hi) * tt[..., 0]).astype(np.uint8)
+    col[..., 3] = a
+    return Image.fromarray(col)
 
 
-def draw_folded_strip(img: Image.Image, y0: int, y1: int, x0: int, x1: int):
-    """Accordion-folded paper strip: alternating panel shading, crease lines,
-    perforated zigzag ends, drop shadow under the strip."""
+def capsule(d, x1, y1, x2, y2, w, fill, outline=INK, ow=0):
+    """Thick rounded bar (capsule) with optional outline."""
+    k = SS
+    if ow:
+        d.line([x1 * k, y1 * k, x2 * k, y2 * k], fill=outline + (255,),
+               width=int((w + ow) * k))
+        for (px, py) in ((x1, y1), (x2, y2)):
+            r = (w + ow) / 2 * k
+            d.ellipse([px * k - r, py * k - r, px * k + r, py * k + r],
+                      fill=outline + (255,))
+    d.line([x1 * k, y1 * k, x2 * k, y2 * k], fill=fill + (255,),
+           width=int(w * k))
+    for (px, py) in ((x1, y1), (x2, y2)):
+        r = w / 2 * k
+        d.ellipse([px * k - r, py * k - r, px * k + r, py * k + r],
+                  fill=fill + (255,))
+
+
+def _silhouette(hx: int) -> Image.Image:
+    """Player One, low camera angle, arms folded. Returns RGBA layer (S x S).
+
+    `hx` = horizontal centre in 2560-space. Perspective: head small and high,
+    shoulders enormous, legs taper wider toward the cropped-off bottom.
+    """
+    img = Image.new("RGBA", (SW, SH), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
-    hgt = y1 - y0
+    k = SS
 
-    # drop shadow
-    sh = Image.new("RGBA", img.size, (0, 0, 0, 0))
-    ImageDraw.Draw(sh).rectangle([x0 + 14, y0 + 18, x1 + 14, y1 + 18], fill=(0, 0, 0, 150))
-    sh = sh.filter(ImageFilter.GaussianBlur(10))
-    img.alpha_composite(sh)
+    # ---- legs: slight A-stance, wider toward the bottom (low angle) ----
+    capsule(d, hx - 62, 1020, hx - 88, 1450, 118, BODY, ow=16)
+    capsule(d, hx + 62, 1020, hx + 88, 1450, 118, BODY, ow=16)
 
-    # paper base
-    d.rectangle([x0, y0, x1, y1], fill=PAPER + (255,))
+    # ---- torso: massive shoulders (trapezoid), narrows to the waist ----
+    torso = [(hx - 196, 706), (hx - 168, 1040), (hx + 168, 1040), (hx + 196, 706)]
+    d.polygon([(x * k, y * k) for (x, y) in torso], fill=BODY + (255,))
+    d.line([(x * k, y * k) for (x, y) in torso + [torso[0]]],
+           fill=INK + (255,), width=int(14 * k), joint="curve")
+    # rounded shoulder caps
+    for sgn in (-1, 1):
+        r = 52 * k
+        cxk = (hx + sgn * 196) * k
+        d.ellipse([cxk - r, 706 * k - r, cxk + r, 706 * k + r], fill=BODY + (255,))
+    # re-ink the outer shoulder arcs
+    for sgn in (-1, 1):
+        r = 52 * k
+        cxk = (hx + sgn * 196) * k
+        d.arc([cxk - r, 706 * k - r, cxk + r, 706 * k + r],
+              start=180 if sgn < 0 else 0, end=0 if sgn < 0 else 180,
+              fill=INK + (255,), width=int(14 * k))
 
-    # accordion panels: alternate light/shade, crease between
-    panel = 150
-    x = x0
-    i = 0
-    while x < x1:
-        x2 = min(x + panel, x1)
-        if i % 2 == 1:
-            d.rectangle([x, y0, x2 - 1, y1], fill=PAPER_SH + (70,))
-        # crease
-        d.rectangle([x2 - 2, y0, x2, y1], fill=(120, 118, 140, 90))
-        x = x2
-        i += 1
+    # ---- arms folded across the chest ----
+    # upper arms hug the torso sides
+    capsule(d, hx - 178, 730, hx - 150, 905, 66, ARM, ow=14)
+    capsule(d, hx + 178, 730, hx + 150, 905, 66, ARM, ow=14)
+    # forearms cross: left over right, right over left (stacked capsules)
+    capsule(d, hx + 158, 895, hx - 118, 842, 58, ARM, ow=14)   # right forearm (under)
+    capsule(d, hx - 158, 895, hx + 118, 842, 58, ARM, ow=14)   # left forearm (over)
+    # hands tucked: small nubs at the far elbows
+    d.ellipse([(hx + 128) * k, 824 * k, (hx + 172) * k, 868 * k], fill=ARM + (255,))
+    d.ellipse([(hx - 172) * k, 824 * k, (hx - 128) * k, 868 * k], fill=ARM + (255,))
 
-    # top highlight + bottom shade (light from above)
-    d.rectangle([x0, y0, x1, y0 + 6], fill=(255, 255, 255, 160))
-    d.rectangle([x0, y1 - 6, x1, y1], fill=(90, 88, 110, 140))
+    # ---- neck + head (small = far from camera top, low angle) ----
+    capsule(d, hx, 640, hx, 700, 74, BODY, ow=0)
+    # head
+    d.ellipse([(hx - 66) * k, 512 * k, (hx + 66) * k, 648 * k], fill=BODY + (255,))
+    d.ellipse([(hx - 66) * k, 512 * k, (hx + 66) * k, 648 * k],
+              outline=INK + (255,), width=int(13 * k))
+    # cap dome + brim (seen from below: brim is a wide flat ellipse)
+    d.pieslice([(hx - 72) * k, 500 * k, (hx + 72) * k, 600 * k],
+               start=180, end=360, fill=BODY + (255,))
+    d.pieslice([(hx - 72) * k, 500 * k, (hx + 72) * k, 600 * k],
+               start=180, end=360, outline=INK + (255,), width=int(13 * k))
+    d.ellipse([(hx - 96) * k, 556 * k, (hx + 96) * k, 596 * k], fill=BODY + (255,))
+    d.ellipse([(hx - 96) * k, 556 * k, (hx + 96) * k, 596 * k],
+              outline=INK + (255,), width=int(12 * k))
 
-    # perforated zigzag ends (left & right)
-    tooth = 22
-    for yy in range(y0, y1, tooth * 2):
-        d.polygon([(x0, yy), (x0 - tooth, yy + tooth), (x0, yy + tooth * 2)],
-                  fill=SPACE + (255,))
-        d.polygon([(x1, yy + tooth), (x1 + tooth, yy + tooth * 2), (x1, yy + tooth * 2)],
-                  fill=SPACE + (255,))
     return img
 
 
-def main() -> int:
-    img = Image.new("RGBA", (W, H), SPACE + (255,))
-    d = ImageDraw.Draw(img)
+def _rim_light(sil: Image.Image) -> Image.Image:
+    """Gold rim on top-left edges, faint pink kick on bottom-right."""
+    a = np.array(sil.split()[3])
+    o = int(5 * SS)
+    up = np.zeros_like(a)
+    dn = np.zeros_like(a)
+    up[o:, o:] = a[:-o, :-o]           # lit from top-left
+    dn[:-o, :-o] = a[o:, o:]           # bounced from bottom-right
+    out = Image.new("RGBA", sil.size, (0, 0, 0, 0))
+    gold = ((up > 235) & (a < 40)).astype(np.uint8)
+    pink = ((dn > 235) & (a < 40)).astype(np.uint8)
+    g = np.zeros((*a.shape, 4), np.uint8)
+    g[gold == 1] = (*GOLD, 210)
+    p = np.zeros((*a.shape, 4), np.uint8)
+    p[pink == 1] = (*PINK, 130)
+    out = Image.alpha_composite(out, Image.fromarray(g))
+    out = Image.alpha_composite(out, Image.fromarray(p))
+    return out.filter(ImageFilter.GaussianBlur(SS * 0.6))
 
-    # ---- stars ----
-    rnd = random.Random(21)
-    for _ in range(90):
-        sx, sy = rnd.randrange(0, W), rnd.randrange(0, H)
-        c = rnd.choice([WHITE, TEAL, PINK, GOLD])
-        r = rnd.choice([3, 4, 6])
-        d.rectangle([sx, sy, sx + r, sy + r], fill=c + (150 + rnd.randrange(0, 100),))
+
+def pixel_text(text: str, px: int, color, font_path=r"C:\Windows\Fonts\consolab.ttf",
+               shadow=None, shadow_off=2):
+    f = ImageFont.truetype(font_path, px)
+    bb = f.getbbox(text)
+    tw, th = bb[2] - bb[0] + 8, bb[3] - bb[1] + 8
+    sm = Image.new("RGBA", (tw * SS, th * SS), (0, 0, 0, 0))
+    sd = ImageDraw.Draw(sm)
+    f2 = ImageFont.truetype(font_path, px * SS)
+    if shadow:
+        sd.text(((4 - bb[0] + shadow_off) * SS, (4 - bb[1] + shadow_off) * SS),
+                text, font=f2, fill=shadow)
+    sd.text(((4 - bb[0]) * SS, (4 - bb[1]) * SS), text, font=f2, fill=color)
+    return sm
+
+
+def main() -> int:
+    img = Image.new("RGBA", (SW, SH), SPACE + (255,))
+    d = ImageDraw.Draw(img)
+    _gradient_sky(d)
+
+    hx = 1780                            # hero centre (2560-space)
+
+    # ---- gold sun disc behind the hero ----
+    img.alpha_composite(_glow_disc(hx * SS, 800 * SS, 470 * SS))
+
+    # ---- sparse stars, kept off the hero and title columns ----
+    rnd = np.random.default_rng(7)
+    d = ImageDraw.Draw(img)
+    for _ in range(70):
+        sx, sy = rnd.uniform(60, W - 60), rnd.uniform(40, H - 40)
+        if 1300 < sx < 2260 and 200 < sy < 1300:
+            continue
+        if 520 < sx < 1500 and 480 < sy < 1000:
+            continue
+        r = float(rnd.choice([2.4, 3.2, 4.2]))
+        a = int(rnd.integers(90, 190))
+        c = rnd.choice([WHITE, TEAL, PINK])
+        d.rectangle([sx * SS - r * SS, sy * SS - r * SS,
+                     sx * SS + r * SS, sy * SS + r * SS],
+                    fill=tuple(int(v) for v in c) + (a,))
+
+    # ---- hero silhouette with rim lighting ----
+    sil = _silhouette(hx)
+    rim = _rim_light(sil)
+    hero = Image.new("RGBA", (SW, SH), (0, 0, 0, 0))
+    hero.alpha_composite(sil)
+    hero.alpha_composite(rim)
+    img.alpha_composite(hero)
+
+    # ---- wordmark, left of the hero, inside the safe band ----
+    cy = 720
+    line1 = pixel_text("CRIT & QUIP", 44, GOLD + (255,),
+                       shadow=PINK + (255,), shadow_off=3)
+    room = 1380 - 580
+    if line1.width > room * SS:
+        pass  # width already includes SS; scale down via font size below
+    # chromatic stack: teal ghost left, pink ghost right, gold on top
+    ghost_t = pixel_text("CRIT & QUIP", 44, TEAL + (160,), shadow=None)
+    ghost_p = pixel_text("CRIT & QUIP", 44, PINK + (160,), shadow=None)
+    top = pixel_text("CRIT & QUIP", 44, GOLD + (255,), shadow=None)
+    if top.width > room * SS:
+        shrink = (room * SS) / top.width
+        def rs(im):
+            return im.resize((max(1, int(im.width * shrink)),
+                              max(1, int(im.height * shrink))), Image.LANCZOS)
+        ghost_t, ghost_p, top = rs(ghost_t), rs(ghost_p), rs(top)
+    tx, ty = 580 * SS, cy * SS - top.height // 2
+    img.alpha_composite(ghost_t, (int(tx - 5 * SS), int(ty)))
+    img.alpha_composite(ghost_p, (int(tx + 5 * SS), int(ty)))
+    img.alpha_composite(top, (int(tx), int(ty)))
+
+    # teal underline chip under the wordmark
+    chip_y = ty + top.height + 14 * SS
+    d.rectangle([tx, chip_y, tx + top.width, chip_y + 10 * SS],
+                fill=TEAL + (255,))
+
+    # ---- subtitle + handle (mobile-visible, below the safe band) ----
+    sub = pixel_text("ONE IDEA  ·  ONE CLIP  ·  EVERY DAY", 13, TEAL + (255,))
+    img.alpha_composite(sub, (W * SS // 2 - sub.width // 2, 1000 * SS))
+    handle = pixel_text("@critandquip", 12, WHITE + (255,),
+                        shadow=(0, 0, 0, 220), shadow_off=2)
+    img.alpha_composite(handle, (W * SS // 2 - handle.width // 2, 1064 * SS))
 
     # ---- gold arcade frame top/bottom ----
-    for i in range(0, W, 32):
-        d.rectangle([i, 0, i + 15, 16], fill=GOLD_D + (255,))
-        d.rectangle([i + 16, 0, i + 16 + 15, 16], fill=INK + (255,))
-        d.rectangle([i, H - 16, i + 15, H], fill=GOLD_D + (255,))
-        d.rectangle([i + 16, H - 16, i + 16 + 15, H], fill=INK + (255,))
+    for i in range(0, SW, 32 * SS):
+        d.rectangle([i, 0, i + 15 * SS, 16 * SS], fill=GOLD_D + (255,))
+        d.rectangle([i + 16 * SS, 0, i + 31 * SS, 16 * SS], fill=INK + (255,))
+        d.rectangle([i, SH - 16 * SS, i + 15 * SS, SH], fill=GOLD_D + (255,))
+        d.rectangle([i + 16 * SS, SH - 16 * SS, i + 31 * SS, SH], fill=INK + (255,))
 
-    # ---- geometry: everything readable inside the 1546x423 safe band ----
-    SAFE_L, SAFE_R = 560, 2000          # text must stay inside this column range
-    y0, y1 = 620, 830                    # strip 210px tall, centred in the band
-    cy = (y0 + y1) // 2
-    x0, x1 = 180, W - 180
-    draw_folded_strip(img, y0, y1, x0, x1)
-
-    # ---- scissors first (they define the centre gap) ----
-    scissors = make_scissors(22)
-    scw, sch = scissors.width, scissors.height
-    scx = (SAFE_L + SAFE_R) // 2 - scw // 2
-    # blades point down; sink the blade tips ~40px past the cut line
-    scy = cy + 45 - sch
-    img.alpha_composite(scissors, (scx, scy))
-    gap_l = scx - 60
-    gap_r = scx + scw + 60
-
-    # ---- the cut line: dashed through the strip, gap at the scissors ----
-    cy2 = cy
-    dash, gap = 30, 20
-    x = x0 + 30
-    while x < x1 - 30:
-        if not (scx - 120 < x < scx + scw + 120):
-            d.rectangle([x, cy2 - 3, x + dash, cy2 + 3], fill=INK + (110,))
-        x += dash + gap
-
-    # ---- left text: CLIP, letters individually jittered (loose cut paper) ----
-    letters = ["C", "L", "I", "P"]
-    jitters = [0, 8, -6, 12]
-
-    def clip_tiles(scale):
-        out = []
-        for ch in letters:
-            tl = pixel_text(ch, 34, INK + (255,), shadow=None)
-            tl = tl.resize((tl.width * scale, tl.height * scale), Image.NEAREST)
-            out.append(tl)
-        return out
-
-    sc = 5
-    tiles = clip_tiles(sc)
-    clip_w = sum(t.width for t in tiles) + 24 * (len(tiles) - 1)
-    # fit: word must start at or right of the safe left edge
-    min_lx = (W - 1546) // 2 + 40
-    avail = gap_l - 40 - min_lx
-    if clip_w > avail:
-        sc = max(2, int(sc * avail / clip_w))
-        tiles = clip_tiles(sc)
-        clip_w = sum(t.width for t in tiles) + 24 * (len(tiles) - 1)
-    jit = [int(j * sc / 5) for j in jitters]
-    lx = gap_l - 40 - clip_w
-    for t, j in zip(tiles, jit):
-        img.alpha_composite(t, (lx, cy - t.height // 2 + j))
-        lx += t.width + 24
-
-    # ---- right text: CRIT & QUIP ----
-    tr = pixel_text("CRIT & QUIP", 34, INK + (255,), shadow=None)
-    tr = tr.resize((tr.width * sc, tr.height * sc), Image.NEAREST)
-    # fit check: shrink until it fits between scissors and safe right edge
-    room = SAFE_R - gap_r - 30
-    if tr.width > room:
-        ns = max(2, int(sc * room / tr.width))
-        tr = pixel_text("CRIT & QUIP", 34, INK + (255,), shadow=None)
-        tr = tr.resize((tr.width * ns, tr.height * ns), Image.NEAREST)
-    img.alpha_composite(tr, (gap_r + 20, cy - tr.height // 2))
-
-
-    # ---- snip sparks where the blades meet the paper ----
-    blade_y = cy + 10
-    for (ox, oy, col) in ((-70, -14, PINK), (60, -26, WHITE), (-30, 30, TEAL),
-                          (95, 22, PINK), (20, -52, GOLD)):
-        d.rectangle([scx + scw // 2 + ox, blade_y + oy, scx + scw // 2 + ox + 14,
-                     blade_y + oy + 14], fill=col + (230,))
-
-    # ---- subtitle + handle under the strip ----
-    sub = pixel_text("ONE IDEA  ·  ONE CLIP  ·  EVERY DAY", 11, TEAL + (255,),
-                     shadow=(0, 0, 0, 220))
-    sub = sub.resize((sub.width * 3, sub.height * 3), Image.NEAREST)
-    img.alpha_composite(sub, (W // 2 - sub.width // 2, y1 + 70))
-
-    handle = pixel_text("@critandquip", 10, WHITE + (255,), shadow=(0, 0, 0, 220))
-    handle = handle.resize((handle.width * 2, handle.height * 2), Image.NEAREST)
-    img.alpha_composite(handle, (W // 2 - handle.width // 2, y1 + 70 + sub.height + 24))
-
-    # ---- save ----
-    banner = img.convert("RGB")
+    # ---- downsample + save ----
+    banner = img.convert("RGB").resize((W, H), Image.LANCZOS)
     banner.save(OUT / "banner_2560x1440.png")
     sx = (W - 1546) // 2
     sy = (H - 423) // 2
