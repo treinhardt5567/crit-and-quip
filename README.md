@@ -111,6 +111,23 @@ Logs: `daily_clips\appdata\logs\daemon.log`, `server.log`, `paste_window.log`.
   - **Open folder** — opens the clip's output folder.
 - **Daily schedule** lists upcoming days with their primary clip + backups.
 
+### Work from anywhere (free)
+
+The board server binds to `127.0.0.1` by default. Two free ways to reach it away from the PC:
+
+1. **Cloudflare quick tunnel (no account)** — run `daily_clips\tunnel.bat` (or
+   `cloudflared tunnel --url http://127.0.0.1:8765`). It prints a public
+   `https://<random>.trycloudflare.com` URL; add `?token=<your token>` (the same token the
+   Desktop shortcut uses, stored in `appdata\access.json`). The URL changes every run.
+   The token is still required, so a leaked URL alone can't approve/deny anything.
+2. **Stable free hostname** — create a free Cloudflare account, then
+   `cloudflared tunnel --hostname board.example.com --url http://127.0.0.1:8765` with a
+   named tunnel; the URL stops changing.
+
+Either way the PC must stay on (it does the clipping/rendering); uploads can already run
+in the cloud via the GitHub Actions runner (see *Auto-upload*). LAN-only alternative:
+start the server with `--host 0.0.0.0` and use the PC's LAN IP from your phone.
+
 ### Queue folder conventions (`appdata\queue\`)
 
 Anything you drop there is picked up within ~5 seconds:
