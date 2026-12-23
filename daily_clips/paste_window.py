@@ -8,6 +8,7 @@ through the shared folders in ./appdata. Started at logon by the
 from __future__ import annotations
 
 import argparse
+import gzip
 import hashlib
 import hmac
 import json
@@ -773,8 +774,9 @@ def read_pending_cached() -> list[dict]:
     content reads), so any write to the queue invalidates it immediately.
     """
     try:
-        files = sorted(PENDING.glob("*.json"), key=lambda p: p.stat().st_mtime)
-        sig = tuple((p.name, p.stat().st_mtime_ns) for p in files)
+        files = [(p, p.stat()) for p in PENDING.glob("*.json")]
+        files.sort(key=lambda x: x[1].st_mtime_ns)
+        sig = tuple((p.name, st.st_mtime_ns) for p, st in files)
     except OSError:
         sig = None
     if sig is not None and sig == _PENDING_CACHE["sig"] and _PENDING_CACHE["data"] is not None:
@@ -786,6 +788,56 @@ def read_pending_cached() -> list[dict]:
 
 
 _PENDING_CACHE: dict = {"sig": None, "data": None}
+
+
+# ---------------------------------------------------------------------------
+# /api/state memoization
+# ---------------------------------------------------------------------------
+# The board polls /api/state every ~3 s. Re-scoring every pending clip and
+# re-serializing ~1.5 MB of JSON on each poll dominated server latency. The
+# expensive parts are memoized behind a cheap stat/content signature; only the
+# daemon block (which changes with heartbeats/job progress) is rebuilt live.
+def _file_sig(p: Path) -> int:
+    try:
+        return p.stat().st_mtime_ns
+    except OSError:
+        return -1
+
+
+def _dir_sig(d: Path) -> tuple:
+    try:
+        return tuple(sorted((f.name, f.stat().st_mtime_ns) for f in d.iterdir()))
+    except OSError:
+        return ()
+
+
+def _heavy_state_sig(pend_sig) -> tuple:
+    st = load_state()
+    st.pop("heartbeat", None)  # the daemon rewrites state.json every 4 s; not a real change
+    return (
+        pend_sig,
+        hashlib.sha1(json.dumps(st, sort_keys=True, default=str).encode("utf-8")).hexdigest(),
+        _dir_sig(QUEUE), _dir_sig(WORKING),
+        _file_sig(APP / "uploads.json"), _file_sig(APP / "upload_state.json"), _file_sig(APP / "retry.json"),
+    )
+
+
+def heavy_state_payload(pend: list[dict]) -> dict:
+    """The expensive, change-infrequent parts of /api/state."""
+    ordered = suggested_order(pend)
+    decided = [p for p in reversed(pend) if p.get("status", "pending") != "pending"]
+    decided.sort(key=lambda p: str(p.get("denied_at") or p.get("approved_at") or ""), reverse=True)
+    st = load_state()
+    return {"pending": [clip_meta(p) for p in ordered],
+            "decided": [clip_meta(p) for p in decided][:30],
+            "history": st.get("history", []),
+            "days": day_schedule(), "today": today_pick(),
+            "mix": {"seed": _mix_seed(), "day": st.get("mix_day")},
+            "jobs": list_jobs(), "upload": upload_summary(),
+            "deny_stats": deny_stats(pend)}
+
+
+_STATE_CACHE: dict = {"sig": None, "payload": None, "final": None}  # final: (key, body, gz)
 
 
 def _proxy_tag(fp: Path, st: os.stat_result) -> str:
@@ -906,6 +958,7 @@ def clip_meta(p: dict) -> dict:
         "rating_parts": p.get("rating_parts") or {}, "rating_note": p.get("rating_note") or {},
         "deny_reason": p.get("deny_reason", ""),
         "narrated": bool(p.get("narrated")), "narration": p.get("narration") or "",
+        "recut_at": p.get("recut_at"),
         "compliance": cached_compliance(p),
     }
 
@@ -1135,7 +1188,7 @@ def day_schedule() -> list[dict]:
     st = load_state()
     days = st.get("days", {})
     ever = st.get("evergreen", {})
-    by_id = {p["id"]: p for p in read_pending()}
+    by_id = {p["id"]: p for p in read_pending_cached()}
     out = []
     for day in sorted(days):
         ids = [pid for pid in days[day] if pid in by_id]
@@ -1153,7 +1206,7 @@ def today_pick() -> dict | None:
     st = load_state()
     days = st.get("days", {})
     today = time.strftime("%Y-%m-%d")
-    by_id = {p["id"]: p for p in read_pending()}
+    by_id = {p["id"]: p for p in read_pending_cached()}
     for pid in days.get(today, []):
         if pid in by_id:
             p = by_id[pid]
@@ -1235,25 +1288,63 @@ class Handler(BaseHTTPRequestHandler):
         if path in ("/", "/index.html"):
             return self._send(200, (WEB / "index.html").read_bytes(), "text/html; charset=utf-8")
         if path == "/api/state":
-            ds = daemon_status()
             pend = read_pending_cached()
-            ordered = suggested_order(pend)
-            decided = [p for p in reversed(pend) if p.get("status", "pending") != "pending"]
-            decided.sort(key=lambda p: str(p.get("denied_at") or p.get("approved_at") or ""), reverse=True)
-            st_now = load_state()
-            return self._json({"daemon": ds, "current": ds.get("current"), "jobs": list_jobs(),
-                               "upload": upload_summary(),
-                               "pending": [clip_meta(p) for p in ordered],
-                               "decided": [clip_meta(p) for p in decided][:30],
-                               "history": st_now.get("history", []), "days": day_schedule(),
-                               "today": today_pick(),
-                               "mix": {"seed": _mix_seed(), "day": st_now.get("mix_day")},
-                               "deny_stats": deny_stats(pend)})
+            sig = _heavy_state_sig(_PENDING_CACHE["sig"])
+            c = _STATE_CACHE
+            if sig != c["sig"] or c["payload"] is None:
+                c["payload"] = heavy_state_payload(pend)
+                c["sig"] = sig
+                c["final"] = None
+            ds = daemon_status()
+            fp = hashlib.sha1(json.dumps([ds.get("alive"), ds.get("pid"), ds.get("paused"), ds.get("current")],
+                                         sort_keys=True, default=str).encode("utf-8")).hexdigest()[:16]
+            key = (c["sig"], fp)
+            if c["final"] is not None and c["final"][0] == key:
+                body, gz = c["final"][1], c["final"][2]
+            else:
+                out = dict(c["payload"])
+                out["daemon"], out["current"] = ds, ds.get("current")
+                body = json.dumps(out, ensure_ascii=False).encode("utf-8")
+                gz = gzip.compress(body, 4) if len(body) > 1024 else None
+                c["final"] = (key, body, gz)
+            etag = '"' + hashlib.sha1(repr(key).encode("utf-8")).hexdigest()[:16] + '"'
+            inm = (self.headers.get("If-None-Match") or "").strip().lstrip("W/").strip().strip('"')
+            if inm == etag.strip('"'):
+                self.send_response(304)
+                self.send_header("ETag", etag)
+                self.end_headers()
+                return
+            use_gz = gz is not None and "gzip" in (self.headers.get("Accept-Encoding") or "")
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json; charset=utf-8")
+            self.send_header("ETag", etag)
+            self.send_header("Cache-Control", "no-store")
+            if use_gz:
+                self.send_header("Content-Encoding", "gzip")
+                self.send_header("Vary", "Accept-Encoding")
+                self.send_header("Content-Length", str(len(gz)))
+                self.end_headers()
+                try:
+                    self.wfile.write(gz)
+                except (BrokenPipeError, ConnectionResetError):
+                    pass
+            else:
+                self.send_header("Content-Length", str(len(body)))
+                self.end_headers()
+                try:
+                    self.wfile.write(body)
+                except (BrokenPipeError, ConnectionResetError):
+                    pass
         if path == "/api/unlisted":
             return self._json({"items": unlisted_list()})
         if path.startswith("/api/log"):
             try:
-                tail = (LOGS / "daemon.log").read_text(encoding="utf-8", errors="replace").splitlines()[-80:]
+                # Read only the tail of the log — daemon.log grows without bound.
+                with open(LOGS / "daemon.log", "rb") as fh:
+                    fh.seek(0, os.SEEK_END)
+                    size = fh.tell()
+                    fh.seek(max(0, size - 65536))
+                    tail = fh.read().decode("utf-8", errors="replace").splitlines()[-80:]
             except OSError:
                 tail = []
             return self._json({"lines": tail})
@@ -1263,12 +1354,21 @@ class Handler(BaseHTTPRequestHandler):
                 return self._serve_file(found, "video/mp4")
             return self._send(404, b"not found", "text/plain")
         if path.startswith("/proxy/"):
-            # Fast 480p preview of the clip (generated + cached on first request).
+            # Fast 480p preview of the clip. If the proxy isn't ready yet, start
+            # generating it in the background and serve the original NOW instead of
+            # blocking the request for the whole ffmpeg encode (which could be minutes).
             found = resolve_clip_file(path[len("/proxy/"):].split("/")[-2:])
             if found and found.suffix.lower() in VIDEO_EXTS:
-                pr = ensure_proxy(found)
-                if pr:
-                    return self._serve_file(pr, "video/mp4")
+                try:
+                    st = found.stat()
+                except OSError:
+                    st = None
+                pr = PROXIES / f"{_proxy_tag(found, st)}.mp4" if st else None
+                if pr and pr.exists() and pr.stat().st_size > 1024:
+                    return self._serve_file(pr, "video/mp4", cache="public, max-age=31536000, immutable")
+                if st:
+                    threading.Thread(target=ensure_proxy, args=(found,), daemon=True).start()
+                return self._serve_file(found, "video/mp4", cache="no-store")
             return self._send(404, b"not found", "text/plain")
         if path.startswith("/thumb/"):
             parts = path[len("/thumb/"):].split("/")[-2:]
@@ -1285,11 +1385,11 @@ class Handler(BaseHTTPRequestHandler):
                             if not (t and t.exists()):
                                 t = make_thumbnail(clip)
                             if t and t.exists():
-                                return self._serve_file(t, "image/jpeg")
+                                return self._serve_file(t, "image/jpeg", cache="public, max-age=600")
             return self._send(404, b"not found", "text/plain")
         return self._send(404, b"not found", "text/plain")
 
-    def _serve_file(self, f: Path, ctype: str):
+    def _serve_file(self, f: Path, ctype: str, cache: str = "no-store"):
         size = f.stat().st_size
         start, end = 0, size - 1
         rng = self.headers.get("Range")
@@ -1317,6 +1417,7 @@ class Handler(BaseHTTPRequestHandler):
         self.send_response(code)
         self.send_header("Content-Type", ctype)
         self.send_header("Accept-Ranges", "bytes")
+        self.send_header("Cache-Control", cache)
         self.send_header("Content-Length", str(end - start + 1))
         if code == 206:
             self.send_header("Content-Range", f"bytes {start}-{end}/{size}")

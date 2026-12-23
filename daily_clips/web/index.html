@@ -422,7 +422,7 @@ document.addEventListener('keydown', (e) => {
   if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable)) return;
   if ($('#whyModal').classList.contains('open')) return;
   const k = e.key.toLowerCase();
-  const card = document.querySelector('.card.pending');
+  const card = (focusId && document.querySelector(`.card.pending[data-id="${CSS.escape(focusId)}"]`)) || document.querySelector('.card.pending');
   if (!card) return;
   const id = card.dataset.id;
   if (k === 'arrowright') { e.preventDefault(); browseNext(); }
@@ -534,7 +534,7 @@ function ratingParts(p) {
   return bits ? `<div class="rparts">${bits}</div><div class="rbar" style="--c:${ratingColor(Number(p.rating || 0))}"><i style="width:${Math.max(2, Math.min(100, Number(p.rating || 0) * 10))}%"></i></div>` : '';
 }
 
-function pendingCard(p, i, total) {
+function pendingCard(p, i, total, preload) {
   const rank = p.suggest_rank || (i + 1);
   const rv = Number(p.rating || 0);
   const badge = p.suggested
@@ -542,8 +542,8 @@ function pendingCard(p, i, total) {
     : `<span class="rank" title="Rank by rating (not the order you see — the queue is mixed)">#${rank} rated of ${total}</span>`;
   return `<div class="card pending${p.suggested ? ' suggested' : ''}" data-id="${esc(p.id)}">
     <div class="vidwrap">
-      <img class="thumb" src="/thumb/${esc(p.stem)}/${esc(p.clip_name)}" onclick="playThis(this)" alt="clip preview">
-      <video src="/proxy/${esc(p.stem)}/${esc(p.clip_name)}" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src=this.src.replace('/proxy/','/clip/');this.load();}" controls preload="auto" playsinline poster="/thumb/${esc(p.stem)}/${esc(p.clip_name)}" onplay="if(this.muted&&!document.hidden){this.muted=false;} this.volume=document.hidden?0:1.0;"></video>
+      <img class="thumb" loading="lazy" src="/thumb/${esc(p.stem)}/${esc(p.clip_name)}" onclick="playThis(this)" alt="clip preview">
+      <video src="/proxy/${esc(p.stem)}/${esc(p.clip_name)}" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src=this.src.replace('/proxy/','/clip/');this.load();}" controls preload="${preload || 'auto'}" playsinline poster="/thumb/${esc(p.stem)}/${esc(p.clip_name)}" onplay="if(this.muted&&!document.hidden){this.muted=false;} this.volume=document.hidden?0:1.0;"></video>
     </div>
     <div>
       <div class="meta">${ratingBadge(p)}${badge}${esc(p.job)} · <b>${esc(p.source_title || p.source)}</b> · ${Number(p.start).toFixed(1)}–${Number(p.end).toFixed(1)}s (${Number(p.duration).toFixed(1)}s)${p.source_url ? ` · <a href="${esc(p.source_url)}" target="_blank" rel="noopener">source</a>` : ''}</div>
@@ -597,7 +597,9 @@ function renderPending(pending, force) {
   const total = pending.length;
   const i = Math.max(0, pending.findIndex(p => p.id === focusId));
   if (browseAll) {
-    el.innerHTML = pending.map((p, k) => pendingCard(p, k, total)).join('');
+    // Only the focused clip preloads/buffers; the rest stay lazy so opening a big
+    // queue doesn't fire off hundreds of video requests at once.
+    el.innerHTML = pending.map((p, k) => pendingCard(p, k, total, p.id === focusId ? 'auto' : 'none')).join('');
     return true;
   }
   const p = pending[i];
@@ -632,6 +634,9 @@ function renderDecided(decided) {
 }
 
 function renderTodayAndSchedule(st) {
+  const sig = JSON.stringify([st.today, st.days]);
+  if (sig === renderTodayAndSchedule._sig) return;
+  renderTodayAndSchedule._sig = sig;
   const t = st.today, el = $('#today');
   if (t) {
     const kind = t.kind === 'evergreen' ? 'Evergreen pick (no new approval today)' : "Today's clip";
@@ -708,15 +713,30 @@ function render(forcePending) {
   if (jobsJson !== render._jobs) { render._jobs = jobsJson; $('#jobs').innerHTML = jobs.length ? jobs.map(jobRow).join('') : '<div class="meta">Queue is empty. Add a YouTube link above.</div>'; }
   renderTodayAndSchedule(state);
   const hist = (state.history || []).filter(h => h.status === 'done' || h.status === 'failed').slice(-6).reverse();
-  render._hist = hist; 
-  $('#history').innerHTML = hist.length ? '<h2>Recent jobs</h2>' + hist.map((h, i) => `<div class="job"><span class="status" style="color:${h.status === 'done' ? 'var(--ok)' : 'var(--bad)'}">${esc(h.status)}</span><span class="name">${esc(h.name)} ${h.source ? '· ' + esc(h.source) : ''}${h.errors && h.errors.length ? ' · ' + esc(h.errors.join('; ')) : ''}</span><button class="ghost" onclick="openJobAt(${i})">Open</button></div>`).join('') : '';
+  const histSig = JSON.stringify(hist);
+  if (histSig !== render._histSig) {
+    render._histSig = histSig;
+    render._hist = hist;
+    $('#history').innerHTML = hist.length ? '<h2>Recent jobs</h2>' + hist.map((h, i) => `<div class="job"><span class="status" style="color:${h.status === 'done' ? 'var(--ok)' : 'var(--bad)'}">${esc(h.status)}</span><span class="name">${esc(h.name)} ${h.source ? '· ' + esc(h.source) : ''}${h.errors && h.errors.length ? ' · ' + esc(h.errors.join('; ')) : ''}</span><button class="ghost" onclick="openJobAt(${i})">Open</button></div>`).join('') : '';
+  }
   renderDecided(decided);
   return renderPending(pend, forcePending);
 }
 window.openJobAt = (i) => { const h = render._hist[i]; if (h) openJob(h.job_dir); };
 
 async function refresh(force) {
-  try { state = await api('/api/state'); const changed = render(force); if (changed) autoplayFocus(); }
+  try {
+    // Conditional GET: if the board hasn't changed, the server answers 304 and we
+    // skip parsing ~1.5 MB of JSON + re-rendering entirely.
+    const headers = {};
+    if (refresh._etag) headers['If-None-Match'] = refresh._etag;
+    const r = await fetch('/api/state', { headers });
+    if (r.status === 304) return;
+    if (!r.ok) throw new Error((await r.text()) || r.statusText);
+    refresh._etag = r.headers.get('ETag') || '';
+    state = await r.json();
+    const changed = render(force); if (changed) autoplayFocus();
+  }
   catch (e) { const pill = $('#daemonPill'); pill.className = 'pill off'; pill.textContent = 'server offline'; }
 }
 
@@ -758,7 +778,9 @@ document.addEventListener('drop', async e => {
 });
 
 refresh(true);
-setInterval(refresh, 3000);
+// Poll only while the tab is visible; catch up instantly when it comes back.
+setInterval(() => { if (!document.hidden) refresh(); }, 3000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(true); });
 
 // --- "unlisted" counter -> review list with Studio links (approve & publish) ---
 window.openUnlisted = async () => {
