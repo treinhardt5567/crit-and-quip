@@ -3,6 +3,8 @@
 Tools for the **Crit & Quip** YouTube channel (`https://www.youtube.com/@critandquip`):
 a high-energy gameplay clipper + a daily-clips queue with an approval window that starts with the PC.
 
+**Privacy Policy:** [`docs/PRIVACY.md`](docs/PRIVACY.md) · **Terms of Service:** [`docs/TERMS.md`](docs/TERMS.md)
+
 **Audio rule:** every clip uses the **original source audio** only, optionally mixed with a real
 human voiceover (`--voiceover`). No synthetic/TTS voices are ever generated.
 **Rights rule:** only queue footage you own (your OBS recordings) or are allowed to clip/repost.
