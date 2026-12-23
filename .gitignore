@@ -22,6 +22,9 @@ __pycache__/
 venv/
 .env
 
-# OS
-Thumbs.db
-.DS_Store
+# OAuth secrets (never commit)
+daily_clips/appdata/yt_client_secret.json
+daily_clips/appdata/yt_token.json
+daily_clips/appdata/client_secret.json
+**/yt_client_secret.json
+**/yt_token.json
