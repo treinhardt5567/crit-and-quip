@@ -89,8 +89,26 @@ def playlist_ids(url: str, limit: int = 30) -> list[str]:
         return []
 
 
+def search_ids(query: str, limit: int = 20) -> list[str]:
+    """Video ids from a YouTube search (yt-dlp ytsearch). Fallback source when
+    configured playlists are empty/invalid/exhausted."""
+    cmd = [sys.executable, "-m", "yt_dlp", "--flat-playlist", "--dump-single-json",
+           "--no-warnings", "--playlist-end", str(limit), "ytsearch:" + query]
+    try:
+        p = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=300)
+        if p.returncode != 0:
+            print("[cloud] search scan failed:", (p.stderr or p.stdout or "")[-200:])
+            return []
+        data = json.loads(p.stdout)
+        return [e.get("id") for e in (data.get("entries") or []) if e.get("id")]
+    except Exception as exc:
+        print("[cloud] search scan error:", exc)
+        return []
+
+
 def pick_next_source() -> str | None:
-    """Next URL to clip: manual cloud queue first, then the newest unseen playlist video."""
+    """Next URL to clip: manual cloud queue first, then the newest unseen playlist video,
+    then a YouTube search fallback so the cloud never runs dry of sources."""
     st = cstate()
     urls = list(st.get("urls") or [])
     if urls:
@@ -106,6 +124,13 @@ def pick_next_source() -> str | None:
     for url in pls:
         for vid in playlist_ids(url):
             if vid not in seen:
+                return "https://www.youtube.com/watch?v=" + vid
+    # Fallback: search recent gaming content so the cloud keeps producing clips.
+    queries = cfg.get("search_queries") or ["gaming funny moments", "gaming highlights"]
+    for q in queries:
+        for vid in search_ids(q):
+            if vid not in seen:
+                print(f"[cloud] using search fallback for query: {q}")
                 return "https://www.youtube.com/watch?v=" + vid
     return None
 
