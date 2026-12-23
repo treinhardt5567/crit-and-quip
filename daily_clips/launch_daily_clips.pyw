@@ -75,6 +75,24 @@ def port_in_use(port: int) -> bool:
         return s.connect_ex(("127.0.0.1", port)) == 0
 
 
+def read_token() -> str:
+    """Access token from appdata/access.json (so the board opens authenticated)."""
+    try:
+        import json as _json
+        acc = _json.loads((APP / "access.json").read_text(encoding="utf-8"))
+        return str(acc.get("token") or "").strip()
+    except Exception:
+        return ""
+
+
+def with_token(url: str) -> str:
+    tok = read_token()
+    if not tok or "token=" in url:
+        return url
+    sep = "&" if "?" in url else "?"
+    return f"{url}{sep}token={tok}"
+
+
 def main() -> int:
     LOGS.mkdir(parents=True, exist_ok=True)
     url = find_running()
@@ -94,10 +112,10 @@ def main() -> int:
     if not url:
         # Last resort: open the default URL anyway so the user sees something actionable.
         import webbrowser
-        webbrowser.open(DEFAULT_URL)
+        webbrowser.open(with_token(DEFAULT_URL))
         return 1
     import webbrowser
-    webbrowser.open(url)
+    webbrowser.open(with_token(url))
     return 0
 
 
