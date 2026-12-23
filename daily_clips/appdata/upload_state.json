@@ -1,22 +1,22 @@
 {
   "last_day": "2026-12-21",
-  "last_try": "2026-12-22 21:52:55",
+  "last_try": "2026-12-23 00:01:07",
   "last_error": "clearance blocked: clip is 51s (over 40s fair-use guideline); clip is 51s — keep excerpts short (<=30s) for commentary use",
   "last_key": "recut-mxs30-4e8ia-20261221-011841_20261221-012307__01_mxs30-4e8ia",
   "last_result": {
     "ok": true,
-    "video_id": "y7bjDKmGBN8",
-    "url": "https://youtube.com/shorts/y7bjDKmGBN8",
+    "video_id": "8KOm0X0_BaY",
+    "url": "https://youtube.com/shorts/8KOm0X0_BaY",
     "error": null,
     "via": "api"
   },
-  "day": "2026-12-22",
-  "count": 33,
+  "day": "2026-12-23",
+  "count": 0,
   "per_day": 100,
   "made_public": {
-    "at": "2026-12-22 18:48:24",
+    "at": "2026-12-22 22:28:12",
     "done": [
-      "iDOxQIHGJIk"
+      "ZZFw2UvJX4o"
     ],
     "failed": []
   },
@@ -46,9 +46,9 @@
   },
   "notified_hint": "browse relay not connected (the browser extension relay must be running)",
   "pub_day": "2026-12-22",
-  "pub_count": 1,
+  "pub_count": 2,
   "last_public": {
-    "video_id": "iDOxQIHGJIk",
-    "at": "2026-12-22 18:48:24"
+    "video_id": "ZZFw2UvJX4o",
+    "at": "2026-12-22 22:28:12"
   }
 }

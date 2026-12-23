@@ -1199,7 +1199,7 @@
     "key": "recut-djyOafBkIRI-20261221-013114_20261221-013921__01_recut-djyoafbkiri-20261221-01311",
     "file": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\recut-djyOafBkIRI-20261221-013114_20261221-013852\\_fetch\\recut-djyOafBkIRI-20261221-013114_20261221-013852\\clips\\01_recut-djyoafbkiri-20261221-01311.mp4",
     "title": "xQc Regrets Making His Dinosaur Game Harder part two #Shorts",
-    "privacy": "unlisted",
+    "privacy": "public",
     "requested_privacy": "public",
     "review_downgraded": true,
     "at": "2026-12-22 20:10:39",
@@ -1233,14 +1233,15 @@
     "video_id": "ZZFw2UvJX4o",
     "url": "https://www.youtube.com/shorts/ZZFw2UvJX4o",
     "error": null,
-    "repaired": true
+    "repaired": true,
+    "made_public_at": "2026-12-22 22:28:12"
   },
   "recut-mxs30-4e8ia-20261221-011841_20261221-012307__01_mxs30-4e8ia": {
     "key": "recut-mxs30-4e8ia-20261221-011841_20261221-012307__01_mxs30-4e8ia",
     "file": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\recut-mxs30-4e8ia-20261221-011841_20261221-011948\\_fetch\\Mxs30_4E8iA_20261221-011952\\clips\\01_mxs30-4e8ia.mp4",
     "title": "xQc's Vibe Coded Games Are ACTUALLY FUN #Shorts",
     "privacy": "public",
-    "at": "2026-12-22 21:52:55",
+    "at": "2026-12-23 00:01:07",
     "via": "api",
     "ok": false,
     "compliance": {
@@ -1266,7 +1267,7 @@
         "short_form": false,
         "commentary_limit_s": 40.0
       },
-      "checked_at": "2026-12-22 21:52:55"
+      "checked_at": "2026-12-23 00:01:07"
     },
     "needs_review": true,
     "error": "clearance blocked: clip is 51s (over 40s fair-use guideline); clip is 51s — keep excerpts short (<=30s) for commentary use"
