@@ -6,7 +6,8 @@
     "privacy": "public",
     "title": "Wait for It... >> Elver Cooked?!",
     "at": "2026-12-21 01:30:21",
-    "via": "browser"
+    "via": "browser",
+    "attempts": 1
   },
   "djyOafBkIRI_20261220-192102__02_djyoafbkiri": {
     "key": "djyOafBkIRI_20261220-192102__02_djyoafbkiri",
@@ -321,7 +322,8 @@
     "video_id": "",
     "url": "",
     "draft_state": true,
-    "error": "was recorded as uploaded, but the video landed as a Private Draft in Studio and was deleted — re-upload pending"
+    "error": "was recorded as uploaded, but the video landed as a Private Draft in Studio and was deleted — re-upload pending",
+    "attempts": 1
   },
   "daily-20261220-212223_20261220-224915__04_tgbt3ym-of8": {
     "key": "daily-20261220-212223_20261220-224915__04_tgbt3ym-of8",
@@ -799,7 +801,8 @@
     "video_id": "",
     "url": "",
     "draft_state": true,
-    "error": "was recorded as uploaded, but the video landed as a Private Draft in Studio and was deleted — re-upload pending"
+    "error": "was recorded as uploaded, but the video landed as a Private Draft in Studio and was deleted — re-upload pending",
+    "attempts": 1
   },
   "daily-20261220-212323_20261220-225208__02_o3on8nssln0": {
     "key": "daily-20261220-212323_20261220-225208__02_o3on8nssln0",
@@ -839,7 +842,8 @@
     "video_id": "",
     "url": "",
     "draft_state": true,
-    "error": "was recorded as uploaded, but the video landed as a Private Draft in Studio and was deleted — re-upload pending"
+    "error": "was recorded as uploaded, but the video landed as a Private Draft in Studio and was deleted — re-upload pending",
+    "attempts": 1
   },
   "daily-20261220-210555_20261220-222210__01_s119ignw4ay": {
     "key": "daily-20261220-210555_20261220-222210__01_s119ignw4ay",
@@ -879,7 +883,8 @@
     "video_id": "",
     "url": "",
     "draft_state": true,
-    "error": "was recorded as uploaded, but the video landed as a Private Draft in Studio and was deleted — re-upload pending"
+    "error": "was recorded as uploaded, but the video landed as a Private Draft in Studio and was deleted — re-upload pending",
+    "attempts": 1
   },
   "daily-20261220-210152_20261220-221048__04_3-hz2pv-61i": {
     "key": "daily-20261220-210152_20261220-221048__04_3-hz2pv-61i",

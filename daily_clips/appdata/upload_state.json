@@ -1,14 +1,14 @@
 {
   "last_day": "2026-12-21",
-  "last_try": "2026-12-23 00:01:07",
-  "last_error": "clearance blocked: clip is 51s (over 40s fair-use guideline); clip is 51s — keep excerpts short (<=30s) for commentary use",
-  "last_key": "recut-mxs30-4e8ia-20261221-011841_20261221-012307__01_mxs30-4e8ia",
+  "last_try": "2026-12-22 18:15:44",
+  "last_error": "was recorded as uploaded, but the video landed as a Private Draft in Studio and was deleted — re-upload pending",
+  "last_key": "daily-20261220-210555_20261220-222210__01_s119ignw4ay",
   "last_result": {
-    "ok": true,
-    "video_id": "8KOm0X0_BaY",
-    "url": "https://youtube.com/shorts/8KOm0X0_BaY",
-    "error": null,
-    "via": "api"
+    "ok": false,
+    "video_id": "",
+    "url": "",
+    "error": "was recorded as uploaded, but the video landed as a Private Draft in Studio and was deleted — re-upload pending",
+    "via": "browser"
   },
   "day": "2026-12-23",
   "count": 0,
