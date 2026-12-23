@@ -367,7 +367,7 @@ function pendingCard(p, i, total) {
   return `<div class="card pending${p.suggested ? ' suggested' : ''}" data-id="${esc(p.id)}">
     <div>
       <img class="thumb" src="/thumb/${esc(p.stem)}/${esc(p.clip_name)}" onclick="playThis(this)" alt="clip preview">
-      <video src="/clip/${esc(p.stem)}/${esc(p.clip_name)}" controls preload="metadata" playsinline poster="/thumb/${esc(p.stem)}/${esc(p.clip_name)}"></video>
+      <video src="/clip/${esc(p.stem)}/${esc(p.clip_name)}" controls preload="auto" playsinline poster="/thumb/${esc(p.stem)}/${esc(p.clip_name)}" onplay="if(this.muted){this.muted=false;} this.volume=1.0;"></video>
     </div>
     <div>
       <div class="meta">${ratingBadge(p)}${badge}${esc(p.job)} · <b>${esc(p.source_title || p.source)}</b> · ${Number(p.start).toFixed(1)}–${Number(p.end).toFixed(1)}s (${Number(p.duration).toFixed(1)}s)${p.source_url ? ` · <a href="${esc(p.source_url)}" target="_blank" rel="noopener">source</a>` : ''}</div>
