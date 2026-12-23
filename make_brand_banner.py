@@ -90,61 +90,79 @@ def capsule(d, x1, y1, x2, y2, w, fill, outline=INK, ow=0):
 
 
 def _silhouette(hx: int) -> Image.Image:
-    """Player One, low camera angle, arms folded. Returns RGBA layer (S x S).
+    """Player One, low camera angle, arms folded. Returns RGBA layer.
 
-    `hx` = horizontal centre in 2560-space. Perspective: head small and high,
-    shoulders enormous, legs taper wider toward the cropped-off bottom.
+    `hx` = horizontal centre in 2560-space. Human build, not stick figure:
+    small head high in frame (far from the low camera), thick neck, massive
+    rounded deltoids, V-taper torso, crossed arms with real mass, wide legs
+    flaring toward the cropped bottom edge.
     """
     img = Image.new("RGBA", (SW, SH), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
     k = SS
 
-    # ---- legs: slight A-stance, wider toward the bottom (low angle) ----
-    capsule(d, hx - 62, 1020, hx - 88, 1450, 118, BODY, ow=16)
-    capsule(d, hx + 62, 1020, hx + 88, 1450, 118, BODY, ow=16)
+    def P(pts):
+        return [(x * k, y * k) for (x, y) in pts]
 
-    # ---- torso: massive shoulders (trapezoid), narrows to the waist ----
-    torso = [(hx - 196, 706), (hx - 168, 1040), (hx + 168, 1040), (hx + 196, 706)]
-    d.polygon([(x * k, y * k) for (x, y) in torso], fill=BODY + (255,))
-    d.line([(x * k, y * k) for (x, y) in torso + [torso[0]]],
-           fill=INK + (255,), width=int(14 * k), joint="curve")
-    # rounded shoulder caps
+    # ---- legs: thick, slight A-stance, flare toward the bottom ----
+    capsule(d, hx - 80, 1030, hx - 106, 1480, 150, BODY, ow=16)
+    capsule(d, hx + 80, 1030, hx + 106, 1480, 150, BODY, ow=16)
+
+    # ---- neck (drawn early; torso + head overlap its ends) ----
+    capsule(d, hx, 630, hx, 710, 84, BODY)
+
+    # ---- torso: trapezius slope -> huge shoulders -> V-taper waist ----
+    torso = [
+        (hx + 46, 648),          # neck right
+        (hx + 84, 672),          # trapezius slope
+        (hx + 198, 722),         # shoulder right tip
+        (hx + 172, 905),         # armpit right
+        (hx + 130, 1030),        # waist right
+        (hx + 152, 1092),        # hip right
+        (hx - 152, 1092),        # hip left
+        (hx - 130, 1030),        # waist left
+        (hx - 172, 905),         # armpit left
+        (hx - 198, 722),         # shoulder left tip
+        (hx - 84, 672),          # trapezius slope
+        (hx - 46, 648),          # neck left
+    ]
+    d.polygon(P(torso), fill=BODY + (255,))
+    d.line(P(torso + [torso[0]]), fill=INK + (255,),
+           width=int(14 * k), joint="curve")
+
+    # ---- deltoids: big rounded shoulder caps ----
     for sgn in (-1, 1):
-        r = 52 * k
-        cxk = (hx + sgn * 196) * k
-        d.ellipse([cxk - r, 706 * k - r, cxk + r, 706 * k + r], fill=BODY + (255,))
-    # re-ink the outer shoulder arcs
-    for sgn in (-1, 1):
-        r = 52 * k
-        cxk = (hx + sgn * 196) * k
-        d.arc([cxk - r, 706 * k - r, cxk + r, 706 * k + r],
-              start=180 if sgn < 0 else 0, end=0 if sgn < 0 else 180,
+        r = 64 * k
+        cxk = (hx + sgn * 190) * k
+        cyk = 742 * k
+        d.ellipse([cxk - r, cyk - r, cxk + r, cyk + r], fill=BODY + (255,))
+        # ink only the outer half so it merges with the torso
+        d.arc([cxk - r, cyk - r, cxk + r, cyk + r],
+              start=95 if sgn < 0 else -85, end=265 if sgn < 0 else 85,
               fill=INK + (255,), width=int(14 * k))
 
-    # ---- arms folded across the chest ----
-    # upper arms hug the torso sides
-    capsule(d, hx - 178, 730, hx - 150, 905, 66, ARM, ow=14)
-    capsule(d, hx + 178, 730, hx + 150, 905, 66, ARM, ow=14)
-    # forearms cross: left over right, right over left (stacked capsules)
-    capsule(d, hx + 158, 895, hx - 118, 842, 58, ARM, ow=14)   # right forearm (under)
-    capsule(d, hx - 158, 895, hx + 118, 842, 58, ARM, ow=14)   # left forearm (over)
-    # hands tucked: small nubs at the far elbows
-    d.ellipse([(hx + 128) * k, 824 * k, (hx + 172) * k, 868 * k], fill=ARM + (255,))
-    d.ellipse([(hx - 172) * k, 824 * k, (hx - 128) * k, 868 * k], fill=ARM + (255,))
+    # ---- upper arms: heavy, hanging from the deltoids ----
+    capsule(d, hx - 182, 762, hx - 156, 940, 84, ARM, ow=14)
+    capsule(d, hx + 182, 762, hx + 156, 940, 84, ARM, ow=14)
 
-    # ---- neck + head (small = far from camera top, low angle) ----
-    capsule(d, hx, 640, hx, 700, 74, BODY, ow=0)
-    # head
-    d.ellipse([(hx - 66) * k, 512 * k, (hx + 66) * k, 648 * k], fill=BODY + (255,))
-    d.ellipse([(hx - 66) * k, 512 * k, (hx + 66) * k, 648 * k],
+    # ---- forearms folded across the chest (right under, left over) ----
+    capsule(d, hx + 170, 932, hx - 122, 866, 74, ARM, ow=14)
+    capsule(d, hx - 170, 932, hx + 122, 866, 74, ARM, ow=14)
+    # hands tucked against the far arms
+    d.ellipse([(hx + 124) * k, 842 * k, (hx + 176) * k, 894 * k], fill=ARM + (255,))
+    d.ellipse([(hx - 176) * k, 842 * k, (hx - 124) * k, 894 * k], fill=ARM + (255,))
+
+    # ---- head: small (far from the low camera) ----
+    d.ellipse([(hx - 64) * k, 506 * k, (hx + 64) * k, 650 * k], fill=BODY + (255,))
+    d.ellipse([(hx - 64) * k, 506 * k, (hx + 64) * k, 650 * k],
               outline=INK + (255,), width=int(13 * k))
-    # cap dome + brim (seen from below: brim is a wide flat ellipse)
-    d.pieslice([(hx - 72) * k, 500 * k, (hx + 72) * k, 600 * k],
+    # cap dome + brim seen from below (brim = wide flat ellipse)
+    d.pieslice([(hx - 72) * k, 496 * k, (hx + 72) * k, 596 * k],
                start=180, end=360, fill=BODY + (255,))
-    d.pieslice([(hx - 72) * k, 500 * k, (hx + 72) * k, 600 * k],
+    d.pieslice([(hx - 72) * k, 496 * k, (hx + 72) * k, 596 * k],
                start=180, end=360, outline=INK + (255,), width=int(13 * k))
-    d.ellipse([(hx - 96) * k, 556 * k, (hx + 96) * k, 596 * k], fill=BODY + (255,))
-    d.ellipse([(hx - 96) * k, 556 * k, (hx + 96) * k, 596 * k],
+    d.ellipse([(hx - 100) * k, 558 * k, (hx + 100) * k, 602 * k], fill=BODY + (255,))
+    d.ellipse([(hx - 100) * k, 558 * k, (hx + 100) * k, 602 * k],
               outline=INK + (255,), width=int(12 * k))
 
     return img
