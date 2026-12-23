@@ -208,7 +208,12 @@ def make_public_video_ids(video_ids) -> dict:
         if res.get("ok"):
             done.append(vid)
         else:
-            failed.append({"id": vid, "error": res.get("error")})
+            err = str(res.get("error") or "")
+            if "403" in err or "Forbidden" in err or "forbidden" in err:
+                err = ("OAuth token lacks the youtube.force-ssl scope needed to flip visibility — "
+                       "re-run: python yt_api_upload.py --auth, then update the CQ_YT_TOKEN_JSON secret "
+                       "(" + err[:120] + ")")
+            failed.append({"id": vid, "error": err})
     if done:
         data = uploads()
         at = time.strftime("%Y-%m-%d %H:%M:%S")
@@ -294,7 +299,11 @@ def upload_post(post_key: str, privacy: str | None = None, dry: bool = False,
         return {"ok": False, "error": f"post draft not found: {post_key}"}
     p, entry = found
     clip = Path(str(entry.get("clip") or ""))
-    if not clip.exists():
+    try:
+        exists = clip.exists()
+    except OSError:
+        exists = False
+    if not exists:
         return {"ok": False, "error": f"clip file missing: {clip}"}
     if entry.get("status") == "posted" and not dry:
         rec_existing = uploads().get(post_key) or {}
@@ -401,7 +410,11 @@ def due_posts(today: str | None = None) -> list[tuple[int, str, str]]:
             continue
         if live:
             continue
-        if not Path(str(e.get("clip") or "")).exists():
+        try:
+            _clip_exists = Path(str(e.get("clip") or "")).exists()
+        except OSError:
+            _clip_exists = False
+        if not _clip_exists:
             continue
         day = str(e.get("approved_day") or "")[:10]
         if day == today:
