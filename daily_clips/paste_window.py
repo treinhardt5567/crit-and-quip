@@ -779,6 +779,33 @@ def upload_summary() -> dict:
             "last_url": last.get("url"), "total": len([r for r in vals if r.get("video_id")])}
 
 
+def unlisted_list() -> list:
+    """Uploaded videos that are not public yet (unlisted or stuck as private drafts),
+    newest first, with direct Studio links so the user can approve + publish."""
+    try:
+        recs = json.loads((APP / "uploads.json").read_text(encoding="utf-8")) or {}
+    except Exception:
+        recs = {}
+    out = []
+    for key, r in recs.items():
+        if not isinstance(r, dict):
+            continue
+        vid = str(r.get("video_id") or "").strip()
+        if not (r.get("ok") and vid) or r.get("privacy") == "public" or r.get("made_public_at"):
+            continue
+        out.append({
+            "key": key,
+            "title": r.get("title") or key,
+            "video_id": vid,
+            "privacy": r.get("privacy") or "unlisted",
+            "url": r.get("url") or f"https://youtube.com/shorts/{vid}",
+            "studio": f"https://studio.youtube.com/video/{vid}/edit",
+            "made_public_at": r.get("made_public_at"),
+        })
+    out.sort(key=lambda x: str(x["key"]), reverse=True)
+    return out
+
+
 def daemon_status() -> dict:
     st = load_state()
     pid = int(st.get("daemon_pid") or 0)
@@ -1064,6 +1091,8 @@ class Handler(BaseHTTPRequestHandler):
                                "today": today_pick(),
                                "mix": {"seed": _mix_seed(), "day": st_now.get("mix_day")},
                                "deny_stats": deny_stats(pend)})
+        if path == "/api/unlisted":
+            return self._json({"items": unlisted_list()})
         if path.startswith("/api/log"):
             try:
                 tail = (LOGS / "daemon.log").read_text(encoding="utf-8", errors="replace").splitlines()[-80:]

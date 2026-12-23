@@ -26,6 +26,16 @@
   .sb.warn .sb-dot { background:var(--accent); }
   .sb.off .sb-dot { background:var(--bad); }
   .sb-bar { display:inline-block; width:70px; height:5px; border-radius:999px; background:#0f0d1a; overflow:hidden; }
+  .sb.clickable { cursor:pointer; }
+  .sb.clickable:hover { outline:1px solid var(--accent); }
+  .modal-back { display:none; position:fixed; inset:0; background:rgba(0,0,0,.55); z-index:50; align-items:flex-start; justify-content:center; padding:60px 16px; }
+  .modal-back.open { display:flex; }
+  .modal { background:var(--panel); border:1px solid var(--panel2); border-radius:12px; width:min(620px, 94vw); max-height:80vh; display:flex; flex-direction:column; }
+  .modal-head { display:flex; align-items:center; gap:10px; padding:12px 14px; border-bottom:1px solid var(--panel2); }
+  .modal-body { overflow:auto; padding:6px 14px 12px; }
+  .unl-row { padding:10px 0; border-bottom:1px solid var(--panel2); }
+  .unl-row:last-child { border-bottom:none; }
+  .unl-title { font-size:13px; color:var(--ink); margin-bottom:3px; }
   .sb-bar i { display:block; height:100%; background:linear-gradient(90deg,var(--ok),var(--accent)); }
   main { display:grid; grid-template-columns: minmax(320px, 420px) 1fr; gap:18px; padding:18px 22px; align-items:start; }
   @media (max-width: 900px) { main { grid-template-columns: 1fr; } }
@@ -515,8 +525,10 @@ function renderStatus(s) {
   $('#sbDue').innerHTML = `pending <b>${pend.length}</b>`;
   const unl = +(u.unlisted || 0);
   const ul = $('#sbUnlisted');
-  ul.className = 'sb' + (unl ? ' warn' : '');
+  ul.className = 'sb' + (unl ? ' warn clickable' : '');
   ul.innerHTML = `unlisted <b>${unl}</b>`;
+  ul.title = unl ? 'Click to review & publish' : '';
+  ul.onclick = unl ? openUnlisted : null;
   const lt = $('#sbLastTry');
   if (u.last_try) {
     lt.className = 'sb' + (u.last_error ? ' off' : '');
@@ -597,6 +609,36 @@ document.addEventListener('drop', async e => {
 
 refresh(true);
 setInterval(refresh, 3000);
+
+// --- "unlisted" counter -> review list with Studio links (approve & publish) ---
+window.openUnlisted = async () => {
+  const back = $('#unlModal'), el = $('#unlList');
+  back.classList.add('open');
+  el.innerHTML = '<div class="meta">Loading…</div>';
+  try {
+    const r = await api('/api/unlisted');
+    const items = r.items || [];
+    el.innerHTML = items.length
+      ? '<div class="meta" style="margin:8px 0">Open each in Studio → Visibility → <b>Public</b> to approve &amp; publish.</div>'
+        + items.map(it => `<div class="unl-row">
+            <div class="unl-title">${esc(it.title)}</div>
+            <div class="meta">${esc(it.privacy)} · ${esc(it.video_id)}</div>
+            <div class="row" style="margin-top:6px">
+              <button onclick="window.open('${esc(it.studio)}','_blank','noopener')">Open in Studio</button>
+              <button class="ghost" onclick="window.open('${esc(it.url)}','_blank','noopener')">Watch</button>
+            </div>
+          </div>`).join('')
+      : '<div class="meta" style="margin:10px 0">Nothing waiting — every upload is already public.</div>';
+  } catch (e) { el.innerHTML = `<div class="meta" style="color:var(--bad);margin:10px 0">${esc(String(e))}</div>`; }
+};
+window.closeUnlisted = () => $('#unlModal').classList.remove('open');
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeUnlisted(); });
 </script>
+<div class="modal-back" id="unlModal" onclick="if(event.target===this)closeUnlisted()">
+  <div class="modal">
+    <div class="modal-head"><b>Not public yet</b><span style="flex:1"></span><button class="ghost" onclick="closeUnlisted()">✕ Close</button></div>
+    <div id="unlList" class="modal-body"></div>
+  </div>
+</div>
 </body>
 </html>
