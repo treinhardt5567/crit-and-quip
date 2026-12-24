@@ -1076,7 +1076,7 @@
     "key": "daily-20261220-210754_20261220-223447__04_7ji6dxvujqc",
     "file": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261220-210754_20261220-222512\\_fetch\\7Ji6DXvUjQc_20261220-223038\\clips\\04_7ji6dxvujqc.mp4",
     "title": "He Also Knows he is Cooked, but he Knows he Cooked #Shorts",
-    "privacy": "unlisted",
+    "privacy": "public",
     "requested_privacy": "public",
     "review_downgraded": true,
     "at": "2026-12-22 21:03:56",
@@ -1108,7 +1108,9 @@
     "needs_review": true,
     "ok": true,
     "video_id": "UTTvhSbfq3Y",
-    "url": "https://www.youtube.com/shorts/UTTvhSbfq3Y"
+    "url": "https://www.youtube.com/shorts/UTTvhSbfq3Y",
+    "made_public_at": "2026-12-24 19:59:35",
+    "made_public_by": "auto"
   },
   "daily-20261220-211332_20261220-215019__04_tkg6ab54hhi": {
     "key": "daily-20261220-211332_20261220-215019__04_tkg6ab54hhi",
