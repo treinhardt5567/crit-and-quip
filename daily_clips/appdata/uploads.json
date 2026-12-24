@@ -1580,7 +1580,7 @@
     "key": "recut-S119IgNw4AY-20261221-013728_20261221-020331__01_recut-s119ignw4ay-20261221-01372",
     "file": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\recut-S119IgNw4AY-20261221-013728_20261221-020310\\_fetch\\recut-S119IgNw4AY-20261221-013728_20261221-020311\\clips\\01_recut-s119ignw4ay-20261221-01372.mp4",
     "title": "Can Find Another One Here — A fan just embarrassed Blizzard #Shorts",
-    "privacy": "unlisted",
+    "privacy": "public",
     "requested_privacy": "public",
     "review_downgraded": true,
     "at": "2026-12-22 20:58:44",
@@ -1612,7 +1612,9 @@
     "needs_review": true,
     "ok": true,
     "video_id": "M9L1_ZfZa3I",
-    "url": "https://www.youtube.com/shorts/M9L1_ZfZa3I"
+    "url": "https://www.youtube.com/shorts/M9L1_ZfZa3I",
+    "made_public_at": "2026-12-24 13:54:06",
+    "made_public_by": "auto"
   },
   "recut-tGBt3ym-oF8-20261221-014752_20261221-021724__01_recut-tgbt3ym-of8-20261221-01475": {
     "key": "recut-tGBt3ym-oF8-20261221-014752_20261221-021724__01_recut-tgbt3ym-of8-20261221-01475",
