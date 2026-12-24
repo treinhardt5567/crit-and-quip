@@ -10,8 +10,8 @@
     "error": "daily YouTube API upload quota reached — try again tomorrow (<HttpError 400 when requesting None returned \"The user has exceeded the number of videos they may upload.\". Details: \"[{)",
     "via": "api"
   },
-  "day": "2026-12-23",
-  "count": 8,
+  "day": "2026-12-24",
+  "count": 0,
   "per_day": 100,
   "made_public": {
     "at": "2026-12-23 15:05:10",

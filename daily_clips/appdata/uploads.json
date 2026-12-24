@@ -320,7 +320,7 @@
     "needs_review": true,
     "ok": false,
     "error": "daily YouTube API upload quota reached — try again tomorrow (<HttpError 400 when requesting None returned \"The user has exceeded the number of videos they may upload.\". Details: \"[{)",
-    "attempts": 1
+    "attempts": 2
   },
   "daily-20261220-212223_20261220-224915__04_tgbt3ym-of8": {
     "key": "daily-20261220-212223_20261220-224915__04_tgbt3ym-of8",
@@ -1424,7 +1424,7 @@
     "key": "daily-20261220-231854_20261220-232101__02_abkkpxz-po",
     "file": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261220-231854_20261220-231854\\_fetch\\_ABkKPXz-Po_20261220-231946\\clips\\02_abkkpxz-po.mp4",
     "title": "GTA 6 STAR MANHUNT #Shorts",
-    "privacy": "unlisted",
+    "privacy": "public",
     "requested_privacy": "public",
     "review_downgraded": true,
     "at": "2026-12-22 20:42:57",
@@ -1456,7 +1456,9 @@
     "needs_review": true,
     "ok": true,
     "video_id": "DMGse1FIi5I",
-    "url": "https://www.youtube.com/shorts/DMGse1FIi5I"
+    "url": "https://www.youtube.com/shorts/DMGse1FIi5I",
+    "made_public_at": "2026-12-24 00:18:16",
+    "made_public_by": "auto"
   },
   "recut-3FPY5JUUIkc-20261221-012912_20261221-013509__01_recut-3fpy5juuikc-20261221-01291": {
     "key": "recut-3FPY5JUUIkc-20261221-012912_20261221-013509__01_recut-3fpy5juuikc-20261221-01291",
