@@ -134,11 +134,10 @@ def _silhouette(hx: int) -> Image.Image:
         (50, 686),
         (122, 714),      # trapezius slope
         (182, 738),      # shoulder
-        (214, 780),      # deltoid bulge (widest)
-        (206, 850),
-        (186, 924),      # upper arm
-        (172, 988),
-        (168, 1024),     # elbow
+        (214, 782),      # deltoid cap (widest torso point)
+        (186, 862),      # side of chest, tucks behind the arm
+        (168, 952),
+        (150, 1022),     # waist below the arms
         (146, 1064),     # waist pinch
         (152, 1108),     # hip
         (162, 1216),     # thigh
@@ -158,6 +157,7 @@ def _silhouette(hx: int) -> Image.Image:
     smooth = _catmull([(x + hx, y) for (x, y) in loop], samples=8)
     pts = [(x * k, y * k) for (x, y) in smooth[:-2]]
 
+    # torso outline only reaches the deltoid; arms are separate overlays
     d.polygon(pts, fill=BODY + (255,))
     d.line(pts + [pts[0]], fill=INK + (255,), width=int(12 * k), joint="curve")
 
@@ -165,15 +165,23 @@ def _silhouette(hx: int) -> Image.Image:
     d.arc([(hx - 100) * k, 544 * k, (hx + 100) * k, 618 * k],
           start=20, end=160, fill=INK + (255,), width=int(9 * k))
 
-    # ---- crossed forearms over the chest (lighter shade = folds read) ----
-    def arm(x1, y1, x2, y2, w):
+    # ---- upper arms: separate capsules from the deltoid down to the elbow,
+    # each with its own ink outline so it reads apart from the torso ----
+    def limb(x1, y1, x2, y2, w):
         capsule(d, x1, y1, x2, y2, w, ARM, ow=12)
 
-    arm(hx + 160, 996, hx - 104, 912, 70)     # right forearm (under)
-    arm(hx - 160, 996, hx + 104, 912, 70)     # left forearm (over)
-    # hands tucked at the far elbows
-    d.ellipse([(hx + 110) * k, 888 * k, (hx + 160) * k, 938 * k], fill=ARM + (255,))
-    d.ellipse([(hx - 160) * k, 888 * k, (hx - 110) * k, 938 * k], fill=ARM + (255,))
+    # upper arms: shoulder joint -> elbow, slightly thicker than the forearm
+    limb(hx + 200, 760, hx + 176, 966, 82)   # right upper arm
+    limb(hx - 200, 760, hx - 176, 966, 82)   # left upper arm
+
+    # ---- crossed forearms: near-horizontal at chest height, ~0.8x upper-arm
+    # width, reaching ACROSS to the opposite upper arm (full arm span) ----
+    limb(hx + 176, 952, hx - 150, 878, 66)   # right forearm (under)
+    limb(hx - 176, 952, hx + 150, 878, 66)   # left forearm (over)
+
+    # hands tucked at the far biceps (just past the forearm ends)
+    d.ellipse([(hx - 176) * k, 852 * k, (hx - 124) * k, 904 * k], fill=ARM + (255,))
+    d.ellipse([(hx + 124) * k, 852 * k, (hx + 176) * k, 904 * k], fill=ARM + (255,))
 
     return img
 
