@@ -1506,7 +1506,7 @@
     "key": "daily-20261220-212426_20261220-214452__01_u0whed6n-zc",
     "file": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261220-212426_20261220-214316\\_fetch\\U0WHed6n_Zc_20261220-214358\\clips\\01_u0whed6n-zc.mp4",
     "title": "Two guys infiltrate a secret base or something, I dont know. #Shorts",
-    "privacy": "unlisted",
+    "privacy": "public",
     "requested_privacy": "public",
     "review_downgraded": true,
     "at": "2026-12-22 21:14:29",
@@ -1538,7 +1538,9 @@
     "needs_review": true,
     "ok": true,
     "video_id": "b3igW_MvR54",
-    "url": "https://www.youtube.com/shorts/b3igW_MvR54"
+    "url": "https://www.youtube.com/shorts/b3igW_MvR54",
+    "made_public_at": "2026-12-25 00:16:29",
+    "made_public_by": "auto"
   },
   "recut-w0SZBaE-J24-20261221-012638_20261221-013107__01_recut-w0szbae-j24-20261221-01263": {
     "key": "recut-w0SZBaE-J24-20261221-012638_20261221-013107__01_recut-w0szbae-j24-20261221-01263",
