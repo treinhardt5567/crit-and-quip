@@ -106,5 +106,11 @@
   "next": 1798213931.9960604,
   "last_error": "fetch failed (YouTube throttling or sign-in check)",
   "reason": "fetch failed (YouTube throttling or sign-in check)"
+ },
+ "cloud-20261225-212029": {
+  "attempts": 1,
+  "next": 1798234063.9138906,
+  "last_error": "fetch failed (YouTube throttling or sign-in check)",
+  "reason": "fetch failed (YouTube throttling or sign-in check)"
  }
 }
