@@ -958,7 +958,7 @@
     "key": "daily-20261220-212125_20261220-224557__03_yqiaocbrvak",
     "file": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\daily-20261220-212125_20261220-224154\\_fetch\\yQIAOcBRVAk_20261220-224445\\clips\\03_yqiaocbrvak.mp4",
     "title": "The Tootsie Rolls, There's Five of Them #Shorts",
-    "privacy": "unlisted",
+    "privacy": "public",
     "requested_privacy": "public",
     "review_downgraded": true,
     "at": "2026-12-22 21:25:24",
@@ -990,7 +990,9 @@
     "needs_review": true,
     "ok": true,
     "video_id": "Q15Hnh5LhBI",
-    "url": "https://www.youtube.com/shorts/Q15Hnh5LhBI"
+    "url": "https://www.youtube.com/shorts/Q15Hnh5LhBI",
+    "made_public_at": "2026-12-25 06:19:35",
+    "made_public_by": "auto"
   },
   "recut-w0SZBaE-J24-20261221-012703_20261221-013142__01_recut-w0szbae-j24-20261221-01270": {
     "key": "recut-w0SZBaE-J24-20261221-012703_20261221-013142__01_recut-w0szbae-j24-20261221-01270",
