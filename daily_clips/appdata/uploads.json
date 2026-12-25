@@ -1626,7 +1626,7 @@
     "key": "recut-tGBt3ym-oF8-20261221-014752_20261221-021724__01_recut-tgbt3ym-of8-20261221-01475",
     "file": "C:\\Users\\trein\\.deepai-code\\scratch\\2026-12-20-let-s-work-on-crit-70d37017\\crit-and-quip\\daily_clips\\appdata\\Output\\recut-tGBt3ym-oF8-20261221-014752_20261221-021700\\_fetch\\recut-tGBt3ym_oF8-20261221-014752_20261221-021700\\clips\\01_recut-tgbt3ym-of8-20261221-01475.mp4",
     "title": "Somebody Throws a Grenade Into the Room #Shorts",
-    "privacy": "unlisted",
+    "privacy": "public",
     "requested_privacy": "public",
     "review_downgraded": true,
     "at": "2026-12-22 21:33:03",
@@ -1658,7 +1658,9 @@
     "needs_review": true,
     "ok": true,
     "video_id": "pzEh4BXEihE",
-    "url": "https://www.youtube.com/shorts/pzEh4BXEihE"
+    "url": "https://www.youtube.com/shorts/pzEh4BXEihE",
+    "made_public_at": "2026-12-25 15:44:54",
+    "made_public_by": "auto"
   },
   "daily-20261221-110422_20261221-110907__01_rbf-rbib-hm": {
     "key": "daily-20261221-110422_20261221-110907__01_rbf-rbib-hm",
