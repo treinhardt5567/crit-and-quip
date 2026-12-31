@@ -1,7 +1,7 @@
 {
  "mix_seed": 2058772,
  "mix_day": "2026-12-23",
- "heartbeat": 1798659184.788784,
+ "heartbeat": 1798679042.327344,
  "daemon_pid": 14216,
  "started": 1798002047.4364083,
  "current": null,
@@ -490,6 +490,17 @@
    "updated": 1798659184.7875698,
    "errors": [
     "attempt 1 failed; retrying after 19:40"
+   ],
+   "retry_attempts": 1
+  },
+  {
+   "job_dir": "/home/runner/work/crit-and-quip/crit-and-quip/daily_clips/appdata/Output/cloud-20261231-010347_20261231-010347",
+   "name": "cloud-20261231-010347",
+   "queued": 1798679028.0182536,
+   "status": "retry_wait",
+   "updated": 1798679042.3262932,
+   "errors": [
+    "attempt 1 failed; retrying after 01:11"
    ],
    "retry_attempts": 1
   }
